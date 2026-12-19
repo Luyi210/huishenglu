@@ -1,5 +1,5 @@
 // Resume on this page only. All state is scoped to this selection of files and dates.
-function makeReader(corpus,growth=false) {
+function makeReader(corpus,growth=false,onRead=null) {
   const {files,counts}=corpus
   const total=files.length
   const combined=growth==='combined'
@@ -131,6 +131,7 @@ function makeReader(corpus,growth=false) {
     while(next<total) {
       const rows=JSON.parse(await files[next].text())
       const notes=await call('read',rows)
+      onRead?.(rows)
       groups.push(links(notes,rows,true))
       if(total>1)files[next]=null
       next++

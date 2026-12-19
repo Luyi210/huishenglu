@@ -11,8 +11,8 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.2.0.0")]
 
 internal sealed class Reader : Form
 {
@@ -371,6 +371,58 @@ internal sealed class Reader : Form
             })()");
             if (film != "true") { Fail("Annual movie checks failed."); return; }
             Log("PASS annual movie editor, landscape, portrait, skill frame and silent recorder start/cancel");
+            // Exercise all four AI views using the same offline paper bridge
+            // example as a first-time user. Neither a login nor an API key is needed.
+            string journey = await core.ExecuteScriptAsync(@"(() => {
+              el('dismiss').click();
+              el('exit').click();
+              el('journeyDemo').click();
+              const ai = deepJob?.result?.journey;
+              const count = selector => document.querySelectorAll(selector).length;
+              if (!isDemo || ai?.sampled !== 28 || count('[data-journey]') !== 4 ||
+                  el('jYear').value !== 'ai' || count('.jDeepTraits article .jProof') !== 4) return false;
+              document.querySelector('[data-journey=project]').click();
+              if (el('jPick').value !== 'ai' || count('.jThread li') !== 7) return false;
+              el('jAll').click();
+              if (count('.jThread .jProof[open]') !== 7) return false;
+              document.querySelector('[data-journey=changes]').click();
+              if (count('.jChanges article .jProof') !== 3) return false;
+              document.querySelector('[data-journey=film]').click();
+              if (count('[data-jump-shot]') !== 8 || !el('jCover')) return false;
+              el('jEdit').click();
+              const cuts = document.querySelectorAll('#cinema [data-cut]');
+              if (cuts.length !== 8 || el('cinTime').value !== '60' ||
+                  el('cinTitle').value !== ai.film.title || count('.cinStoryRow') !== 8) return false;
+              for (const [i, shot] of ai.film.shots.entries()) {
+                cuts[i].click();
+                if (cuts[i].getAttribute('aria-pressed') !== 'true' ||
+                    el('cinSpeech'+i).value !== shot.voice || el('cinText'+i).value !== shot.caption) return false;
+              }
+              const voice = el('cinVoice');
+              const ready = !!(echoCanNarrate() && window.AudioContext && window.OfflineAudioContext);
+              if (voice.disabled === ready || voice.checked !== ready) return false;
+              el('cinQuotes').click();
+              if (!el('cinScript').hidden || !voice.disabled) return false;
+              el('cinQuotes').click();
+              if (el('cinScript').hidden || voice.disabled === ready) return false;
+              window.voiceCheck = ready ? 'pending' : 'unavailable';
+              if (ready) echoNarrate('纸桥实验').then(bytes => {
+                window.voiceCheck = bytes.byteLength > 2048 ? 'audible' : 'failed';
+              }).catch(() => { window.voiceCheck = 'failed'; });
+              return true;
+            })()");
+            if (journey != "true") { Fail("GPT journey failed."); return; }
+            Log("PASS GPT journey, 28 excerpts, 4 profiles, 7 milestones, 3 year comparisons, 8 editable movie scenes");
+            string voiceCheck = "0";
+            for (int i = 0; i < 180 && voiceCheck == "0"; i++)
+            {
+                await Task.Delay(100);
+                voiceCheck = await core.ExecuteScriptAsync(
+                    "({pending:0,unavailable:1,audible:2})[window.voiceCheck]");
+            }
+            if (voiceCheck != "1" && voiceCheck != "2") { Fail("Narration check failed."); return; }
+            Log(voiceCheck == "2" ? "PASS local narration, Chinese WAV" :
+                                    "PASS local narration, unavailable voice disabled");
             string started = await core.ExecuteScriptAsync(@"(() => {
               el('dismiss').click();
               el('exit').click();

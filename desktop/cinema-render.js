@@ -1,7 +1,7 @@
 // A deterministic timeline for the editor, live recording and still previews.
 // Only the edited draft is passed here; there is no reader or history access.
 const cinemaCuts=[0,.105,.23,.365,.50,.65,.80,.92,1]
-const cinemaThemes={game:'像素冒险',physics:'物理教室',code:'创作桌面',photo:'胶片相册',study:'书桌灯火',daily:'山海来信'}
+const cinemaThemes={bridge:'纸桥工坊',game:'像素冒险',physics:'物理教室',code:'创作桌面',photo:'胶片相册',study:'书桌灯火',daily:'山海来信'}
 function cinemaPaint(canvas,d,seconds){
   const g=canvas.getContext('2d',{alpha:false})
   const tall=d.tall, W=tall?1080:1920,H=tall?1920:1080
@@ -9,7 +9,18 @@ function cinemaPaint(canvas,d,seconds){
   const t=Math.max(0,Math.min(seconds,d.duration)),p=t/d.duration
   const k=cinemaCuts.slice(1,-1).filter(v=>p>=v).length
   const u=t-cinemaCuts[k]*d.duration, left=cinemaCuts[k+1]*d.duration-t
-  const topic=d.theme, chalk=topic==='physics', game=topic==='game'
+  const sceneIndex=[1,3,4,6].indexOf(k)
+  const alt=d.scenes?.[sceneIndex]
+  const shot=d.aiShots?.[k],scene=shot&&d.theme==='auto'?shot.scene:null
+  const words=shot?shot.caption+' '+shot.voice:''
+  const bridgeIndex=scene==='fold'&&/两边|两侧|折边/.test(words)?6:
+    scene==='auto'&&d.scenes?.[k]==='fallen'?7:
+    scene==='exhibit'&&/塌|没撑|失败/.test(words)?8:
+    ({cover:0,plain:5,fall:1,fold:2,load:3,exhibit:4})[scene]
+  const topic=scene?(Number.isInteger(bridgeIndex)?'bridge':scene==='letter'?'letter':d.scenes?.[k]||'daily'):
+    d.theme===d.originalTheme&&d.theme!=='bridge'&&alt&&alt!=='daily'&&d.lines[sceneIndex]?.text?alt:d.theme
+  const chalk=topic==='physics',game=topic==='game'
+  const phase=u/(u+left)
   const font='"Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif'
   const pen='"Hannotate SC","Kaiti SC","KaiTi","PingFang SC","Microsoft YaHei",sans-serif'
   const clip=x=>Math.max(0,Math.min(1,x))
@@ -187,18 +198,55 @@ function cinemaPaint(canvas,d,seconds){
       plane(1610+100*Math.sin(t),268+50*Math.sin(t*1.5),.86,-.41)
     }
   }
+  function storyLetter(){
+    rect(0,0,1920,1080,gradient(420,0,1600,1080,'#091f48','#253f84','#856195','#ea996d'))
+    for(let j=0;j<45;j++){
+      const x=886+1045*(.5+.5*Math.sin(j*6.67))
+      const y=(j*321+t*9)%1090
+      if(j%8===0)star(x,y,14,cream)
+      else dot(x,y,1+j%4,'#ffefb780')
+    }
+    for(let j=0;j<4;j++){
+      const start=925+j*43
+      line('M0 '+start+' Q1130 '+(start-308)+' 1920 '+(start-113)+'V1080H0Z',['#98668c','#63508b','#403b71','#162952'][j],0,true)
+    }
+    paint(1390,575+10*Math.cos(t),-.11+.03*Math.sin(t*2),pop((u+.2)/.9),()=>letter(0,0,2.02,0))
+    plane(1190+420*phase,235-67*Math.sin(pi*phase),1.05,-.45+.5*phase)
+    star(1725,316,41,saffron);star(1031,752,37,cream)
+  }
   function world(){
     const zoom=tall?1.078:1
     paint(tall?-924:0,tall?756:0,0,zoom,()=>{
-      if(game||chalk)cinemaWorld(g,topic,t,p)
+      if(topic==='bridge'){
+        const id=bridgeIndex??({0:0,1:5,3:1,4:2,6:4})[k]??3
+        // Hold the coin near the optical centre during its fall. Each return
+        // to the desk uses a new focal length, with a slower move on the fold.
+        const near=[.05,.31,.015,.22,.11,.02,.06,.11,.015],far=[0,.55,.24,0,0,.12,.18,0,.185]
+        const travel=phase*phase*(3-2*phase)
+        const dz=shot?near[id]+(far[id]-near[id])*travel:0
+        const y=id===1?555+94*travel:id===3?458:547
+        const speed=shot?([1,.66,.63,.69,1,1,.85,1,1][id]):1
+        paint(-1390*dz,-y*dz,0,1+dz,()=>drawPaperBridge(g,id,u*speed,d.seed))
+      }else if(topic==='letter')storyLetter()
+      else if(game||chalk)cinemaWorld(g,topic,t,p)
       else studio()
     })
     const base=chalk?'#0b3734':game?'#101d4d':'#101848'
+    if(shot){
+      const deep=scene==='exhibit'?'#301e43':chalk?'#082f32':'#0a2048'
+      if(tall){
+        rect(0,0,W,757,gradient(0,0,W,720,deep,'#142949'))
+        rect(0,755,W,340,gradient(0,755,0,1095,'#142949','#14294900'))
+      }else{
+        rect(0,0,1260,H,gradient(0,0,1260,0,deep+'ff',deep+'f6',deep+'e6',deep+'a4',deep+'00'))
+      }
+      return
+    }
     if(tall){
       rect(0,0,W,757,base)
       rect(0,755,W,290,gradient(0,755,0,1045,base,base+'00'))
     }else{
-      const c=game?['#121f54ef','#131e51db','#12235bac','#11225000']:[base+'58',base+'44',base+'33',base+'00']
+      const c=topic==='bridge'?['#0e2149ff','#112953ef','#10274edb','#14214a00']:game?['#121f54ef','#131e51db','#12235bac','#11225000']:[base+'58',base+'44',base+'33',base+'00']
       rect(0,0,1140,H,gradient(0,0,1140,0,...c))
     }
   }
@@ -266,7 +314,7 @@ function cinemaPaint(canvas,d,seconds){
   }
   function caption(){
     const i=[1,3,4,6].indexOf(k), row=d.lines[i]
-    const y=d.year?d.year+' 年':'这些年'
+    const y=d.period||(d.year?d.year+' 年':'这些年')
     const info=d.partial?'所选对话':y
     const fallback=[
       [info,'我和 ChatGPT 的对话'],
@@ -301,12 +349,69 @@ function cinemaPaint(canvas,d,seconds){
     })
     if(title)ribbon(x,start+(lines.length-1)*lead+56,w*.56,color)
   }
+  function screenplay(){
+    world()
+    const first=k===0,last=k===7
+    const title=first?d.title:last?d.ending:''
+    const words=title||shot.caption||''
+    const subtitle=title&&shot.caption!==title?shot.caption:''
+    const x=tall?72:100,w=tall?936:808
+    const accent=topic==='code'?'#93ffdd':saffron
+    const headline=title&&Array.from(words).length<=8
+    const head=linesFor(words,w,title?125:97,headline?1:title?3:4,font)
+    const sub=linesFor(subtitle,w,tall?48:44,3,font)
+    const step=head.size*1.22,secondary=sub.size*1.3
+    const spread=head.lines.length*step+(subtitle?sub.lines.length*secondary+43:0)
+    const top=(tall?487:531)-spread*.5
+    // The folio number labels a shot, never a date or a claimed event.
+    if(words){
+      paint(x,top-45,0,1,()=>{
+        type('0'+(k+1),0,0,34,accent)
+        rect(62,-16,145,2,'#fffcde63')
+        rect(62,-17,145*phase,4,accent)
+        type('08',225,0,31,'#ece8d7')
+      },ease((u+.08)/.35))
+      head.lines.forEach((text,i)=>{
+        const v=ease((u-i*.1+.04)/.54)
+        paint(x,top+i*step+head.size+37*(1-v),0,1,()=>{
+          g.shadowColor='#06153888';g.shadowBlur=13;g.shadowOffsetY=5
+          type(text,0,0,head.size,i===head.lines.length-1?accent:cream,'left',w,780,font)
+        },v)
+      })
+      const bottom=top+head.lines.length*step
+      if(title)ribbon(x,bottom+13,Math.min(466,w*.53),accent)
+      sub.lines.forEach((text,i)=>{
+        const v=ease((u-.44-i*.08)/.55)
+        paint(x,bottom+43+sub.size+i*secondary+18*(1-v),0,1,()=>{
+          type(text,0,0,sub.size,cream,'left',w,620)
+        },v)
+      })
+    }
+    // A local transcription keeps the narration accessible on muted playback.
+    // Never consult a raw source, and omit any line disabled in the editor.
+    const narration=d.voice?d.voice[k]:shot.voice
+    const comparable=str=>str.replace(/[\s\p{P}]/gu,'')
+    if(narration&&comparable(narration)!==comparable(shot.caption)&&comparable(narration)!==comparable(words)){
+      const span=tall?945:1650
+      const px=tall?52:46
+      setFont(px,620)
+      const count=Math.min(tall?4:3,Math.max(1,Math.ceil(g.measureText(narration).width/span)))
+      const foot=linesFor(narration,span,px,count,font)
+      const height=foot.size*1.35
+      const y=H-(tall?110:71)-(foot.lines.length-1)*height
+      paint(0,0,0,1,()=>{
+        rect(0,y-180,W,H-y+180,gradient(0,y-180,0,H,'#04132600','#04132694','#041326e8'))
+        g.shadowColor='#06152b';g.shadowBlur=8;g.shadowOffsetY=2
+        foot.lines.forEach((text,i)=>type(text,W/2,y+height*i,foot.size,cream,'center',span,620))
+      },ease((u-.12)/.26)*ease((left-.06)/.26))
+    }
+  }
   function countScene(){
     rect(0,0,W,H,topic==='physics'?green:'#204bd7')
     const color=topic==='code'?'#86f4cf':saffron
-    const sum=d.partial?'这些话，是我写的。':d.year?'这一年，我和 ChatGPT':'这些年，我和 ChatGPT'
+    const sum=d.project?'这个项目，留在对话里的足迹':d.partial?'这些话，是我写的。':d.year?'这一年，我和 ChatGPT':'这些年，我和 ChatGPT'
     type(sum,tall?65:104,tall?317:297,tall?73:88,cream,'left',W-150)
-    const sets=d.partial?[[d.chats,'段对话'],[d.total,'条本人发言'],[d.chars,'个输入字符']]:[[d.days,'个活跃日'],[d.chats,'段对话'],[d.total,'条本人发言']]
+    const sets=d.project?[[d.years,'个有记录的年份'],[d.days,'个提及日'],[d.total,'条发言节选']]:d.partial?[[d.chats,'段对话'],[d.total,'条本人发言'],[d.chars,'个输入字符']]:[[d.days,'个活跃日'],[d.chats,'段对话'],[d.total,'条本人发言']]
     sets.forEach(([n,label],j)=>{
       const v=ease((u-.105*j)/.97)
       const x=tall?104:352+600*j
@@ -374,7 +479,21 @@ function cinemaPaint(canvas,d,seconds){
   }
   g.save();g.scale(canvas.width/W,canvas.height/H)
   g.lineJoin='round';g.lineCap='round';g.imageSmoothingQuality='high'
-  if(k===2)countScene()
+  if(shot)screenplay()
+  else if(k===5&&topic==='bridge'&&d.project){
+    world()
+    const x=tall?70:104,y=tall?320:367
+    type('沿着折痕，继续追问',x,y,tall?78:70,cream)
+    ribbon(x,y+40,500,saffron)
+    d.skills.slice(0,6).forEach((str,i)=>{
+      const v=ease((u-.22-i*.25)/.58)
+      paint(x+((tall?450:385)*(i%2)),y+157+Math.floor(i/2)*109+28*(1-v),0,1,()=>{
+        type('0'+(i+1),0,0,34,saffron)
+        type(str,72,0,tall?56:49,cream,'left',tall?350:293)
+      },v)
+    })
+  }
+  else if(k===2)countScene()
   else if(k===5)skills()
   else if(k===7){
     rect(0,0,W,H,topic==='physics'?green:'#183faf')
@@ -392,13 +511,16 @@ function cinemaPaint(canvas,d,seconds){
     world()
     paint(0,0,0,1,caption,k===4?ease(u/.27):k===3?ease(left/.23):1)
   }
-  brand(k===5?green:cream)
+  brand(!shot&&k===5&&!(topic==='bridge'&&d.project)?green:cream)
   const chip=d.demo?'虚构示例':d.partial?'对话片段':d.year?d.year+' 年':'历年回顾'
-  const chipColor=k===5?green:'#0a1d43ca'
+  const chipColor=!shot&&k===5?green:'#0a1d43ca'
   const endX=W-(tall?70:98)
   rect(endX-210,51,210,67,chipColor,34);type(chip,endX-105,97,32,cream,'center',180,650)
   const boundary=Math.min(u,left)
-  if(boundary<.22&&!(k===0&&u<.22)&&!(k===7&&left<.22)&&!(k===3&&left<.22)&&!(k===4&&u<.22)){
+  if(shot){
+    const dt=k===0?left:k===7?u:boundary
+    if(dt<.23)paint(0,0,0,1,()=>rect(0,0,W,H,'#0a1835'),1-dt/.23)
+  }else if(boundary<.22&&!(k===0&&u<.22)&&!(k===7&&left<.22)&&!(k===3&&left<.22)&&!(k===4&&u<.22)){
     const f=clip(boundary/.22)
     const x=(left<u?1:-1)*f*W*1.4
     paint(W/2+x,H/2,-.09,1,()=>rect(-W*.61,-H*.68,W*1.22,H*1.36,k%2?(left<u?saffron:cream):(left<u?cream:saffron)))

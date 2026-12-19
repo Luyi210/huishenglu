@@ -7,6 +7,7 @@ const http=require('node:http')
 const assert=require('node:assert/strict')
 const JSZip=require('jszip')
 const native=process.argv.includes('--desktop')
+const app=process.argv.includes('--gpt-trial')?'GPT深读试用/回声录·GPT深读试用.app':'回声录.app'
 const out=join(tmpdir(),native?'echo-desktop-shots':'echo-connect-shots')
 mkdirSync(out,{recursive:true})
 const directory=mkdtempSync(join(tmpdir(),'echo-connect-test-'))
@@ -31,8 +32,11 @@ async function request(url,opts){
  if(url==='https://api.openai.com/v1/models')return Response.json({models:[{visibility:'list',slug:'a',display_name:'Test One'},{visibility:'list',slug:'b',display_name:'Test Two'}]})
  assert.equal(url,'https://api.openai.com/v1/responses')
  const data=JSON.parse(opts.body)
+ const isJourney=!!data.text.format.schema.properties.portrait
  if(native){
-   assert.ok(JSON.parse(data.input[0].content.split('\n')[0]).every(row=>row.role==='user'))
+   const sent=JSON.parse(data.input[0].content.split('\n')[0])
+   if(isJourney)assert(sent.length<=28&&sent.every(r=>r.length<=4&&typeof r[2]==='string'))
+   else assert.ok(sent.every(row=>row.role==='user'))
    assert.doesNotMatch(JSON.stringify(data),/机密答复/)
  }
  assert.equal(data.model,'b');assert.equal(data.stream,true);assert.equal(data.store,false)
@@ -40,8 +44,12 @@ async function request(url,opts){
  if(quota)return Response.json({error:{code:'subscription_sharing_usage_limit_exceeded'}},{status:429})
  const spec=data.text.format.schema.properties
  if(used>9)assert.doesNotMatch(JSON.stringify(data),/机密答复/)
- if(used>3)assert.ok(JSON.parse(data.input[0].content.split('\n')[0]).every(m=>m.role==='user'))
- const answer=spec.theme?Object.fromEntries(Object.keys(spec).map(key=>[key,{title:'外婆的录音',body:'你提过旧船票。',refs:[2]}])):
+ if(used>3&&!isJourney)assert.ok(JSON.parse(data.input[0].content.split('\n')[0]).every(m=>m.role==='user'))
+ const answer=isJourney?{
+    portrait:Object.fromEntries(Object.keys(spec.portrait.properties).map(k=>[k,{label:'留意旧物',detail:'你提到一张船票。',refs:[1]}])),
+    project:{title:'家庭录音',steps:[{label:'筹备',body:'你想留下这段录音。',refs:[1]}]},
+    changes:[],film:{title:'旧船票',ending:'后来呢？',shots:Array.from({length:8},()=>({scene:'auto',voice:'那张旧船票。',caption:'旧船票',refs:[1]}))}
+  }:spec.theme?Object.fromEntries(Object.keys(spec).map(key=>[key,{title:'外婆的录音',body:'你提过旧船票。',refs:[2]}])):
    spec.skills?{skills:[{name:'地名核对',detail:'你给外婆听了录音。',reuse:'再次回听。',refs:[4]}]}:
    spec.facts?{facts:[{point:'录音',at:1}]}:{title:'外婆的录音',letter:'你想把声音留下。',chapters:[{at:1,heading:'录音',body:'想留下外婆讲家乡话的声音。'}],question:'以后还会录吗？'}
  return new Response('data: '+JSON.stringify({type:'response.output_text.delta',delta:JSON.stringify(answer)})+'\n\ndata: {"type":"response.completed"}\n\n',{headers:{'Content-Type':'text/event-stream'}})
@@ -54,10 +62,10 @@ const server=http.createServer(async(req,res)=>{
 ;(async()=>{
  let browser
  try{
- const {createPlanRoutes}=await import(require('node:url').pathToFileURL(join(process.cwd(),native?'回声录.app/Contents/Resources/ai/plan-server.mjs':'ai/plan-server.mjs')).href)
+ const {createPlanRoutes}=await import(require('node:url').pathToFileURL(join(process.cwd(),native?app+'/Contents/Resources/ai/plan-server.mjs':'ai/plan-server.mjs')).href)
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
  const origin='http://127.0.0.1:'+server.address().port
- const path=native?'回声录.app/Contents/Resources/年度故事.html':'年度故事.html'
+ const path=native?app+'/Contents/Resources/年度故事.html':'年度故事.html'
  route=createPlanRoutes({origin,html:readFileSync(path,'utf8'),native,desktop:native,folder:directory,request})
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH})
  const context=await browser.newContext({viewport:{width:1366,height:820},reducedMotion:'reduce'})

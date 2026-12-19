@@ -7,7 +7,7 @@ function makeKeepsakes(clean) {
   const fmt = n=>n.toLocaleString('en-US')
   function message(b,c,p,day,ts,str,len,styles,hits) {
     signals?.message(b,c,day,ts,str)
-    cinema?.record(b,day,ts,str)
+    cinema?.record(b,day,ts,str,c.title)
     if(str&&str.length<=200){
       const words=str.replace(/“[^”]*”|「[^」]*」|"[^"]*"/g,' ').trim()
       const matches=[/(?:谢谢|多谢|感谢|辛苦了|\bthanks?\b|thank you)/i,/(?:修改|调整|再具体|再改|重写|换一个|\brevise\b|more detail)/i,/(?:核实|核对|依据|出处|证据|为什么|原理|\b(?:why|verify|source)\b)/i]

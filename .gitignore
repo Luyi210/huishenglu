@@ -33,6 +33,7 @@
 /desktop/*
 !/desktop/*.swift
 !/desktop/*.js
+!/desktop/voice.mjs
 !/desktop/*.css
 !/desktop/package.py
 !/.github/
@@ -90,7 +91,7 @@ __pycache__/
 conversations*.json
 registrations.json
 
-# Only the two reviewed fictional examples may be shipped with the guide.
+# Ship only reviewed fictional examples and matching guide illustrations.
 !/docs/images/tree.svg
 !/docs/stories/
 /docs/stories/*
@@ -114,3 +115,13 @@ registrations.json
 !/docs/stories/teacher-auto.jpg
 !/docs/stories/teacher-auto.vtt
 !/docs/images/check-download.png
+!/docs/images/ai-portrait.jpg
+!/docs/images/ai-timeline.jpg
+!/docs/images/ai-growth.jpg
+!/docs/images/ai-cinema.jpg
+!/docs/stories/bridge-gpt.html
+!/docs/stories/bridge-gpt.zip
+!/docs/stories/bridge-gpt.mp4
+!/docs/stories/bridge-gpt.vtt
+!/docs/stories/bridge-gpt.jpg
+!/docs/stories/bridge-gpt.md

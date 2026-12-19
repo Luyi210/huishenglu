@@ -30,9 +30,70 @@ function writingFor(cloud,angle){
   if(angle==='story')return writing
   return headings+focused[angle]+'请写两至四句，使用“你”称呼用户，避免直接引语、数字和夸张。材料不支持时坦率说明。'
 }
+// The four new views share a single compact evidence packet and one response.
+// The API does not receive UI metadata, conversation names or previous letters.
+const portraitKeys={thinking:'思维方式',learning:'学习习惯',creative:'创造力',decision:'决策偏好'}
+const shotScenes=['cover','plain','fall','fold','load','exhibit','letter','auto']
+const shotLengths=[20,25,27,27,30,30,24,15]
+function journeyRequest(material,allowed){
+  if(material.length>30||allowed.length!==material.length||material.some(r=>!r.text.trim()||r.text.length>360||
+    !/^\d{4}-\d{2}-\d{2}(?:（其他分支）)?$/.test(r.date)||r.chat<1||r.note?.length>68))throw Error('成长档案只使用有日期的本人发言节选。')
+  const refs={type:'array',items:{type:'integer'},minItems:1,maxItems:3}
+  const entry=object({label:string,detail:string,refs})
+  const step=object({label:string,body:string,refs})
+  const shot=object({voice:string,caption:string,scene:{type:'string',enum:shotScenes},refs})
+  const schema=object({
+    portrait:object(Object.fromEntries(Object.keys(portraitKeys).map(key=>[key,entry]))),
+    project:object({title:string,steps:{type:'array',items:step,minItems:1,maxItems:7}}),
+    changes:{type:'array',items:object({title:string,body:string,refs}),maxItems:3},
+    film:object({title:string,ending:string,shots:{type:'array',items:shot,minItems:8,maxItems:8}})
+  })
+  const instructions=base+
+    '一次完成四部分。输入每行为 [id,发言日期,本人原话,可选的旧深读提示]。旧提示仅作索引，按原话核实。每个 refs 必须填一到三个直接依据的 id。原文之外不填数字或引语。'+
+    'portrait 依次写思维方式、学习习惯、创造力、决策偏好。每项 label 十字内，detail 两句以内，用具体选择解释，区分提问和做过的事。无依据写线索不足，避免定性、诊断、打分。'+
+    'project 选最有连续性的一个项目，按时间列至多七步。每步 label 六字以内，body 四十字以内。计划不算完成。changes 每条用不同年份的证据对比方法和兴趣，最多三条。没有跨年证据就给空数组。少提不代表退步。'+
+    'film 为这个人写一部有铺垫与回扣的中文微电影。第一人称，从一个具体物件或悬念开始，细写阻碍、试法与后来的一次取舍，片尾留一个短问题。让人听得懂前因后果，克制，有停顿，不写鸡汤、统计、镜头指令或虚构台词。'+
+    '八幕 voice 是可以直接朗读的旁白，按顺序分别不超过 '+shotLengths.join('/')+' 个字（含标点），caption 是画面短句，用十五字以内，不照抄整段旁白。title 和 ending 各限十五字。首幕字幕用片名，末幕字幕用 ending。'+
+    'scene 是现有插图。通用选 auto，片尾 letter。仅当原文明示纸桥主题才可用 cover 折桥封面、plain 平纸、fall 压塌、fold 折痕、load 承重、exhibit 展览。依据情节选。只填约定的 JSON 对象。'
+  const input=JSON.stringify(material.map(r=>[r.id,r.date,r.text,...(r.note?[r.note]:[])]))
+  if(Buffer.byteLength(input)>11000)throw Error('成长档案的节选超过上限。')
+  return {stage:'journey',final:true,instructions,input,schema,allowed,material}
+}
+function validateJourney(value,{material,allowed},verify){
+  const arr=(rows,min,max)=>{
+    if(!Array.isArray(rows)||rows.length<min||rows.length>max)throw Error('成长档案的条目数量不完整。')
+    return rows
+  }
+  const safe=(v,max,ids)=>{
+    if(typeof v!=='string'||!v.trim()||[...v.trim()].length>max||/[\x00-\x1f<>＠@]|https?:|www\.|(?:\d[\s-]*){7}|(?:sk|ghp)[_-][a-z0-9_-]{6,}|密码[为是：:]|验证码[为是：:]|密钥[为是：:]/i.test(v))throw Error('成长档案存在缺失、过长或不宜展示的文字，请重试本步。')
+    return verify(v.trim(),ids)
+  }
+  const fields=(r,limits)=>{
+    const refs=[...new Set(arr(r?.refs,1,3))]
+    if(refs.some(i=>!Number.isSafeInteger(i)||!allowed.includes(i)))throw Error('成长档案的依据编号无法核对。')
+    const result={refs}
+    for(const [key,n] of Object.entries(limits))result[key]=safe(r[key],n,refs)
+    return result
+  }
+  const portrait=Object.entries(portraitKeys).map(([key,name])=>({name,...fields(value?.portrait?.[key],{label:18,detail:155})}))
+  const steps=arr(value?.project?.steps,1,7).map(s=>fields(s,{label:14,body:105}))
+  const project={title:safe(value.project.title,38,steps.flatMap(s=>s.refs)),steps}
+  const changes=arr(value?.changes,0,3).map(c=>fields(c,{title:32,body:150}))
+    .filter(c=>new Set(c.refs.map(i=>material[i-1].date.slice(0,4))).size>=2)
+  const bridge=material.some(r=>/纸桥|纸.{0,8}搭.{0,5}桥/.test(r.text))
+  const shots=arr(value?.film?.shots,8,8).map((s,i)=>{
+    if(!shotScenes.includes(s?.scene))throw Error('场景不在本机插图清单内。')
+    const scene=bridge||['letter','auto'].includes(s.scene)?s.scene:'auto'
+    return {scene,...fields(s,{voice:shotLengths[i]+5,caption:22})}
+  })
+  const ids=shots.flatMap(s=>s.refs)
+  const film={title:safe(value.film.title,18,ids),ending:safe(value.film.ending,18,ids),shots}
+  return {portrait,project,changes,film}
+}
+
 export function requestFor(stage,rows,angle,cloud){
   if(!Object.hasOwn(angles,angle))throw Error('阅读重点无效。')
-  const growing=stage==='reflections'||stage==='skills'
+  const growing=stage==='reflections'||stage==='skills'||(cloud&&stage==='journey')
   if(!(growing&&angle==='growth')&&!['read','merge','write'].includes(stage)||!Array.isArray(rows)||!rows.length||rows.length>450)throw Error('无效的分析批次。')
   const material=rows.map((r,i)=>{
     if(typeof r.text!=='string'||!['user','assistant'].includes(r.role)||typeof r.date!=='string'||!Number.isSafeInteger(r.chat))throw Error('消息格式无效。')
@@ -42,6 +103,7 @@ export function requestFor(stage,rows,angle,cloud){
   if(angle==='growth'&&(users.length!==material.length||stage==='write'))throw Error('成长手记只接收本人发言和相应的阶段笔记。')
   if(stage==='write'&&!users.length)throw Error('没有可用的用户文字，不能生成个人回顾。')
   const allowed=(users.length?users:material).map(r=>r.id)
+  if(stage==='journey')return journeyRequest(material,allowed)
   const at={type:'integer',enum:allowed}
   if(growing){
     const refs={type:'array',items:at,minItems:1,maxItems:3}
@@ -84,10 +146,15 @@ function validate(value,{final,allowed,material,stage}){
       if(!present(m.slice(1).find(Boolean)))throw Error('模型写出了一处未能在原话中找到的引语，已拦下。请重试本批。')
     }
     for(const m of line.matchAll(/[0-9]+(?:[.][0-9]+)?/g)){
+      // Calendar years may come from the linked message dates, never from the
+      // year selector alone. Other quantities still require verbatim evidence.
+      if(stage==='journey'&&m[0].length===4&&/^\s*年/.test(line.slice(m.index+4))&&
+        ids.some(id=>material[id-1].date.startsWith(m[0]+'-')))continue
       if(!present(m[0]))throw Error('模型加入了原话中未出现的数字，已拦下。请重试本批。')
     }
     return line
   }
+  if(stage==='journey')return validateJourney(value,{material,allowed},verify)
   const clean=(s,n)=>{
     if(typeof s!=='string'||!s.trim())throw Error('模型缺少必要字段。')
     return Array.from(s.trim()).slice(0,n).join('')

@@ -16,7 +16,7 @@ let deskTab='story',deskDemo=null
 function deskRange(year){return year?year+' 年':allInputLabel()}
 function deskHas(key){return scenes.some(s=>s[0]===key)}
 function deskSample(){
-  return isDemo&&!quickDemo&&current().year===2026
+  return isDemo&&!reading?.journeySample&&!quickDemo&&current().year===2026
 }
 function resetDeskArt(){
   stopBeat();setAuto(false);endProjection();stopMusic()
@@ -52,6 +52,7 @@ function desktopDeep(tab='story'){
   modal.classList.remove('private')
   if(!reading)return
   if(typeof tab==='string'&&Object.hasOwn(deskNames,tab))deskTab=tab
+  if(reading.journeySample)return showJourney()
   if(deskSample())return showCollection(deskDemo??=deskExample(),deskTab)
   if(isDemo&&!quickDemo){
     dialog('查看示例手记',para('摄影故事的六部分手记对应 2026 年。切回这一年就能试读，无需使用账号额度。')+action('desk2026','读 2026 年手记','primary'))
@@ -67,10 +68,10 @@ function desktopDeep(tab='story'){
 function refreshDesktop(){
   if(!reading||deskLib.hidden)return
   const b=current(),sample=deskSample(),done=deepJob?.result
-  const heading=sample?'从第一张照片，<br>到一本摄影集。':b.pasted?'你留下的对话片段':b.year?b.year+' 年，你和<br>ChatGPT 的故事':'你和 ChatGPT<br>聊过的这些年'
+  const heading=reading.journeySample?'从一张纸，<br>到一场展览。':sample?'从第一张照片，<br>到一本摄影集。':b.pasted?'你留下的对话片段':b.year?b.year+' 年，你和<br>ChatGPT 的故事':'你和 ChatGPT<br>聊过的这些年'
   const message=sample?'摄影故事的预写样例，无需登录。':isDemo&&!quickDemo?'切换到 2026 年，试读六部分摄影故事。':done?
-    '已完成 '+deskRange(done.year)+' · '+angles[deepJob.angle]+'。仅保留在这次打开的年报里。':
-    (deepJob?.reader?'已清点 '+deskRange(deepJob.reader.year)+'。核对用量后继续。':'一次生成六部分。只读你的发言，发送给 OpenAI 前由你确认范围与用量。')
+    '已完成 '+deskRange(done.year)+' · '+(done.journey?(done.reports?'十项深读':'四项成长档案'):angles[deepJob.angle])+'。仅保留在这次打开的年报里。':
+    (deepJob?.reader?'已清点 '+deskRange(deepJob.reader.year)+'。核对用量后继续。':'可选十项完整深读，或一次生成四项成长档案。跨年分析请先选全部记录。发送给 OpenAI 前由你确认。')
   const verb=isDemo&&!quickDemo?'读示例手记':done?'打开深读报告':deepJob?.reader?'继续深读':choices.length?'生成全部深读':'登录并生成深读'
   const links=[]
   const add=(key,title,subtitle,call)=>links.push({key,title,subtitle,call})
@@ -91,15 +92,29 @@ function refreshDesktop(){
     <div class="deskFeature"><button class="primary" id="deskStory">${icon('play')}看 ${scenes.length} 幕故事</button>
     <button id="deskCinema"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 4v16M18 4v16M2 9h4m-4 6h4M18 9h4m-4 6h4M10 9l5 3-5 3z"/></svg>我的年度电影</button></div></div>
     <div class="deskArt">${b.frames.length?filmArt(b,loudestFrame(b)).replaceAll('filmWindow','libraryFilm'):cover(b.year||'回声录')}</div></section>
+    <nav class="journeyNav" aria-label="成长档案"><b>成长档案</b>
+      <button data-file="portrait">年度人格画像</button><button data-file="project">人生项目时间轴</button>
+      <button data-file="changes">跨年度成长对比</button><button data-file="film">项目电影 →</button></nav>
     <section class="deskRead"><div class="deskIntro"><h2>${isDemo?'示例深读':'私人深读'}</h2><p>${txt(message)}</p></div>
       <div class="deskActions"><button id="deskDeep">${txt(verb)}</button>${!isDemo||quickDemo?'<button class="plain" id="deskAccount">账号与用量</button>':''}</div>
       <div class="deskTabs">${Object.entries(deskNames).map(([key,label])=>`<button data-report="${key}" data-lens="${key}">${label}</button>`).join('')}</div>
     </section>
     <section class="deskGrid">${links.map(({key,title,subtitle},i)=>`<button data-report="${key}" data-route="${i}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${deskIcons[key]}"/></svg></i><span>${title}<small>${txt(subtitle)}</small></span></button>`).join('')}</section>
     <p class="deskStatus">${isDemo?'虚构记录 · 统计按示例重新计算。':reading.partial?txt(reading.notice):'年度统计在此设备上完成，章节按记录内容显示。'} 关闭年报前请保存需要的内容。</p>`
-  el('deskCinema').onclick=()=>cinemaEditor(b)
+  if(reading.journeySample)deskLib.querySelector('.deskRead').remove()
+  if(done?.journey){
+    deskLib.querySelector('.journeyNav b').textContent='GPT 成长档案'
+    if(!reading.journeySample&&!done.reports){
+      const nav=deskLib.querySelector('.deskTabs')
+      nav.innerHTML='<button id="saveJourney">保存四项报告</button><button id="journeyRange">改选深读范围</button>'
+      el('saveJourney').onclick=()=>saveJourneyReport(deepJob)
+      el('journeyRange').onclick=changeDeep
+    }
+  }
+  deskLib.querySelectorAll('[data-file]').forEach(btn=>btn.onclick=()=>showJourney(btn.dataset.file))
+  el('deskCinema').onclick=()=>done?.journey?showJourney('film'):cinemaEditor(b)
   el('deskStory').onclick=()=>launchDeskScene('first')
-  el('deskDeep').onclick=()=>desktopDeep(isDemo?'notes':'story')
+  if(el('deskDeep'))el('deskDeep').onclick=()=>desktopDeep(isDemo?'notes':'story')
   attach('deskAccount',()=>showPlanAccount())
   deskLib.querySelectorAll('[data-route]').forEach(btn=>btn.onclick=links[Number(btn.dataset.route)].call)
   deskLib.querySelectorAll('[data-lens]').forEach(btn=>{
@@ -120,7 +135,7 @@ function installLibrary(){
   el('exit').setAttribute('title','清空并返回首页')
   const leave=el('exit').onclick
   el('exit').onclick=()=>{
-    if(!deepJob?.result&&!deepJob?.progress)return leave()
+    if(reading?.journeySample||!deepJob?.result&&!deepJob?.progress)return leave()
     modal.classList.remove('private')
     dialog('清空这份年报？',para('原始导出文件会保留。未保存的深读内容和进度将从应用中清除。')+
       '<div class="actions">'+action('keepOpen','继续阅读','primary')+action('exitNow','清空并返回','plain')+'</div>')
@@ -134,6 +149,18 @@ function installLibrary(){
   primary.innerHTML=icon('file')+'导入 ZIP / JSON'
   el('officialExport').before(primary)
   el('demo').innerHTML=icon('play')+'试读完整年报'
+  el('demo').insertAdjacentHTML('beforebegin','<button id="journeyDemo">试读三年成长档案</button>')
+  el('journeyDemo').textContent='试读 GPT 三年成长档案'
+  el('journeyDemo').onclick=()=>{
+    const report=makeReport()
+    journeySample().forEach(chat=>report.add(chat))
+    const result=report.finish()
+    result.journeySample=true
+    openStory(result,true,[])
+    deepJob=paperBridgeExample()
+    refreshDesktop()
+    showJourney()
+  }
   el('tryTree').hidden=true
   el('useGPT').textContent='Continue with ChatGPT'
   el('useGPT').classList.add('siwc')

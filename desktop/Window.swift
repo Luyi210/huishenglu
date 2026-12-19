@@ -458,6 +458,21 @@ final class Reader: NSObject, NSApplicationDelegate, NSWindowDelegate,
             el('saveFile').click()
             el('dismiss').click()
             el('exit').click()
+            el('journeyDemo').click()
+            info.journeyItems=deepJob.result.journey.sampled
+            info.traits=document.querySelectorAll('.jDeepTraits article').length
+            document.querySelector('[data-journey="project"]').click()
+            info.milestones=document.querySelectorAll('.jThread li').length
+            document.querySelector('[data-journey="changes"]').click()
+            info.changes=document.querySelectorAll('.jChanges article').length
+            document.querySelector('[data-journey="film"]').click()
+            info.script=document.querySelectorAll('[data-jump-shot]').length
+            el('jEdit').click()
+            info.gptFilm=el('cinTitle').value===deepJob.result.journey.film.title &&
+              document.querySelectorAll('.cinStoryRow').length===8 && !!el('cinSpeech7').value
+            info.localVoice=!el('cinVoice').disabled
+            el('dismiss').click()
+            el('exit').click()
             const zip=Uint8Array.from(atob('UEsDBBQAAAAIAGWVk130ma+0lwAAANgAAAAbAAAAZGF0YS9jb252ZXJzYXRpb25zLTAwMS5qc29ui65WykxRslJQSq1IzC3ISVXSUVAqySwBMoBiz5fserKvGySUm1pcnJieWgwUja5WKsqHyJcWpxaBZJOLUhNLUuNLMnNBwobmZhYGYACSys8rSc0rAal+1jHxWfPmZ929T3Y0PN2z4Hnr8ued7Y8bmpRqdRQQZiYWF2cWlyQCteA02BLN4BfrpwLR81XTX+zbCTYvtjYWAFBLAQIUAxQAAAAIAGWVk130ma+0lwAAANgAAAAbAAAAAAAAAAAAAACAAQAAAABkYXRhL2NvbnZlcnNhdGlvbnMtMDAxLmpzb25QSwUGAAAAAAEAAQBJAAAA0AAAAAAA'),s=>s.charCodeAt(0))
             importFiles([new File([zip],'sample.zip',{type:'application/zip'})])
             return true
@@ -477,7 +492,7 @@ final class Reader: NSObject, NSApplicationDelegate, NSWindowDelegate,
                         browser.evaluateJavaScript("""
                           JSON.stringify({...window.echoSmokeStats,saveDialog:\(self.smokeExport),authBridge:\(self.smokeCallback),
                             person:deepJob?.reader?.counts?.user,assistant:deepJob?.reader?.counts?.assistant,
-                            consent:!!el('runDeep'),fail:el('runDeep')?'':el('heading').textContent})
+                            modes:el('journeyMode')?.options.length,consent:!!el('runDeep'),fail:el('runDeep')?'':el('heading').textContent})
                           """) { value, _ in self.finishSmoke(value as? String) }
                     }
                 }

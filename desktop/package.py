@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 NAME = '回声录'
 IDENTIFIER = 'app.huishenglu.mac'
-SERVICES = ['share-server.mjs', 'account.mjs', 'plan-model.mjs', 'plan-server.mjs', 'stream.mjs']
+SERVICES = ['share-server.mjs', 'account.mjs', 'plan-model.mjs', 'plan-server.mjs', 'stream.mjs', 'voice.mjs']
 APP = ROOT / (NAME + '.app')
 ZIP = ROOT / (NAME + '-Mac-Apple芯片.zip')
 NODE = Path('/usr/local/bin/node')
@@ -81,7 +81,7 @@ def resources(res, helpers):
         'Node.js 及随附组件的许可和版权声明详见 Node-LICENSE.txt。\n',encoding='utf-8')
     (res / 'ai').mkdir()
     sources = [(HERE / PAGE, res / PAGE)]
-    sources.extend((ROOT / 'ai' / name, res / 'ai' / name) for name in SERVICES)
+    sources.extend(((HERE if name == 'voice.mjs' else ROOT / 'ai') / name, res / 'ai' / name) for name in SERVICES)
     for src, dest in sources:
         if src.is_symlink() or not src.is_file():
             raise ValueError(src)
@@ -125,7 +125,7 @@ def package(tmp):
             'CFBundleIdentifier': IDENTIFIER, 'CFBundleExecutable': binary.name,
             'CFBundleIconFile':'Echo.icns', 'CFBundlePackageType':'APPL',
             'CFBundleInfoDictionaryVersion':'6.0',
-            'CFBundleShortVersionString':'1.1.0', 'CFBundleVersion':'2',
+            'CFBundleShortVersionString':'1.2.0', 'CFBundleVersion':'3',
             'CFBundleDevelopmentRegion':'zh-Hans',
             'CFBundleLocalizations':['zh-Hans'],
             'LSApplicationCategoryType':'public.app-category.productivity',
@@ -170,7 +170,19 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--icon-only', type=Path, metavar='DEST.icns',
                         help='Only render the icon to the specified file')
+    parser.add_argument('--growth-trial', action='store_true',
+                        help='Build an isolated local preview without replacing a published bundle')
+    parser.add_argument('--gpt-trial', action='store_true',
+                        help='Build the local GPT preview separately from earlier previews')
     args = parser.parse_args()
+    if args.growth_trial or args.gpt_trial:
+        variant = 'GPT深读试用' if args.gpt_trial else '成长试用'
+        NAME = '回声录·' + variant
+        IDENTIFIER += '.gpttrial' if args.gpt_trial else '.growthtrial'
+        destination = ROOT / variant
+        destination.mkdir(exist_ok=True)
+        APP = destination / (NAME + '.app')
+        ZIP = destination / (NAME + '-Mac-Apple芯片.zip')
     with TemporaryDirectory(prefix='echo-mac-', dir='/private/tmp') as tmp:
         if args.icon_only:
             icon(Path(tmp), args.icon_only.resolve())

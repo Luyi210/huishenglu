@@ -14,7 +14,7 @@ function finish(result){
     '<title>'+title+' · 回声录</title><style>body{margin:0;color:#fff9e9;background:#204ad5;font:18px/1.7 system-ui;display:grid;place-items:center;min-height:100svh}main{max-width:24em;padding:28px}h1{font-size:1.7em;color:#ffe05b}</style>'+
     '<main>回声录　/　年度来信<h1>'+title+'</h1><p>'+body+'</p><small>可以关闭此标签页。</small></main></html>'
 }
-export function createPlanRoutes({origin,html,folder,request=fetch,desktop=false,native=false,control,touch=()=>{}}){
+export function createPlanRoutes({origin,html,folder,request=fetch,desktop=false,native=false,voice,control,touch=()=>{}}){
   const accounts=createAccounts({origin,folder,request})
   const gc=setInterval(()=>accounts.clean(),60000)
   gc.unref()
@@ -32,7 +32,7 @@ export function createPlanRoutes({origin,html,folder,request=fetch,desktop=false
         touch()
         accounts.openPage(token)
         res.writeHead(200,{'Content-Type':'text/html;charset=utf-8'})
-        return res.end(pageHTML.replace('/*AI_SETTINGS*/null',()=>JSON.stringify({provider:'chatgpt',model:'',token,desktop,...(native?{native}: {})})))
+        return res.end(pageHTML.replace('/*AI_SETTINGS*/null',()=>JSON.stringify({provider:'chatgpt',model:'',token,desktop,...(native?{native,voice:!!voice}: {})})))
       }
       if(req.url.startsWith('/auth/callback?')){
         const u=new URL(req.url,origin)
@@ -54,6 +54,7 @@ export function createPlanRoutes({origin,html,folder,request=fetch,desktop=false
     touch()
     const op=req.url.slice('/plan/'.length)
     if(native&&op==='pulse')return end(200,{ok:true})
+    if(native&&voice&&op==='voice')return voice(req,res,end)
     if(desktop&&!native&&(op==='pulse'||op==='stop'))return control(op,res,end)
     if(op==='status')return end(200,accounts.status(p))
     if(op==='cancel'){accounts.cancel(p);return end(200,{ok:true})}

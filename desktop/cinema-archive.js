@@ -5,7 +5,7 @@ function cinemaArchive(html,b){
   const limit=2*1024*1024
   if(typeof html!=='string'||html.length>limit||new TextEncoder().encode(html).length>limit)
     fail('深读报告不能超过 2 MB。可以改用本机选材。')
-  const invalid=()=>fail('请选择回声录保存的完整六部分 HTML 年报。')
+  const invalid=()=>fail('请选择回声录保存的完整 HTML 深读年报。')
   const mismatch=()=>fail('这份年报与当前记录的范围、统计或原话不匹配。请检查年份与导入文件。')
   const noQuotes=()=>fail('这份年报没有附上原话。请在保存整本报告时勾选「附上引用的本人发言节选与日期」，或改用本机选材。')
   const year=Number(b.year)||0
@@ -17,7 +17,7 @@ function cinemaArchive(html,b){
   if(!/^<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\s*<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>回声录 · [^<]+<\/title>\s*(?:<style>[^<]*<\/style>\s*){2}$/.test(head)||/@import|url\s*\(/i.test(head))invalid()
   const body=html.slice(start)
   // Enumerate all allowed tags. Text nodes in the export are entity-escaped.
-  const tags=/<(?:\/?(?:main|header|nav|figure|h[1-4]|small|p|ul|li|span|i|blockquote)|\/(?:b|a|section|html)|b style="width:\d{1,3}\.\d{2}%"|(?:a href="#|section id=")(?:story|tree|notes|project|choices|next)")>/g
+  const tags=/<(?:\/?(?:main|header|nav|figure|h[1-4]|small|p|ul|li|span|i|blockquote)|\/(?:b|a|section|html)|b style="width:\d{1,3}\.\d{2}%"|(?:a href="#|section id=")(?:story|tree|notes|project|choices|next|portrait|timeline|changes|film)")>/g
   if(body.replace(tags,'').includes('<'))invalid()
   const header=body.match(/^<main><header><small>回声录　·　(私人|示例)报告<\/small><h1>([^<]+)<\/h1>\s*<p>活跃 ([\d,]+) 天　·　([\d,]+) 段对话　·　发出 ([\d,]+) 条消息<\/p>\s*<small>([^<]*)<\/small><\/header>/)
   if(!header)invalid()
@@ -36,7 +36,10 @@ function cinemaArchive(html,b){
   const sections=body.split('<section id="')
   const names=['story','tree','notes','project','choices','next']
   const titles=['整体回顾','个人技能树','成长手记','项目推进','选择标准','待解问题']
-  if(sections.length!==7)invalid()
+  if(sections.length===11){
+    names.push('portrait','timeline','changes','film')
+    titles.push('年度人格画像','人生项目时间轴','跨年度成长对比','年度电影剧本')
+  }else if(sections.length!==7)invalid()
   const available=new Map()
   for(const row of b.cinemaRows||[]){
     if((row.role&&row.role!=='user')||!row.text||!row.date)continue
@@ -67,8 +70,16 @@ function cinemaArchive(html,b){
   names.forEach((key,i)=>{
     const section=sections[i+1]
     const prefix=key+'"><h2>'+titles[i]+'</h2>'
-    const suffix='</section>'+(i===5?'</main></html>':'')
+    const suffix='</section>'+(i===names.length-1?'</main></html>':'')
     if(!section.startsWith(prefix)||!section.endsWith(suffix))invalid()
+    if(i>=6){
+      // A saved script is prose, never trusted input to a film or a model.
+      // Validate its citations without letting extra sections establish that
+      // an unrelated legacy report matches the current import.
+      if(i===6&&matched.size<Math.min(3,b.total))mismatch()
+      sources(section)
+      return
+    }
     const groups=section.slice(prefix.length,-suffix.length).split('<h3>')
     if(groups.shift()!==''||!groups.length||groups.length>6)invalid()
     for(const group of groups){

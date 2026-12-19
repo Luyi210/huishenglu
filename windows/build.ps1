@@ -39,15 +39,29 @@ try {
         Copy-Item "$stage\sdk\lib\net462\Microsoft.Web.WebView2.$component.dll" $app
     }
 
+    # Test the same reader/validator that is shipped. Normalize only the test
+    # process time zone because the evidence was authored in Shanghai.
+    $savedTZ = $env:TZ
+    try {
+        $env:TZ = 'Asia/Shanghai'
+        foreach ($case in @('journey-data','journey-plan','ai-journey','journey-book')) {
+            & "$app\node.exe" "$root\test\$case.cjs"
+            Check-Exit $case
+        }
+    } finally {
+        $env:TZ = $savedTZ
+    }
+
     & "$app\node.exe" "$root\annual\build.mjs" --desktop
     Check-Exit 'Page compilation'
     $page = "$root\desktop\年度故事.html"
     if (!(Get-Content -Raw $page).Contains('/*AI_SETTINGS*/null')) { throw 'Missing account placeholder' }
     Copy-Item $page $app
-    foreach ($service in @('share-server','account','plan-server','plan-model','stream')) {
-        & "$app\node.exe" --check "$root\ai\$service.mjs"
+    foreach ($service in @('share-server','account','plan-server','plan-model','stream','voice')) {
+        $source = if ($service -eq 'voice') { "$root\desktop\voice.mjs" } else { "$root\ai\$service.mjs" }
+        & "$app\node.exe" --check $source
         Check-Exit $service
-        Copy-Item "$root\ai\$service.mjs" "$app\ai"
+        Copy-Item $source "$app\ai"
     }
     if (Select-String -Path "$app\*.html","$app\ai\*.mjs" -Pattern 'TEST-ACCESS|TEST-REFRESH|/Users/|私享试读|rewind-bridge|echo-reader-check') {
         throw 'Unexpected development material in app'

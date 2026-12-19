@@ -80,3 +80,18 @@
  .cinCuts button{min-width:32px}
  .cinSettings{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 }
+.cinStoryChecks,.cinStoryRow>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cinStoryChecks{margin:7px 0 0;padding-top:3px;border-top:1px solid var(--edge);flex-wrap:wrap}
+.cinStoryChecks label:has(:disabled){opacity:.54}
+.cinStoryChecks input{accent-color:#204bdc;margin:0}
+#cinPanel .cinStoryChecks+#cinHelp{margin:0 0 8px}
+#cinPanel .cinStoryRow{border-left:3px solid #17275827;padding:4px 9px 9px 10px;margin-top:13px;scroll-margin-top:8px}
+#cinPanel .cinStoryRow.cinHere{border-color:#305ce0;background:#eeeddd;border-radius:0 10px 10px 0}
+#cinPanel .cinStoryRow .cinText{margin-top:5px}
+#cinPanel .cinStoryRow select{max-width:148px;min-height:34px;font-size:13px;padding:4px 8px}
+#cinPanel .cinStoryRow button,#cinScript>#cinResetVoice{font-size:14px;padding:5px 0;min-height:34px;color:#1641ad;font-weight:700}
+#cinPanel .cinStoryRow button:hover,#cinScript>#cinResetVoice:hover{text-decoration:underline;text-underline-offset:4px}
+.cinStoryRow details{font-size:13px;line-height:1.55;margin:7px 0 0 37px}
+.cinStoryRow summary{cursor:pointer;color:#2249b7}
+#cinema .cinStoryRow p{font-size:13px;line-height:1.6;overflow-wrap:anywhere;margin:6px 0 0}
+.cinStoryRow time{display:block;color:#475373}

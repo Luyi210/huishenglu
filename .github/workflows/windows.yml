@@ -8,6 +8,9 @@ on:
       - .github/workflows/windows.yml
       - desktop/*.js
       - desktop/*.css
+      - desktop/*.mjs
+      - test/journey*.cjs
+      - test/ai-journey.cjs
       - annual/**
       - src/**
       - ai/**

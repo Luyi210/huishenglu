@@ -52,7 +52,7 @@ function bindDeep(){
   }
 }
 const angles={story:'整体回顾',growth:'成长手记与技能树',project:'我一步步推进了什么',choices:'我坚持了哪些标准',next:'哪些问题值得再想想'}
-if(engine?.native)angles.combined='完整深读 · 六部分'
+if(engine?.native)angles.combined='深读报告与成长档案'
 function startDeep(preferred){
   modal.classList.remove('private')
   if(!engine)return infoDeep()
@@ -71,7 +71,7 @@ function startDeep(preferred){
   if(preferred==='growth'){el('deepAngle').value='growth';el('deepYear').value=el('year').value}
   if(engine.native){el('deepAngle').value='combined';el('deepYear').value=el('year').value}
   el('deepAngle').onchange=()=>el('deepAbout').textContent=(el('deepAngle').value==='growth'?
-    '只读你发出的可见文字，逐批提取线索。最后选最多 21 段原话，写五节手记并画出技能树。':el('deepAngle').value==='combined'?'只读你的发言，一次完成六部分深读。':'包含用户和 GPT 的可见文字。')+
+    '只读你发出的可见文字，逐批提取线索。最后选最多 21 段原话，写五节手记并画出技能树。':el('deepAngle').value==='combined'?'只读你的发言。下一步可选择完整深读、四项成长档案或原六部分。':'包含用户和 GPT 的可见文字。')+
     '包含已保留的其他分支，跳过系统、工具消息与无文字附件。不同分支可能代表不同尝试。'
   el('deepAngle').onchange()
   el('prepare').onclick=()=>prepare(Number(el('deepYear').value),el('deepAngle').value)
@@ -89,7 +89,9 @@ function prepare(year,angle){
     if(data.result){
       w.terminate()
       deepWorker=null
-      deepJob={angle,reader:makeReader(data.result,angle==='combined'?'combined':angle==='growth'),demo:isDemo}
+      const reader=angle==='combined'&&typeof makeJourneyReader==='function'?makeJourneyReader(data.result,reading):
+        makeReader(data.result,angle==='combined'?'combined':angle==='growth')
+      deepJob={angle,reader,demo:isDemo}
       reviewConsent(deepJob)
     }else if(modal.open)modal.querySelector('progress').value=data.progress
   }
@@ -103,30 +105,42 @@ function coverage(reader,growth=false){
 function reviewConsent(state,error='',code=''){
   const reader=state.reader
   dialog(error?'深读已暂停':'确认深读范围',coverage(reader,state.angle==='growth'||state.angle==='combined')+small('阅读重点　'+angles[state.angle])+
-    (state.angle==='combined'?para('逐批阅读本人的可见文字，包括保留的其他分支。选取代表性原话，生成整体回顾、技能树、成长手记、项目推进、选择标准和待解问题。'):'')+
+    (reader.mode?journeyConsent(reader):state.angle==='combined'?para('逐批阅读本人的可见文字，包括保留的其他分支。选取代表性原话，生成整体回顾、技能树、成长手记、项目推进、选择标准和待解问题。'):'')+
     (state.angle==='growth'?para('逐批读完你在所选范围内的发言，再选最多 21 段原话写手记、画技能树。'):'')+
     (state.demo?small('当前使用虚构示例。'):reading?.partial?small(reading.notice):'')+
     (error?'<p role="alert">'+txt(error)+'</p>':'')+
     (usePlan?(code==='limit'?'<div class="usageAlert">'+usageLink+'</div>':'')+modelMenu()+para('确认后，所选原文、日期、角色和笔记将发送给 OpenAI，消耗你授权的套餐用量或可用点数。')+
       '<button class="plain" id="managePlan">账号与模型设置</button>':
     developmentAdapter.consent(engine))+
-    small('预计共 '+num(reader.estimated())+' 次模型调用，刷新后进度清空。')+
+    small(reader.checkpoint?'六部分已保留，只需再请求一次。关闭年报后进度清空。':'预计共 '+num(reader.estimated())+' 次模型调用，刷新后进度清空。')+
+    (reader.checkpoint?'<button id="existingBook">先查看已生成的六部分</button>':'')+
     '<div class="actions"><button class="primary" id="runDeep">'+(usePlan?'同意发送并使用套餐':developmentAdapter.action(engine,state))+'</button><button id="resetDeep">重新选择</button></div>')
   if(usePlan){
     bindModel()
     el('managePlan').onclick=()=>showPlanAccount(()=>reviewConsent(state))
     if(code==='limit')el('runDeep').className='secondary'
   }
+  if(el('journeyMode'))el('journeyMode').onchange=e=>{
+    reader.select(e.target.value)
+    reviewConsent(state)
+    el('journeyMode').focus()
+  }
+  if(el('existingBook'))el('existingBook').onclick=()=>{
+    state.result=reader.checkpoint
+    state.model=state.model||engine.model
+    refreshDesktop()
+    showCollection(state)
+  }
   el('runDeep').onclick=()=>runDeep(state)
   el('resetDeep').onclick=()=>{deepJob=null;startDeep(engine?.native?'select':state.angle);if(el('deepYear'))el('deepYear').value=String(reader.year)}
 }
 function updateProgress(state,p){
   state.progress=p
-  const name=({read:'逐批阅读原文',merge:'合并阶段笔记',reflections:'整理五节成长手记',skills:'绘制个人技能树'})[p.stage]||'写私人回信'
+  const name=({journey:'编写画像、时间轴、跨年对比和八幕电影',read:'逐批阅读原文',merge:'合并阶段笔记',reflections:'整理五节成长手记',skills:'绘制个人技能树'})[p.stage]||'写私人回信'
   const pct=Math.floor(100*p.completed/p.estimate)
   el('deepProgress').value=pct
   el('deepStatus').textContent=(p.stage==='write'&&p.angle?angles[p.angle]:name)+'　'+pct+'%'
-  el('deepCount').textContent='模型任务 '+num(p.completed+1)+' / '+num(p.estimate)+'　已读原文 '+num(p.next)+' / '+num(p.total)+' 批'
+  el('deepCount').textContent=p.stage==='journey'?'四项共用 '+num(p.sampled)+' 条本人节选 · 一次生成':'模型任务 '+num(p.completed+1)+' / '+num(p.estimate)+'　已读原文 '+num(p.next)+' / '+num(p.total)+' 批'
 }
 async function runDeep(state){
   if(state.controller)return
@@ -157,7 +171,8 @@ async function runDeep(state){
     }
     if(el('deepBtn'))el('deepBtn').textContent='查看 AI 私人总结'
     if(modal.open){
-      if(answer.reports&&engine?.native)showCollection(state,deskTab)
+      if(answer.journey&&!answer.reports)showJourney('portrait',false,state)
+      else if(answer.reports&&engine?.native)showCollection(state,deskTab)
       else displayResult(state)
     }
   }catch(e){
@@ -193,6 +208,7 @@ function showJournal(state) {
   append()
 }
 function displayResult(state,pane='notes'){
+  if(state.result.journey&&!state.result.reports)return showJourney('portrait',false,state)
   if(state.result.reports)return showCollection(state,pane==='tree'?'tree':'story')
   const a=state.result,r=a.report
   const range=a.year?a.year+' 年':allInputLabel()

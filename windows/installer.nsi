@@ -11,15 +11,15 @@ InstallDir "$LOCALAPPDATA\Programs\Huishenglu"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 ManifestDPIAware True
-VIProductVersion "1.1.0.0"
+VIProductVersion "1.2.0.0"
 VIAddVersionKey "ProductName" "回声录"
 VIAddVersionKey "FileDescription" "回声录 Windows 安装程序"
-VIAddVersionKey "FileVersion" "1.1.0"
+VIAddVersionKey "FileVersion" "1.2.0"
 VIAddVersionKey "LegalCopyright" "Luyi210"
 !define MUI_ICON "Echo.ico"
 !define MUI_UNICON "Echo.ico"
 !define MUI_WELCOMEPAGE_TITLE "安装回声录"
-!define MUI_WELCOMEPAGE_TEXT "把你与 ChatGPT 的对话做成年报和年度电影。$\r$\n$\r$\n将为当前用户安装回声录，并在桌面和开始菜单创建快捷方式。若缺少 Microsoft Edge WebView2 运行时，安装程序会联网从微软获取。$\r$\n$\r$\n如果正在使用旧版，请先保存报告并退出。"
+!define MUI_WELCOMEPAGE_TEXT "导入 ChatGPT 对话，回看成长轨迹，制作带字幕和旁白的年度电影。$\r$\n$\r$\n将为当前用户安装回声录，并在桌面和开始菜单创建快捷方式。若缺少 Microsoft Edge WebView2 运行时，安装程序会联网从微软获取。$\r$\n$\r$\n如果正在使用旧版，请先保存报告并退出。"
 !define MUI_WELCOMEPAGE_TITLE_3LINES
 !define MUI_WELCOMEPAGE_BUTTON "安装"
 !insertmacro MUI_PAGE_WELCOME
@@ -78,7 +78,7 @@ Section
     CreateShortCut "$SMPROGRAMS\回声录.lnk" "$INSTDIR\Huishenglu.exe"
     CreateShortCut "$DESKTOP\回声录.lnk" "$INSTDIR\Huishenglu.exe"
     WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "回声录"
-    WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "1.1.0"
+    WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "1.2.0"
     WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "Luyi210"
     WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\Huishenglu.exe"
     WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
@@ -96,6 +96,7 @@ Section "Uninstall"
     Delete "$INSTDIR\ai\share-server.mjs"
     Delete "$INSTDIR\ai\plan-server.mjs"
     Delete "$INSTDIR\ai\plan-model.mjs"
+    Delete "$INSTDIR\ai\voice.mjs"
     Delete "$INSTDIR\ai\stream.mjs"
     RMDir "$INSTDIR\ai"
     Delete "$INSTDIR\Huishenglu.exe"

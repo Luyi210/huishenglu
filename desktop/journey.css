@@ -1,0 +1,152 @@
+
+.nativeApp #home .aiLinks{flex-wrap:wrap;gap:10px 22px}
+.nativeApp #home #journeyDemo{color:#ffef8b;font-weight:750}
+.nativeApp #modal.private:has(#journey){color-scheme:light;width:min(1100px,96vw);max-height:94svh;padding:20px clamp(15px,3vw,40px) 28px;border:none;overscroll-behavior:contain}
+#modal.private:has(#journey)>div{padding:0;top:0;margin:0}
+.journeyNav,.jTabs,.jByYear,.jIdentity,.jMeta,.jActions,.jFilter,.jFilter form,.jFilter label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.journeyNav{padding:12px 20px;border-radius:19px;background:#ffe7ac;margin-block:18px}
+.journeyNav b{font-size:21px;margin-right:auto}
+.journeyNav button,#journey button,#journey select,#journey input{box-sizing:border-box;min-height:40px;min-width:0;line-height:1.35;background:transparent;cursor:pointer;appearance:auto;font:inherit;color:#173778;border:none;border-radius:12px;padding:8px 14px;margin:0}
+.journeyNav button{background:#fff9e9;font-weight:650;font-size:16px}
+.journeyNav button:hover,#journey button:hover{background:#e4ebff;color:#132753}
+#journey{--jblue:#224dcc;--jink:#152856;--jline:#1e3b681f;color:var(--jink);font:500 15px/1.62 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+#journey *{box-sizing:border-box}
+#journey :is(p,small,h3,h4,ol){margin:0;letter-spacing:0}
+#journey p{font-size:15px;line-height:1.6;color:#455475}
+#journey small,#journey time,.jIdentity{font-size:13px;line-height:1.55;color:#526181}
+.jIdentity,.jMeta,.jActions,.jByYear{justify-content:space-between}
+.jIdentity{margin:6px 0 14px}
+#journey summary{cursor:pointer;color:var(--jblue);font-weight:660}
+.jIdentity details[open]{flex-basis:100%;background:#ffefc7;border-radius:9px;padding:9px 15px}
+.jTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#ebe9dd;padding:5px;border-radius:16px}
+#journey .jTabs button{font-weight:700;min-height:47px;font-size:16px;display:flex;gap:10px;justify-content:center;align-items:center;padding:8px 5px}
+#journey button[aria-pressed=true],#journey .jBlue{color:white;background:var(--jblue)}
+#journey button[aria-pressed=true] small{color:#ffea8b}
+#journey .jBlue:hover{background:#143790}
+#journey button:focus-visible,#journey :is(summary,select,input):focus-visible{outline:3px solid #ed662b;outline-offset:2px}
+#journey h3{font-size:clamp(23px,3.1vw,35px);line-height:1.25;color:var(--jink);margin:4px 0 8px;font-weight:800}
+#journey h4{font-size:21px;color:var(--jink);line-height:1.4;font-weight:750;margin:18px 0 9px}
+#journey .jIntro{margin:22px 0 18px;max-width:850px}
+#journey .jIntro small{font-weight:650;color:#2251ba}
+#journey select,#journey input{border:1px solid #c7c6bb;max-width:100%;width:auto;border-radius:9px;background:#fffef6;padding:7px 10px}
+#journey input{cursor:text;flex:1;width:190px}
+#journey select{max-width:300px}
+#journey .jByYear select{margin-left:6px}
+.jTraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.jTraits article{background:#e2ecff;padding:20px 23px;border-radius:18px}
+.jTraits article:nth-child(2){background:#e1f1d8}
+.jTraits article:nth-child(3){background:#ffe5bb}
+.jTraits article:nth-child(4){background:#f6e3df}
+#journey .jTraits h4{font-size:27px;margin:7px 0}
+.jMeta b{font-size:16px}
+.jMeta span{font-size:13px}
+.jTraits details{margin-top:11px;border-top:1px solid var(--jline);padding-top:10px}
+.jQuote{font-size:15px;line-height:1.55;border-left:3px solid #52678b5c;padding:0 0 0 12px;margin:12px 0 5px}
+.jQuote time,#journey .jTimeline small{display:block}
+.jFilter{gap:10px 20px}
+.jFilter form{flex:1 1 230px}
+#journey .jFilter label{min-width:0}
+#journey .jFilter button,#journey #jAll{background:#e5ebfa;font-weight:700}
+#jMsg{color:#a23718}
+.jActions{margin:14px 0}
+#journey .jTimeline{list-style:none;padding:0}
+.jTimeline li{color:#152856;margin:0;line-height:1.63;display:grid;grid-template-columns:112px 69px 1fr;align-items:start;gap:15px;position:relative;border-top:1px solid var(--jline);padding:15px 0;font-size:17px;font-weight:600;isolation:isolate}
+#journey .jTimeline time{font-size:15px;font-variant-numeric:tabular-nums;padding:3px 0}
+.jTimeline li:not(:last-child):before{content:"";position:absolute;left:161px;top:30px;bottom:-20px;border-left:1px dashed #9babbc;z-index:-1}
+.jTimeline b{background:#dce7fd;color:#1a439c;border-radius:7px;font-size:14px;padding:3px;text-align:center}
+.jTimeline [data-stage="受阻"]{color:#963413;background:#ffdbc3}
+.jTimeline [data-stage="成果"],.jTimeline [data-stage="改进"]{background:#d0efcc;color:#085344}
+#journey .jTimeline small{font-weight:450;margin-top:4px}
+.jScroll{overflow:auto}
+.jBars{display:grid;grid-template-columns:110px repeat(var(--cols),minmax(116px,1fr));align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--jline);list-style:none}
+.jBars::-webkit-details-marker{display:none}
+#journey summary.jBars span{isolation:isolate;position:relative;background:#eaece5;border-radius:6px;color:#142956;padding:6px 10px;font-size:14px}
+.jBars i{position:absolute;inset:0 auto 0 0;background:#a9c5ff;border-radius:6px;z-index:-1}
+.jBars span:nth-child(3n) i{background:#a7dbbf}
+.jBars span:nth-child(3n+1) i{background:#ffcd82}
+.jBars em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.jBars small{font-weight:400;margin-left:5px}
+summary.jBars b:after{content:" ＋";font-size:13px}
+details[open] summary.jBars b:after{content:" －"}
+.jSources{padding:1px 16px 10px;background:#fff2d4;border-radius:10px}
+.jMovie{display:grid;grid-template-columns:1.42fr 1fr;gap:24px;margin-top:18px}
+.jMovie canvas,.jMovie video{display:block;width:100%;aspect-ratio:16/9;background:#101c43;border-radius:14px;margin-bottom:13px}
+#journey .jScript h4{margin-top:0}
+#journey .jScript p{display:flex;gap:11px;color:#182f5b;margin:0 0 8px}
+#journey .jScript b{flex:none;white-space:nowrap;color:#2450b7}
+#journey .jIdentity strong{color:var(--jblue);font-weight:750}
+#journey .jIdentity>span{margin-right:auto}
+#journey #jBook{min-height:32px;padding:4px 8px;text-decoration:underline;text-underline-offset:4px}
+#journey .jByYear .jIntro{flex:1 1 440px}
+#journey .jByYear h3{text-wrap:balance}
+#journey .jByYear label{min-width:0}
+#journey .jByYear select{max-width:calc(100% - 80px)}
+#journey .jDeepTraits h4{font-size:clamp(20px,2.3vw,26px);line-height:1.35}
+#journey .jDeepTraits p{color:var(--jink);font-size:16px;margin-bottom:auto;padding-bottom:7px}
+#journey .jDeepTraits article{display:flex;flex-direction:column;align-items:stretch}
+#journey .jProof{font-size:14px;line-height:1.6}
+#journey .jProof summary{padding-block:3px}
+#journey .jProof .jQuote{color:#354268;font-weight:500;white-space:pre-line}
+#journey .jProof time{font-size:13px}
+#journey .jNotice{border-left:4px solid #f4b846;background:#fff0cb;padding:12px 15px;margin-top:18px}
+.jChanges{margin-top:24px}
+.jChanges article{display:grid;grid-template-columns:minmax(200px,32%) 1fr;align-items:start;gap:4px 25px;padding:18px 0;border-bottom:1px solid #1d34682b}
+#journey .jChanges small{color:#2351ac;font-weight:670}
+#journey .jChanges h4{grid-column:1;margin:0;line-height:1.35}
+#journey .jChanges p{grid-column:2;grid-row:1/3;color:var(--jink);font-size:16px}
+.jChanges .jProof{grid-column:2}
+#journey .jThread{list-style:none;padding:0}
+.jThread li{display:grid;grid-template-columns:119px 1fr;position:relative;margin:0;padding:15px 0;color:var(--jink);line-height:1.55}
+.jThread li::before{content:"";width:10px;height:10px;border:3px solid #fff8e5;box-shadow:0 0 0 1.5px #244dcc;background:#244dcc;border-radius:50%;position:absolute;left:114px;top:21px}
+.jThread li:last-child::before{background:#fbb834;box-shadow:0 0 0 1.5px #ae4d11}
+.jThread li:not(:last-child)::after{content:"";position:absolute;left:121px;top:39px;bottom:-18px;width:2px;background:#b4c2dd}
+#journey .jThread li>time{font-size:15px;font-variant-numeric:tabular-nums;padding:3px 10px 0 0;color:#214079}
+.jThread li>time span{display:block;white-space:nowrap;font-size:13px;color:#526181}
+.jThread li>div{padding-left:34px}
+#journey .jThread h4{margin:0 0 5px}
+#journey .jThread p{font-size:16px;color:#344463}
+.jThread .jProof{margin-top:5px}
+.jMovie>*{min-width:0}
+.jScreen{position:sticky;top:58px;align-self:start}
+#journey .jScreen small{display:block;margin-top:8px}
+#journey .jShots h4{margin:0}
+.jShots article{border-bottom:1px solid var(--jline);padding:12px 0}
+#journey .jShots button{width:100%;display:flex;align-items:baseline;justify-content:flex-start;gap:12px;text-align:left;border-radius:7px;font-size:16px;font-weight:750;line-height:1.4;padding:7px 10px;background:#e1e9fa;color:#1d3b84}
+#journey .jShots button[aria-pressed=true]{color:white;background:var(--jblue)}
+#journey .jShots button:hover{box-shadow:inset 0 0 0 2px #224dcc}
+#journey .jShots time{font-weight:650;flex:none;font-variant-numeric:tabular-nums;color:inherit}
+#journey .jShots p{color:var(--jink);font-size:16px;margin:7px 0 2px}
+#journey .jShots .jProof summary{font-size:13px}
+#cinPanel .cinSpoken{margin:9px 0;border-block:1px solid #224dc626;padding:5px 0}
+#cinPanel .cinSpoken details{font-size:14px;line-height:1.5}
+.cinSpoken summary{cursor:pointer;color:#1841a6;font-weight:650;padding:3px 0}
+.cinSpoken input{accent-color:#244bd3}
+.cinSpoken label:has(:disabled){opacity:.55}
+#cinPanel .cinSpoken button{color:#1944ac;font-size:14px}
+#cinPanel .cinSpoken small{display:block;line-height:1.6;color:#43536c}
+@media(max-width:780px){
+ .jMovie,.jTraits{grid-template-columns:1fr}
+ .jTabs{grid-template-columns:repeat(2,1fr)}
+ #journey .jTabs button{font-size:14px;gap:6px}
+ #journey .jFilter select{max-width:60vw}
+ .jTimeline li{grid-template-columns:100px 58px 1fr;gap:6px}
+ .jTimeline li div{grid-column:1/-1}
+ .jTimeline li:before{display:none}
+ .jByYear{margin-bottom:14px}
+ .jTraits article{padding:15px}
+ .journeyNav b{width:100%}
+ .journeyNav button{padding:6px 9px;font-size:14px}
+ #journey :is(button,select,input){min-height:44px}
+ #journey .jFilter label{max-width:100%}
+ #journey .jFilter select{max-width:min(60vw,100% - 78px)}
+ .jScreen{position:static}
+ .jChanges article{display:block;padding:15px 0}
+ #journey .jChanges h4{margin:5px 0}
+ .jChanges .jProof{margin-top:6px}
+ #journey .jThread li{display:block;padding-left:28px}
+ #journey .jThread li>div{padding-left:0}
+ #journey .jThread li>time{display:block;font-size:14px;padding:3px 0 6px}
+ .jThread li>time span{display:inline;margin-left:6px}
+ .jThread li::before{left:2px}
+ .jThread li:not(:last-child)::after{left:9px}
+}

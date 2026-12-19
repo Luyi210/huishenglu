@@ -14,7 +14,7 @@ const web=process.argv.includes('--web')
 const native=!web&&process.argv.includes('--desktop')
 const sharedScripts=['draw.js','keepsakes.js','badges.js','poster.js','exhibit.js','grove.js','compare.js','movie.js','paste.js']
 const ui=web?['web-reading.js','story.js']:['sources.js','story.js','../ai/pipeline.js','../ai/browser.js','../ai/plan-ui.js']
-if(native)ui.push('../desktop/library.js','../desktop/book.js',...['story','archive','worlds','audio','render','editor'].map(part=>'../desktop/cinema-'+part+'.js'))
+if(native)ui.push(...['journey-data','journey-plan','journey-example','ai-journey','voice','bridge-art','ai-cinema','journey'].map(name=>'../desktop/'+name+'.js'),'../desktop/library.js','../desktop/book.js',...['story','archive','worlds','audio','render','editor'].map(part=>'../desktop/cinema-'+part+'.js'))
 const html=base.replace('worker-src blob:', 'media-src blob:; worker-src blob:').replace('@@page.css@@',()=>['style.css','../ai/style.css','badges.css','exhibit.css','grove.css','compare.css','movie.css'].map(read).join('\n')).replace('@@export.css@@',()=>read('../src/export.css')+(web?read('web.css'):''))+read('page.html')+
   '\n<script id="stats">'+(native?read('../desktop/cinema-samples.js')+'\n':'')+read('skills-data.js')+'\n'+read('metrics.js')+'\n'+read('../src/stats.js')+'</script>'+
   '\n<script type="text/plain" id="worker">'+read('../src/import.js')+'</script>'+
@@ -28,6 +28,6 @@ if(web){
   const {buildWeb}=await import('./web-build.mjs')
   buildWeb(html)
 }else if(native){
-  const product=html.replace('</head>',()=>'<style>'+read('../desktop/desktop.css')+read('../desktop/cinema.css')+'</style></head>')
+  const product=html.replace('</head>',()=>'<style>'+read('../desktop/desktop.css')+read('../desktop/cinema.css')+read('../desktop/journey.css')+'</style></head>')
   writeFileSync(new URL('../desktop/年度故事.html',import.meta.url),product)
 }else writeFileSync(new URL('../年度故事.html',import.meta.url),html)

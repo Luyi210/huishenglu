@@ -1,4 +1,4 @@
-// A draft lives in one report window. There is no model request or network route.
+// Rendering uses an in-memory draft and, if selected, local speech. No model request.
 let closeCinema=null
 let cinemaBooks=new WeakMap()
 function clearCinema(){
@@ -25,26 +25,28 @@ function cinemaPlan(b,result,demo){
     partial:!!(b.pasted||b.partial),demo:!!demo,deep:!!result,labels:frames.map(f=>f.label+(b.year?'月':'')),
     frames:frames.map(f=>f.total),duration:45,tall:false,score:draft.theme==='game'?'pixel':'piano'}
 }
-function cinemaEditor(b,state=null){
+function cinemaEditor(b,state=null,project=null){
   closeCinema?.()
   resetDeskArt()
   const cached=cinemaBooks.get(b)
   const live=state||((b.year===2026&&deskSample())?(deskDemo??=deskExample()):deepJob)
   const matching=live?.result?.year===b.year?live.result:null
   const result=matching||cached
-  const source=live?.archive?'已复用年报，核对了 '+result.verified+' 条原话':matching?(live.sample?'已复用摄影手记':live.demo?'已复用示例深读':'已复用本次深读'):cached?'已复用已保存年报':'从本人发言中选材'
-  const draft=cinemaPlan(b,result,isDemo||matching&&live.demo||cached?.demo)
+  const ai=!!project?.aiShots
+  const source=ai?'已复用 GPT 八幕剧本 · '+project.total+' 条原话可核对':project?'项目节选 · '+project.total+' 条本人发言':live?.archive?'已复用年报，核对了 '+result.verified+' 条原话':matching?(live.sample?'已复用摄影手记':live.demo?'已复用示例深读':'已复用本次深读'):cached?'已复用已保存年报':'从本人发言中选材'
+  const draft=project||cinemaPlan(b,result,isDemo||matching&&live.demo||cached?.demo)
+  const localSpeech=!!(window.AudioContext&&window.OfflineAudioContext&&echoCanNarrate())
   const option=(value,label,selected)=>'<option value="'+value+'"'+(value===selected?' selected':'')+'>'+txt(label)+'</option>'
   const controls=[
-    ['Style','画面',Object.entries(cinemaThemes),draft.theme],
-    ['Time','片长',[[30,'30 秒'],[45,'45 秒'],[60,'60 秒']],45],
+    ['Style','画面',ai?[['auto','逐幕分镜'],...Object.entries(cinemaThemes)]:Object.entries(cinemaThemes),draft.theme],
+    ['Time','片长',[[30,'30 秒'],[45,'45 秒'],[60,'60 秒']],draft.duration],
     ['Ratio','比例',[['wide','横屏 16∶9'],['tall','竖屏 9∶16']],'wide'],
     ['Score','配乐',[['piano','暖调钢琴'],['pixel','像素电子'],['mute','无配乐']],draft.score]
   ]
-  const stages=['片名','开篇','足迹','转折','探索','技能','回望','片尾']
-  const positions=[1,3,4,6]
+  const stages=ai?['片头','开篇','第三幕','第四幕','第五幕','第六幕','第七幕','片尾']:['片名','开篇','足迹','转折','探索','技能','回望','片尾']
+  const positions=ai?stages.map((_,i)=>i):[1,3,4,6]
   showNote('我的年度电影',`<section id="cinema">
-    <div class="cinSource"><span>${txt(draft.partial?'所选片段':deskRange(b.year))}　·　${txt(source)}　·　本机生成，不调用模型</span>
+    <div class="cinSource"><span>${txt(draft.period||(draft.partial?'所选片段':deskRange(b.year)))}　·　${txt(source)}　·　本机生成，不调用模型</span>
     <button id="cinLoad" type="button" title="选择这份记录原先保存的 HTML 年报，需包含本人原话">复用已保存年报</button>
     <input id="cinBook" type="file" accept=".html,text/html" hidden></div>
     <div class="cinBody">
@@ -58,12 +60,13 @@ function cinemaEditor(b,state=null){
        <input type="range" id="cinSeek" min="0" max="45" value="0" step="0.05" aria-label="视频时间">
        <time id="cinClock"></time>
       </div>
-      <div class="cinCuts" role="group" aria-label="选择镜头">${stages.map((s,i)=>'<button data-cut="'+i+'">'+s+'</button>').join('')}</div>
+      <div class="cinCuts" role="group" aria-label="选择镜头">${stages.map((s,i)=>'<button data-cut="'+i+'" aria-label="'+s+'">'+(ai&&i>0&&i<7?'0'+(i+1):s)+'</button>').join('')}</div>
       <output id="cinStatus" role="status"></output>
      </section>
      <fieldset id="cinPanel">
       <legend>编辑剧本</legend>
       <div class="cinSettings">${controls.map(([id,label,opts,value])=>'<label>'+label+'<select id="cin'+id+'">'+opts.map(([v,l])=>option(v,l,value)).join('')+'</select></label>').join('')}</div>
+      ${ai?cinemaStoryForm(draft,stages,localSpeech):`
       <label class="cinText">片名<input id="cinTitle" maxlength="18" autocomplete="off" spellcheck="false"></label>
       <label class="cinSwitch"><input type="checkbox" id="cinQuotes" checked>使用发言节选</label>
       <div id="cinScript">${draft.lines.map((line,i)=>`<div class="cinRow"><button type="button" data-jump="${positions[i]}" aria-label="预览${stages[positions[i]]}">${stages[positions[i]]}<small></small></button>
@@ -71,10 +74,11 @@ function cinemaEditor(b,state=null){
       <label class="cinText">技能与话题<input type="text" id="cinSkills" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="cinHelp"></label>
       <label class="cinText">片尾<input id="cinEnd" maxlength="18" autocomplete="off" spellcheck="false"></label>
       <small id="cinHelp">用顿号隔开，最多六项。每项最多六个字。</small>
+      `}
      </fieldset>
     </div>
     <div class="cinFoot">
-      <p>导出会包含所选文字和数据。请核对隐私，修改后的字幕会标为旁白。</p>
+      <p>导出会包含所选文字和数据。请核对字幕和旁白中的个人信息。</p>
       <button id="cinBack" hidden>返回修改</button>
       <button id="cinCancel" hidden>取消生成</button>
       <button id="cinSave" class="primary" hidden>保存影片</button>
@@ -89,8 +93,24 @@ function cinemaEditor(b,state=null){
   const timeline=root.querySelector('.cinTransport'),nav=root.querySelector('.cinCuts')
   const presets=controls.map(([id])=>el('cin'+id))
   const ending=el('cinEnd')
+  if(project)load.hidden=true
+  if(!ai)el('cinTitle').parentNode.insertAdjacentHTML('afterend',
+    '<div class="cinSpoken"><label class="cinSwitch"><input type="checkbox" id="cinVoice">中文旁白</label>'+
+    '<details><summary>查看与编辑旁白稿</summary><small>'+
+    (localSpeech?'语音在本机合成。':'当前环境未找到可用的中文语音，可查看剧本。')+
+    '旁白也会选用字幕以外的发言。修改字幕会重编旁白，清空某句可让该镜头留白。</small>'+
+    stages.map((stage,i)=>'<label class="cinText">'+stage+'<textarea rows="2" id="cinSpeech'+i+'" maxlength="64" autocomplete="off"></textarea></label>').join('')+
+    '<button id="cinResetVoice" type="button">重编全部旁白</button></details></div>')
+  const voice=el('cinVoice')
+  voice.disabled=!localSpeech
+  voice.checked=localSpeech&&(ai||!!(project&&draft.demo))
+  const speech=stages.map((_,i)=>el('cinSpeech'+i))
+  const art=ai?stages.map((_,i)=>el('cinScene'+i)):[]
+  const cards=[...panel.querySelectorAll('.cinStoryRow')]
+  if(ai)speech.forEach((field,i)=>field.value=draft.aiShots[i].voice)
   ending.value=draft.ending
-  title.value=draft.title;tags.value=draft.skills.join('、')
+  title.value=draft.title
+  if(tags)tags.value=draft.skills.join('、')
   inputs.forEach((input,i)=>input.value=draft.lines[i].text)
   if(!window.AudioContext||!window.OfflineAudioContext)el('cinScore').value='mute'
   let edited,pos=0,phase='edit',asset=null,objectURL='',playing=null,audio=null,disposed=false
@@ -98,22 +118,43 @@ function cinemaEditor(b,state=null){
   const say=s=>{note.textContent=s}
   function readFields(){
     const [style,seconds,ratio,score]=presets.map(p=>p.value)
-    const skills=tags.value.split(/[、，,/\s]+/).filter(Boolean)
+    const skills=ai?[]:tags.value.split(/[、，,/\s]+/).filter(Boolean)
     const lines=inputs.map((input,i)=>{
       const text=quoteBox.checked?input.value.trim().replace(/[\r\n]+/g,' '):''
       const old=draft.lines[i]
       const changed=old.text!==text
-      input.parentElement.querySelector('small').textContent=!text?'过场':changed?'旁白':draft.partial?'节选':old.date.slice(5).replace('-','/')
+      if(!ai)input.parentElement.querySelector('small').textContent=!text?'过场':changed?'旁白':draft.partial?'节选':old.date.slice(5).replace('-','/')
       return {text,edited:changed,date:changed?'':old.date}
     })
     edited={...draft,ending:ending.value.trim(),lines,theme:style,duration:Number(seconds),tall:ratio==='tall',score,
-      title:title.value.trim()||'我的年度电影',skills:skills.slice(0,6).map(s=>Array.from(s).slice(0,6).join(''))}
+      title:title.value.trim()||(ai?'':'我的年度电影'),skills:skills.slice(0,6).map(s=>Array.from(s).slice(0,6).join(''))}
     const invalid=skills.length>6||skills.some(s=>Array.from(s).length>6)
-    tags.setCustomValidity(invalid?'请使用最多六项，每项不超过六个字。':'')
-    const ok=cinemaTypes(score!=='mute').length>0
+    tags?.setCustomValidity(invalid?'请使用最多六项，每项不超过六个字。':'')
+    if(ai){
+      // The opt-out exports a generic silent scene (with optional music).
+      // Do not send a hidden line to speech or leave it in the render state.
+      const useScript=quoteBox.checked
+      voice.disabled=!localSpeech||!useScript
+      art.forEach(field=>field.disabled=style!=='auto')
+      if(!useScript){
+        Object.assign(edited,{title:'',ending:'',year:0,theme:'daily',seed:0,scenes:[]})
+        audio=null
+      }
+      edited.aiShots=lines.map((line,i)=>({
+        caption:line.text,voice:useScript?speech[i].value.trim():'',
+        scene:useScript?art[i].value:'auto'
+      }))
+    }else{
+      const script=journeyVoice(edited)
+      script.forEach((text,i)=>{if(!speech[i].dataset.manual)speech[i].value=text})
+    }
+    edited.voice=voice.checked&&!voice.disabled?speech.map(field=>field.value.trim()):[]
+    const hasAudio=score!=='mute'||edited.voice.some(Boolean)
+    const ok=cinemaTypes(hasAudio).length>0
     make.disabled=!ok||invalid
-    if(!ok)say(score!=='mute'&&cinemaTypes(false).length?'请选无配乐再生成。':'当前系统缺少录制能力，可预览或使用年度长图。')
+    if(!ok)say(hasAudio&&cinemaTypes(false).length?'请关闭旁白并选择无配乐后再生成。':'当前系统缺少录制能力，可预览或使用年度长图。')
     else if(invalid)say(tags.validationMessage)
+    else if(ai&&!quoteBox.checked)say('剧本已关闭，将导出通用画面，不含片名、字幕或语音。')
     else say('点镜头查看画面，拖动进度条可定位。生成时请保持窗口在前台。')
     seek.max=seconds
     el('cinScript').hidden=!quoteBox.checked
@@ -133,6 +174,7 @@ function cinemaEditor(b,state=null){
     if(active!==next){
       active=next
       cuts.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)))
+      cards.forEach((card,i)=>card.classList.toggle('cinHere',i===active))
     }
   }
   function mode(value){
@@ -149,6 +191,7 @@ function cinemaEditor(b,state=null){
     const r=playing
     if(!r)return
     playing=null
+    r.abort.abort()
     cancelAnimationFrame(r.raf);clearTimeout(r.timeout)
     if(r.recorder&&r.recorder.state!=='inactive')r.recorder.stop()
     r.stream?.getTracks().forEach(track=>track.stop())
@@ -172,11 +215,36 @@ function cinemaEditor(b,state=null){
     store.textContent='保存 '+ext
     say('已在本机生成 '+ext+'，保存前可再次播放检查。')
   }
-  async function music(ac){
-    const key=edited.score+edited.duration
+  async function music(ac,r){
+    const {score,duration,voice}=edited
+    const key=JSON.stringify([score,duration,voice])
     if(audio?.key!==key){
-      const off=new OfflineAudioContext(2,48000*edited.duration,48000)
-      cinemaScore(off,off.destination,edited.score,edited.duration,0)
+      const off=new OfflineAudioContext(2,48000*duration,48000)
+      const bed=off.createGain()
+      bed.gain.value=voice.some(Boolean)?.35:1
+      bed.connect(off.destination)
+      cinemaScore(off,bed,score,duration,0)
+      for(let i=0;i<voice.length;i++){
+        if(!voice[i])continue
+        if(playing!==r)return null
+        say('正在本机合成旁白 '+(i+1)+' / '+voice.length+'…')
+        const wav=await echoNarrate(voice[i],r.abort.signal)
+        if(playing!==r)return null
+        const buffer=await ac.decodeAudioData(wav)
+        if(playing!==r)return null
+        const source=off.createBufferSource(),amp=off.createGain()
+        const available=(cinemaCuts[i+1]-cinemaCuts[i])*duration-.52
+        source.buffer=buffer
+        const rate=Math.max(1,buffer.duration/available)
+        if(rate>1.35)throw Error('「'+stages[i]+'」旁白过长，请在旁白稿中删短这句或增加片长。')
+        source.playbackRate.value=rate
+        let peak=.1
+        for(const x of buffer.getChannelData(0))peak=Math.max(peak,Math.abs(x))
+        amp.gain.value=Math.min(3,.73/peak)
+        source.connect(amp).connect(off.destination)
+        source.start(cinemaCuts[i]*duration+.29)
+      }
+      if(playing!==r)return null
       audio={key,buffer:off.startRendering()}
     }
     const buffer=await audio.buffer
@@ -187,16 +255,16 @@ function cinemaEditor(b,state=null){
   }
   async function run(record){
     if(!visible()||playing||phase!=='edit')return
-    if(record&&!tags.reportValidity())return
-    const r=playing={}
+    if(record&&tags&&!tags.reportValidity())return
+    const r=playing={abort:new AbortController()}
     if(record){mode('export');display(0)}
     else if(pos>=edited.duration-.03)display(0)
-    const start=pos,withScore=edited.score!=='mute'
+    const start=pos,withScore=edited.score!=='mute'||edited.voice.some(Boolean)
     play.textContent='暂停'
-    const fail=()=>{
+    const fail=(reason)=>{
       if(playing!==r)return
       halt();audio=null
-      say('生成已停止。请保持窗口可见，或切换到无配乐后再试。')
+      say(typeof reason==='string'?reason:'生成已停止。请保持窗口可见，或切换到无配乐后再试。')
     }
     try{
       let sound=null
@@ -205,7 +273,8 @@ function cinemaEditor(b,state=null){
         const ac=r.ac=new AudioContext()
         await ac.resume()
         if(playing!==r)return
-        sound=await music(ac)
+        try{sound=await music(ac,r)}
+        catch(err){return fail(edited.voice.length?err.message+' 也可关闭旁白后重试。':null)}
         if(playing!==r)return
       }
       if(record){
@@ -254,6 +323,10 @@ function cinemaEditor(b,state=null){
   function jump(i){
     halt()
     display((cinemaCuts[i]+cinemaCuts[i+1])*.5*edited.duration)
+    if(cards[i]&&panel.scrollHeight>panel.clientHeight){
+      const dy=cards[i].getBoundingClientRect().top-panel.getBoundingClientRect().top
+      panel.scrollTop+=dy-10
+    }
     say('正在查看「'+stages[i]+'」。')
   }
   root.querySelectorAll('[data-jump],[data-cut]').forEach(button=>{
@@ -261,14 +334,28 @@ function cinemaEditor(b,state=null){
   })
   function edit(e){
     halt()
+    if(!ai&&e.target===quoteBox&&draft.project){
+      if(!quoteBox.checked&&title.value===draft.title)title.value='我的项目故事'
+      else if(quoteBox.checked&&title.value==='我的项目故事')title.value=draft.title
+    }
+    if(!ai&&(e.target===quoteBox||inputs.includes(e.target)))speech.forEach(field=>field.dataset.manual='')
     const old=pos/edited.duration
     const i=inputs.indexOf(e.target)
-    const focus=i>=0?positions[i]:e.target===title?0:e.target===tags?5:e.target===ending?7:-1
+    const scene=ai?Math.max(art.indexOf(e.target),speech.indexOf(e.target)):-1
+    const focus=i>=0?positions[i]:e.target===title?0:e.target===tags?5:e.target===ending?7:scene
     readFields()
     display(edited.duration*(focus<0?old:(cinemaCuts[focus]+cinemaCuts[focus+1])*.5))
   }
-  for(const field of [title,tags,ending,...inputs])field.oninput=edit
-  for(const field of [...presets,quoteBox])field.onchange=edit
+  for(const field of [title,tags,ending,...inputs].filter(Boolean))field.oninput=edit
+  for(const field of [...presets,...art,quoteBox,voice])field.onchange=edit
+  for(const field of speech)field.oninput=e=>{field.dataset.manual='1';edit(e)}
+  el('cinResetVoice').onclick=e=>{
+    speech.forEach((field,i)=>{
+      if(ai)field.value=draft.aiShots[i].voice
+      field.dataset.manual=''
+    })
+    edit(e)
+  }
   seek.oninput=()=>{halt();display(Number(seek.value));say('已定位到 '+clock(pos)+'。')}
   play.onclick=()=>{if(playing){halt();say('预览已暂停。')}else run(false)}
   make.onclick=()=>{if(phase==='edit'){halt();run(true)}}
