@@ -1,0 +1,100 @@
+body[data-scene=film]{--film:#ffd0a7;--bg:var(--film);--sky:#ffe8bc;--fg:#10205c;--minor:#10205c30;--btn:#fff8d9}
+body[data-scene=beat]{--bg:#672485;--sky:#a73797}
+body[data-scene=ocean]{--bg:#042e61;--sky:#005783}
+body[data-scene=capsule]{--bg:#ffde75;--sky:#fff199;--fg:#111f57;--minor:#111f5726;--btn:#fff7e1}
+body{--ice:var(--fg)}
+button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+dialog{overscroll-behavior:contain}
+#spread h2{text-wrap:balance;overflow-wrap:anywhere}
+#sceneName,.beatActions strong,.filmTools select{font-variant-numeric:tabular-nums}
+#steps .running i::before{animation-duration:var(--duration,9500ms)}
+#steps:has([aria-current]) button:has(~[aria-current]) i{background:currentColor;opacity:.4}
+#steps [aria-current]{flex:1.45}
+.filmTools,.beatActions,.showTools,.reelEntry,.posterTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filmTools{gap:9px;margin-top:24px}
+.filmTools>button:not(.primary){width:46px;border-radius:50%;border:1.5px solid currentColor}
+.filmTools>button:hover{background:var(--fg);color:var(--btn)}
+.filmTools .primary,.filmTools select{min-height:46px}
+.filmTools .primary{padding:0 19px;margin-left:5px}
+.filmTools select{font-size:16px;text-align:center}
+.beatRow{display:flex;max-width:374px;margin:24px 0 19px;color:var(--fg)}
+.beatRow button{flex:1;flex-direction:column;justify-content:flex-end;font-size:14px;font-weight:650;gap:7px}
+.beatRow button i{width:56%;border-radius:8px 8px 3px 3px;background:#fff6f196;transform-origin:50% 100%;transition:transform .15s}
+.beatRow [aria-pressed=true],.beatRow button:hover{color:#ffea76}
+.beatRow [aria-pressed=true] i,.beatRow button:hover i{transform:scaleY(1.18);background:currentColor}
+.beatActions strong{color:#ffec87;font-size:16px}
+.beatActions{gap:18px}
+#playingDisc.turning{animation:turn 2s linear infinite}
+#dive{transition:transform .78s cubic-bezier(.2,.77,.2,1.11)}
+.depths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:355px;margin-top:22px}
+.depths button{padding-inline:10px;min-height:46px;font-size:15px}
+.depths button[aria-pressed=true]{color:#06244f;border-color:var(--accent);background:var(--accent)}
+.drawnLetter .artwork{float:right;width:82px;margin:0 0 6px 8px}
+.drawnLetter{display:flow-root;animation:arrive .34s ease-out both}
+.drawnLetter h3{margin-top:10px}
+.drawnLetter blockquote{font-size:18px;margin-top:20px}
+.showTools{padding-bottom:14px;border-bottom:1px solid var(--line);margin:8px 0 12px}
+.reelEntry{margin-top:22px}
+.reelEntry .primary{color:var(--btn);background:#ffe05b}
+.showTools .primary,.posterTools .primary{margin-top:0}
+.posterTools{justify-content:space-between;margin:0 0 16px}
+.posterTools small{margin:0}
+#downloadPoster:disabled{opacity:.7;cursor:wait}
+.posterTools{position:sticky;top:43px;padding-bottom:12px;background:#132864;z-index:1}
+#spread[data-chapter="film"] .copy small{margin-bottom:0}
+#spread[data-chapter="film"] #playReel{margin-top:4px}
+#posterFrame canvas{display:block;width:100%;height:auto}
+#modal:has(#posterFrame){width:min(604px,95vw)}
+#spread[data-chapter="share"] .copy .deepLink{display:inline-flex;margin:0 0 0 18px}
+@media(max-width:1024px){
+ .showTools button,.reelEntry button,.filmTools .primary{font-size:15px;padding-inline:15px;min-height:46px}
+ .filmTools{gap:6px}
+ .filmTools .primary{margin-left:0}
+}
+@media(max-width:760px){
+ .reelEntry,.showTools{gap:9px}
+ .reelEntry,.filmTools,.depths{margin-top:14px}
+ .depths{max-width:none;gap:8px}
+ #spread[data-chapter="beat"] h2{font-size:clamp(29px,7.8vw,40px)}
+ .beatRow{margin:0 0 8px}
+ .beatActions strong{font-size:14px}
+ #spread[data-chapter="beat"] .figure>.artwork{width:min(86%,30svh)}
+ #spread[data-chapter="first"] .figure>.artwork,#spread[data-chapter="share"] .sheet{width:min(84%,29svh)}
+ #spread[data-chapter="first"] .copy small{margin-bottom:0}
+ #spread[data-chapter="share"] .copy .deepLink{font-size:14px;margin-left:12px}
+ .posterTools small{font-size:13px}
+ .posterTools{gap:8px}
+ #posterFrame{margin:0 -8px}
+}
+@media(max-width:380px){
+ .beatActions{gap:11px}
+ .beatActions .primary,.showTools button,.reelEntry button{padding:0 13px;font-size:14px}
+ .filmTools .primary{padding-inline:12px;font-size:14px}
+ .filmTools select{font-size:14px}
+ .showTools svg{display:none}
+ .filmTools>button:not(.primary){width:44px}
+ .posterTools .primary{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#playingDisc.turning,.drawnLetter{animation:none}#dive{transition:none}}
+
+.reelControls{display:flex;gap:16px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.reelControls .secondary{font-size:15px;min-height:46px;padding:0 17px}
+.projecting #sceneName:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;vertical-align:2px;margin-right:9px}
+.projecting.paused #sceneName:before{opacity:.4}
+.projecting #spread .copy p{font-size:clamp(18px,1.6vw,26px);max-width:21em}
+.projecting #spread .figure>.artwork{animation:project 5.6s ease-out both}
+.projecting.paused #spread .figure>.artwork{animation-play-state:paused}
+.projecting #spread .copy p{animation:subtitle .64s .14s ease-out both}
+.projecting #spread .copy h2 em{display:inline-block;animation:emphasize .65s cubic-bezier(.12,.72,.37,1.4) both}
+.projecting #playingDisc{animation:turn 4.2s linear infinite}
+.projecting.paused #playingDisc{animation-play-state:paused}
+@keyframes project{from{transform:scale(.92) rotate(-3deg)}to{transform:scale(1.02)}}
+@keyframes subtitle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes emphasize{from{transform:scale(.74);opacity:.1}to{transform:scale(1);opacity:1}}
+@media(max-width:760px){
+ .projecting #spread .copy p{font-size:17px}
+ .reelControls{margin-top:15px}
+ #spread[data-chapter="share"] .sheet{width:min(83%,26svh)}
+}
+@media(prefers-reduced-motion:reduce){.projecting #spread *{animation:none!important}}
+

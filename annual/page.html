@@ -1,0 +1,51 @@
+<svg aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.3"/></symbol>
+</svg>
+<div class="shell">
+<header>
+  <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><b>回声录</b><span>ChatGPT 年度回顾</span><strong id="homeAI"></strong></div>
+  <nav id="homeNav" aria-label="帮助">
+    <button id="guideBtn"><svg><use href="#guide"/></svg>导出指南</button>
+    <button id="privacyBtn"><svg><use href="#shield"/></svg>隐私说明</button>
+  </nav>
+  <nav id="storyNav" aria-label="故事设置" hidden>
+    <span id="demoTag">示例</span>
+    <label class="year"><select aria-label="报告时间范围" id="year"></select><svg><use href="#down"/></svg></label>
+    <button id="music" aria-label="开启音乐" title="开启音乐" aria-pressed="false"><svg><use href="#sound"/></svg></button>
+    <button id="auto" aria-label="自动播放" title="自动播放" aria-pressed="false"><svg><use href="#play"/></svg></button>
+    <button id="rulesBtn" aria-label="统计说明" title="统计说明"><svg><use href="#info"/></svg></button>
+    <button id="exit" title="清空并返回首页" aria-label="清空并返回首页"><svg><use href="#close"/></svg></button>
+  </nav>
+</header>
+<main id="home">
+  <div class="intro">
+    <h1>写给<br><span>爱提问的你</span></h1>
+    <p>在 ChatGPT 的「数据控制」里确认导出。<br>收到邮件后，回到这里导入 ZIP。</p>
+    <div class="actions">
+      <a id="officialExport" class="primary" href="https://chatgpt.com/settings/data-controls" target="_blank" rel="noopener noreferrer">去官网申请导出<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="secondary" id="choose"><svg aria-hidden="true"><use href="#file"/></svg>导入 ZIP / JSON</button>
+    </div>
+    <input type="file" id="picker" accept=".json,.zip" multiple hidden>
+    <div class="aiLinks"><button id="demo"><svg aria-hidden="true"><use href="#play"/></svg>试看 22 幕</button><button id="tryTree">体验技能树</button><button id="pasteNow">粘贴对话</button><button id="howAI">了解 AI 深读</button></div>
+  </div>
+  <div id="letterbox" aria-hidden="true"></div>
+</main>
+<footer id="homeFoot">
+  <span><svg><use href="#shield"/></svg>仅在本机分析，记录不上传</span>
+  <span>可拖入 ChatGPT 导出的 ZIP 或多份 JSON</span>
+</footer>
+<main id="story" hidden><article id="spread" tabindex="-1"></article></main>
+<footer id="pager" hidden>
+  <button id="prev" aria-label="上一幕"><svg><use href="#back"/></svg></button>
+  <div id="steps" aria-label="故事章节"></div>
+  <button id="forward" class="primary"><span>下一幕</span><svg><use href="#next"/></svg></button>
+</footer>
+</div>
+<div id="drop" hidden>松开文件，拆开你的信</div>
+<dialog id="modal" aria-labelledby="heading">
+ <div><h2 id="heading"></h2><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <section id="dialogBody"></section>
+</dialog>

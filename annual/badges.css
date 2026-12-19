@@ -1,0 +1,33 @@
+body[data-scene=medals]{--bg:#064f60;--sky:#047580;--ice:#ffdf4a}
+.badgeSet{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  width:min(100%,49svh);gap:clamp(12px,2.5svh,23px) 3%;
+}
+.badgeSet button{
+  flex:0 0 31%;min-width:0;flex-direction:column;gap:4px;
+  padding:0;border-radius:18%;font-size:clamp(13px,3.9vw,18px);
+  font-weight:700;letter-spacing:.04em;
+}
+.badgeSet:is([data-count="2"],[data-count="4"]) button{flex-basis:40%}
+.badgeSet .artwork{
+  width:96%;max-width:20svh;
+  --tilt:-9deg;rotate:var(--tilt);
+  filter:drop-shadow(0 4px 0 #01313f66);
+  animation:awardStamp .44s cubic-bezier(.2,.94,.38,1.32) both;
+  animation-delay:calc(.13s + var(--badge-index) * .085s);
+  transition:rotate .24s,scale .24s;
+}
+.badgeSet button:nth-child(2n) .artwork{--tilt:9deg}
+.badgeSet button:nth-child(3n) .artwork{--tilt:-5deg}
+.badgeSet button:is(:hover,:focus-visible) .artwork{rotate:0deg;scale:1.09}
+.badgeDetail{text-align:center}
+.badgeDetail .artwork{width:min(180px,23svh);margin:auto;animation:awardStamp .3s ease-out both}
+.badgeDetail small{color:#ffe776;opacity:1}
+.badgeDetail p{font-size:17px;color:white;text-wrap:pretty}
+.badgeDetail #nextBadge{flex-direction:row-reverse;min-height:46px;font-size:15px}
+@media(min-width:761px){
+  .badgeSet{width:min(100%,75svh);row-gap:clamp(19px,5svh,50px)}
+  .badgeSet button{font-size:clamp(15px,1.4vw,23px);gap:8px}
+  .badgeSet .artwork{max-width:25svh}
+}
+@keyframes awardStamp{from{transform:scale(.4) rotate(-17deg);opacity:0}to{transform:none;opacity:1}}

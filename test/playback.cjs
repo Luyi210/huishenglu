@@ -1,0 +1,37 @@
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const path=require('node:path'),assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH})
+ try{
+   const page=await browser.newPage({viewport:{width:1280,height:800}})
+   const errors=[]
+   page.on('pageerror',e=>errors.push(e.message))
+   await page.clock.install()
+   await page.goto(pathToFileURL(path.resolve(__dirname,'../年度故事.html')).href)
+   await page.click('#demo')
+   await page.click('#auto')
+   await page.clock.fastForward(10200)
+   assert.equal(await page.evaluate(()=>index),1)
+   await page.clock.fastForward(10200)
+   assert.equal(await page.evaluate(()=>index),2)
+   await page.clock.fastForward(4900)
+   assert.match(await page.innerText('#spread'),/答案揭晓/)
+   const letter=await page.evaluate(()=>scenes.findIndex(s=>s[0]==='letter'))
+   for(let i=3;i<=letter;i++){
+     await page.clock.fastForward(10000)
+     assert.equal(await page.evaluate(()=>index),i)
+   }
+   await page.click('#privateBtn')
+   await page.clock.fastForward(18000)
+   assert.equal(await page.evaluate(()=>!automatic&&modal.open&&scenes[index][0]==='letter'),true)
+   await page.click('#dismiss')
+   await page.click('#auto')
+   await page.clock.fastForward(12000)
+   assert.equal(await page.evaluate(()=>automatic&&scenes[index][0]==='future'),true)
+   await page.clock.fastForward(12000)
+   assert.equal(await page.evaluate(()=>!automatic&&scenes[index][0]==='share'),true)
+   assert.deepEqual(errors,[])
+   console.log('Auto advance, unassisted clock answer, private pause, resume and final stop all passed.')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

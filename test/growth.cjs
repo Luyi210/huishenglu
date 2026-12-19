@@ -1,0 +1,116 @@
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict')
+const url=pathToFileURL(path.resolve(__dirname,'../年度故事.html')).href
+const dir='/private/tmp/wenji-review'
+;(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH})
+ try{
+  fs.mkdirSync(dir,{recursive:true})
+  const page=await browser.newPage({timezoneId:'Asia/Shanghai',reducedMotion:'reduce',acceptDownloads:true})
+  const errors=[]
+  page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+  page.setDefaultTimeout(4500)
+  const shot=name=>page.screenshot({path:dir+'/'+name+'.png',fullPage:true})
+  const click=s=>page.click(s)
+  await page.goto(url+'#growth')
+  await page.waitForSelector('#branchRead')
+  assert.equal(await page.locator('#spread [data-skill]').count(),6)
+  assert.ok(await page.evaluate(()=>{
+    const book=photographySample(),chats=[]
+    exampleReport({add(c){if(c.messages.some(m=>m.role==='user'&&new Date(m.create_time*1000).getFullYear()===2026))chats.push(c)}})
+    return [...book.notes,...book.skills].every(r=>r.refs.length>0&&r.refs.every(s=>chats[s.chat-1].messages.some(m=>m.role==='user'&&m.content===s.excerpt)))
+  }))
+  const fit=async (width,name)=>{
+    const over=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth||(modal.open&&modal.clientWidth<modal.scrollWidth-1))
+    assert.equal(over,false,width+name)
+    assert.ok(await page.evaluate(()=>{
+      const rects=[...(modal.open?modal:el('spread')).querySelectorAll('[data-skill]')].map(b=>b.getBoundingClientRect())
+      return rects.every((r,i)=>rects.slice(i+1).every(s=>s.right<=r.left||s.left>=r.right||s.bottom<=r.top||s.top>=r.bottom))
+    }),width+name+' overlapping branches')
+    if(width!==768)await shot('grove'+width+name)
+  }
+  for(const [width,height] of [[1440,900],[390,844],[320,670],[768,930]]){
+    await page.setViewportSize({width,height})
+    await click('#spread [data-skill="0"]')
+    await fit(width,'tree')
+    await click('#spread [data-skill="1"]')
+    assert.match(await page.innerText('#pickedSkill'),/现场观察/)
+    await click('#branchRead')
+    assert.match(await page.innerText('#bookEntry'),/老照相馆快关门/)
+    await fit(width,'evidence')
+    for(let i=0;i<6;i++){
+      await click('#modal [data-skill="'+i+'"]')
+      assert.equal(await page.innerText('#bookEntry h3'),await page.innerText('#modal [data-skill="'+i+'"]'))
+      assert.ok(await page.locator('#bookEntry blockquote').count()>=1)
+    }
+    await click('#notesTab')
+    await fit(width,'notes')
+    for(let i=0;i<5;i++){
+      assert.ok(await page.locator('#bookEntry blockquote').count()>=1)
+      assert.equal(await page.getAttribute('[data-note="'+i+'"]','aria-pressed'),'true')
+      await click('#nextReading')
+    }
+    assert.equal(await page.getAttribute('#treeTab','aria-pressed'),'true')
+    await click('#dismiss')
+    await click('#treeNotes')
+    assert.match(await page.innerText('#bookEntry'),/一扇窗/)
+    await click('#dismiss')
+    await click('#aiExample')
+    assert.match(await page.innerText('#dialogBody'),/虚构访谈 · 预制样例/)
+    await fit(width,'model')
+    await click('#switchDraft')
+    assert.match(await page.innerText('#dialogBody'),/模型原稿，保留误读和错字/)
+    await click('#switchDraft')
+    await click('#editPage')
+    await page.fill('#edit-body','<script> 这份录音还没公开。')
+    await click('#applyEdit')
+    assert.match(await page.innerText('#bookEntry'),/这份录音还没公开/)
+    assert.equal(await page.locator('#bookEntry script').count(),0)
+    await click('#restorePage')
+    await click('#treeTab')
+    await fit(width,'modeltree')
+    await click('#dismiss')
+  }
+  await page.setViewportSize({width:1350,height:870})
+  await click('#exit')
+  await click('#tryTree')
+  await click('#directory')
+  await page.locator('[data-go]',{hasText:'对话日历'}).click()
+  await click('#evidence')
+  assert.match(await page.innerText('#dialogBody'),/最长连续发言/)
+  await click('#dismiss')
+  await click('#directory')
+  await page.locator('[data-go]',{hasText:'说话的温度'}).click()
+  await click('[data-echo="1"]')
+  assert.match(await page.innerText('#dialogBody'),/最早匹配的一条/)
+  await click('#dismiss');await click('#exit')
+  const chats=[1,2,5].map(n=>({id:String(n),messages:[
+    {role:'user',content:'我调整了海报的字体大小，请核对。<img src=bad> 私人标记'+n,create_time:1770000000+86400*n},
+    {role:'assistant',content:'助手敏感字段 我调整了海报',create_time:1770000100+86400*n}
+  ]}))
+  await page.setInputFiles('#picker',{name:'conversations.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(chats))})
+  await click('#toGrove')
+  assert.doesNotMatch(await page.innerText('body'),/私人标记|助手敏感字段/)
+  await click('#branchRead')
+  await shot('grove-import')
+  assert.match(await page.innerText('#bookEntry'),/私人标记/)
+  assert.doesNotMatch(await page.innerText('#bookEntry'),/助手敏感字段|undefined|NaN/)
+  assert.equal(await page.locator('#modal img').count(),0)
+  const download=async()=>{
+    const [file]=await Promise.all([page.waitForEvent('download'),click('#keepDeep')])
+    return fs.readFileSync(await file.path(),'utf8')
+  }
+  const clean=await download()
+  assert.doesNotMatch(clean,/私人标记|助手敏感字段/)
+  assert.match(clean,/版面设计/)
+  await click('#withSource')
+  assert.match(await download(),/私人标记/)
+  await click('#dismiss');await click('#exit')
+  assert.equal(await page.locator('#dialogBody').innerText(),'')
+  assert.deepEqual(errors,[])
+  console.log('PASS interactive tree, notes, dates and private evidence, offline samples, injected markup, opt-in export, import and exit, 4 widths.')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

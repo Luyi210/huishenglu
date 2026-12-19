@@ -1,0 +1,100 @@
+.aiLinks{display:flex;flex-wrap:wrap;gap:5px 21px;align-items:center;margin-top:10px}
+#howAI,.deepLink{font-weight:650;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-size:15px}
+#howAI{color:#ffeb98}
+#homeAI{color:#ffeb98;font-size:14px;font-weight:650}
+body.reading #homeAI,#homeAI:empty{display:none}
+#spread .deepLink{display:flex;width:fit-content;margin-top:8px}
+#deepYear{display:inline-flex;margin-left:14px}
+.deepStats{line-height:1.8;padding:13px 16px;background:#ffffff0e;border:1px solid #ffffff26;border-radius:12px;color:#fff8d8;font-weight:600}
+#modal.private summary{color:#1743ce}
+#modal details[open] summary{padding-bottom:0}
+#modal h2,#modal h3,#modal small{overflow-wrap:anywhere}
+#modal .actions{margin-top:16px}
+#modal .actions button{margin-top:0}
+#modal h2{max-width:calc(100% - 52px)}
+#modal [role=alert]{color:#ffda98}
+#deepProgress{accent-color:#ffdf60}
+@media(max-width:760px){
+ .aiLinks{gap:0 18px;justify-content:center;margin-top:4px}
+ #howAI,.deepLink{font-size:14px}
+ #homeAI{display:none}
+ .copy .deepLink{margin-top:0}
+}
+#modal.private p.deepIntro{font-weight:550;font-size:18px;line-height:1.85;margin:20px 0;padding-bottom:20px;border-bottom:1px solid #18215a30}
+#openJournal,#moreNotes{display:block;color:#1743ce;margin:10px 0}
+#moreNotes[hidden]{display:none}
+#findNote{font:inherit;color:inherit;border:1px solid #18215a60;border-radius:10px;padding:12px 14px;width:100%;background:#fffdf6;margin-top:16px}
+#findNote::placeholder{color:#545677}
+#modal.private .noteRow{padding:6px 0 18px;border-top:1px solid #18215a35}
+#modal.private blockquote{overflow-wrap:anywhere;white-space:pre-wrap}
+.includeQuote{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px;margin-top:8px}
+.includeQuote input{accent-color:#1743ce;width:18px;height:18px;flex-shrink:0}
+.angle{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+#deepAngle,#deepYear{appearance:auto;padding-right:12px;max-width:100%}
+#planLink,.localMode{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#fffbe9;text-underline-offset:5px}
+.planStart{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.siwc{background:#fff;color:#141414;border-radius:32px;min-height:49px;padding:0 22px;display:flex;width:100%;font:600 16px system-ui;margin:22px 0 14px}
+#planPanel small{display:block;line-height:1.75}
+.accountLine{margin:18px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:650}
+.accountLine a{margin-left:auto;font-size:14px;font-weight:500}
+.planField{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:15px;margin:18px 0}
+.planField select{appearance:auto;max-width:100%;min-width:0;padding:0 16px}
+#planPanel .plain{margin-top:12px}
+.usageAlert a{display:inline-flex;padding:12px 20px;background:#ffdf60;color:#112355;text-decoration:none;border-radius:28px;font-weight:600}
+@media(max-width:760px){
+ .planStart{justify-content:center;margin-top:10px}
+ .planMode #letterbox{width:min(84%,37svh);min-width:180px}
+ .planMode .intro p{margin:16px 0 18px}
+ .localMode{font-size:13px}
+ #planPanel .actions{justify-content:flex-start}
+}
+/* The share edition has one model provider. Import and paste are both local until consent. */
+#modal #planPanel #planDemo{margin-right:22px}
+#modal:has(#pastePanel){width:min(590px,94vw);max-height:92svh;color-scheme:dark}
+#pastePanel label{font-size:15px;font-weight:650}
+#pastePanel .pasteDate,#pastePanel .pasteOwn,#pastePanel .pasteRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+#pasteDate{min-height:44px;padding:6px 10px;background:#0e2051;border:1px solid #dbe4ff60;max-width:100%;font-size:16px;border-radius:9px}
+#pasteText{margin:8px 0 0;font-size:16px;line-height:1.5;min-height:108px;border-color:#dbe4ff60}
+#pasteText::placeholder{color:#c0cbeb}
+#pastePanel .pasteOwn{flex-wrap:nowrap;font-size:14px;line-height:1.7;font-weight:500}
+#pasteOwn{flex:none;margin:0;accent-color:#ffd953}
+#pasteList,.pasteMessages{max-height:190px;overflow:auto;overscroll-behavior:contain}
+#pastePanel .pasteRow{margin:0;border-bottom:1px solid #fff3;font-size:14px}
+#pastePanel .pasteRow b{margin-right:auto}
+.pasteRow [aria-pressed=true]{color:#ffe37b}
+.pasteMessages blockquote{margin:4px 0 14px;white-space:pre-wrap}
+#pastePanel .actions{gap:12px}
+#pastePanel .actions button:disabled{opacity:.54;cursor:default;transform:none}
+#pastePanel #pasteStatus{margin:8px 0 0;color:#fff1bb}
+#pastePanel summary{min-height:44px}
+@media(max-width:1024px){
+}
+@media(max-width:760px){
+ .planMode #home .intro p{font-size:clamp(14px,3.9vw,16px)}
+ #pastePanel .actions button{font-size:14px;min-height:44px;padding-inline:13px}
+ #pastePanel .actions{justify-content:flex-start}
+}
+@media(max-width:380px){
+ #pastePanel .actions{gap:7px}
+ #pastePanel .actions button{padding-inline:11px}
+}
+
+#home .aiLinks{gap:4px clamp(14px,1.5vw,24px);margin-top:15px}
+#home .aiLinks button{min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+#home .aiLinks #useGPT,#home .aiLinks #howAI{color:#ffeb98}
+#home .aiLinks button:hover{color:#ffe05b}
+@media(max-width:1110px){
+ #home .aiLinks{display:grid;grid-template-columns:auto auto;justify-content:start;justify-items:start;gap:0 25px}
+}
+@media(max-width:870px){
+ #home .actions :is(button,a){padding-inline:12px;gap:6px;font-size:14px}
+}
+@media(max-width:760px){
+ #home .aiLinks{justify-content:center;margin-top:6px}
+ #home .aiLinks button{font-size:14px}
+}
+@media(max-width:360px){
+ #home .aiLinks button,#home .actions :is(button,a){font-size:13px}
+ #home .actions :is(button,a){padding-inline:10px}
+ #home #choose svg{display:none}
+}

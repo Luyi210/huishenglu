@@ -1,0 +1,101 @@
+
+.nativeApp{user-select:text}
+.nativeApp :is(button,select,svg,.brand){user-select:none}
+.nativeApp #homeNav #useGPT{padding:0 18px;margin:0;width:auto;font-size:15px;white-space:nowrap;min-height:45px}
+.nativeApp #home .actions #officialExport{font-size:16px;background:none;border:1.5px solid;color:#fffbea}
+.nativeApp #home #choose{background:#ffe05b;color:#112763}
+.nativeApp #home #choose:hover{background:#ffed91}
+.nativeApp .shell{width:min(90%,1420px)}
+.nativeApp #home .aiLinks{display:flex;gap:24px}
+.nativeApp #libraryBtn{min-width:78px}
+.nativeApp #homeFoot{gap:12px}
+body.nativeApp.inLibrary{color:#132459;background:#fff9e9;--minor:#10235845;--film:#ffe4a8;--fg:#132459;--btn:#fff9e9}
+.inLibrary .shell{width:min(91%,1300px)}
+.inLibrary header{padding:18px 0 15px;color:#1744c6}
+.inLibrary #demoTag{background:#e7eaff;color:#123db4}
+.inLibrary :is(#story,#pager,#music,#auto){display:none!important}
+.inLibrary #exit{background:#10235413}
+.inLibrary :focus-visible{outline-color:#ee5226}
+.nativeApp #desktopLibrary{display:block;flex:1;padding-bottom:14px}
+.deskHero{display:grid;grid-template-columns:62fr 38fr;background:#234ddb;position:relative;align-items:center;color:#fffbed;border-radius:24px;overflow:hidden;padding:clamp(22px,2.6vw,39px) 5.6%;--film:#234ddb}
+.deskHero h2{font-size:clamp(32px,3.65vw,56px);font-weight:800;line-height:1.19}
+.deskHero p{font-size:clamp(16px,1.4vw,21px);margin:15px 0 18px;line-height:1.62}
+.deskHero strong{color:#ffeb82;font-size:1.12em;font-weight:800}
+.deskHero #deskStory{background:#ffe362;color:#10255a;min-height:49px;font-weight:700}
+.deskArt{position:absolute;width:44%;right:3%;height:96%;display:grid;place-items:center;min-width:0}
+.deskArt .artwork{position:absolute;height:100%;max-width:100%}
+.deskRead{margin:20px 0 22px;background:#dff5c9;border-radius:20px;padding:18px 2.4% 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:13px 20px}
+.deskIntro h2{font-size:22px;color:#074d40;letter-spacing:0}
+.deskIntro p,.deskStatus{font-size:14px;line-height:1.6;margin-top:6px}
+.deskIntro p{color:#214744}
+.deskActions{display:flex;gap:16px;align-items:center;flex-direction:row-reverse}
+#deskDeep{background:#0b5148;color:#fffceb;padding-inline:21px;min-height:47px;border-radius:32px;font-size:16px}
+#deskDeep:hover{background:#076858}
+.deskTabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.deskTabs button{background:#ffffff91;border-radius:11px;font-weight:650;font-size:15px}
+.deskTabs button:hover{background:#fffdee}
+.deskGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 2vw}
+.deskGrid button{border-top:1px solid #17265837;justify-content:flex-start;text-align:left;font-size:clamp(16px,1.35vw,20px);padding:16px 3px;line-height:1.4;gap:13px;white-space:normal}
+.deskGrid button:hover{color:#1744ce}
+.deskGrid i{display:grid;place-items:center;border-radius:50%;background:#ffe67d;width:48px;height:48px;flex:none}
+.deskGrid button:nth-child(4n+2) i{background:#cfe3ff}
+.deskGrid button:nth-child(4n+3) i{background:#c7c4ff}
+.deskGrid button:nth-child(4n) i{background:#ffcfb5}
+.deskGrid button:nth-child(5) i{background:#ffb3af}
+.deskGrid button:nth-child(6) i{background:#9ae7ce}
+.deskGrid small{display:block;color:#445781;font-size:14px;font-weight:500;margin-top:4px}
+.deskStatus{color:#4b5c76;border-top:1px solid #17265838;padding-top:15px}
+.nativeApp #modal:not(.private){--fg:#fffae8;--btn:#16265b;--minor:#ffffff30}
+.nativeApp #modal:not(.private) :focus-visible{outline-color:#fff173}
+.nativeApp #modal.private :focus-visible{outline-color:#1e4eda}
+.nativeApp #modal:has(#collection){width:min(950px,94vw);padding:22px 32px 28px;max-height:92svh;overscroll-behavior:contain}
+#modal:has(#collection)>div{margin-bottom:8px}
+#collection small{font-size:14px;line-height:1.55}
+.collectionTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid #17265830;gap:4px;margin:16px 0 24px;padding-block:6px}
+.collectionTabs button{font-size:15px;color:#193469;border-radius:8px;font-weight:600}
+.collectionTabs button[aria-pressed=true]{background:#224acf;color:#fffbea}
+.collectionTabs button[aria-pressed=false]:hover{background:#20337910}
+#modal #partBody h3{font-size:23px;line-height:1.4;letter-spacing:-.02em;margin:0 0 10px;color:#112760}
+#partBody h4{font-size:16px;margin:20px 0 6px;color:#085446}
+#modal #partBody p{font-size:16px;line-height:1.76;margin:5px 0;overflow-wrap:anywhere}
+#modal #partBody details{font-size:14px;line-height:1.6;margin:8px 0}
+#partBody summary{font-size:14px;font-weight:600;cursor:pointer}
+.deskTree{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:3%;align-items:center;background:#ddf6bd;border-radius:20px;padding:24px}
+#modal #deskBranch h3{font-size:29px;margin-top:6px;color:#09624e}
+.deskTree .skillTree{width:100%}
+#partBody .deskNote{display:grid;grid-template-columns:95px auto;gap:10px;border-bottom:1px solid #1f356430;padding:15px 0}
+#partBody .deskNote:first-child{padding-top:0}
+#modal #partBody .deskNote h3{font-size:20px;margin-bottom:4px}
+#partBody .deskNote>small{font-weight:700;color:#1441b4;margin-top:5px}
+.deskLetter{max-width:710px;margin:auto}
+#modal #partBody .deskLetter .prose{white-space:pre-line;line-height:1.85}
+.deskSource time{display:block;font-size:14px;font-weight:650;margin:16px 0 6px}
+#modal .deskSource blockquote{padding:10px 18px;margin:4px 0;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+#modal .collectionFoot{border-top:1px solid #18255940;padding-top:10px;margin-top:20px}
+#modal .collectionFoot p{font-size:14px;color:#42547a}
+#modal .collectionFoot .actions{gap:20px;margin:10px 0 0}
+#modal .collectionFoot .primary{margin:0}
+@media(max-width:1020px){
+ .nativeApp #homeNav{gap:17px}.nativeApp .brand span{display:none}
+ .nativeApp .deskGrid button{font-size:16px;gap:9px}.deskGrid i{width:40px;height:40px}
+ .deskHero h2{font-size:34px}.deskHero p{font-size:16px}
+ .deskRead{gap:10px}.deskActions{gap:12px}
+}
+@media(max-width:840px){
+ .deskGrid{grid-template-columns:repeat(2,1fr)}
+ .deskTabs,.collectionTabs{grid-template-columns:repeat(3,1fr)}
+ .deskTree{grid-template-columns:1fr}
+ .deskTree .skillTree{width:min(100%,370px)}
+ .nativeApp .brand span{display:none}
+ .nativeApp #home .actions :is(#officialExport,#choose){font-size:14px;padding-inline:15px}
+ .nativeApp #storyNav{gap:11px}
+ .deskHero{padding:25px 4%}.deskHero h2{font-size:29px}
+}
+@media(max-width:695px){
+ .deskArt{display:none}.deskHero,.deskRead{grid-template-columns:1fr}
+ .deskActions{justify-content:flex-end}
+ .nativeApp #homeNav #useGPT{font-size:13px;min-height:40px;padding:0 10px}
+ .nativeApp #homeNav{gap:10px;flex-wrap:wrap}
+ .nativeApp #homeFoot{flex-wrap:wrap}
+}
+

@@ -1,0 +1,40 @@
+
+#homeFoot .siteFoot{display:flex;gap:22px;align-items:center}
+#copySite{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#copySite:hover{color:#ffe05b}
+#modal:has(.webRead){width:min(590px,94vw);max-height:92svh;overscroll-behavior:contain}
+#modal .webRead{line-height:1.65;font-size:16px}
+#modal .webRead :is(p,li){font-size:16px;line-height:1.65;color:#f1f3ff}
+#modal .webRead .hint,#modal .webRead .readScope{font-size:14px;line-height:1.6;color:#cdd7ff}
+.webRead .switchRead{display:flex;padding:4px;gap:4px;background:#101336;border-radius:14px;margin:14px 0}
+.switchRead button{flex:1;border-radius:10px;color:#cdd7ff}
+.switchRead [aria-pressed=true]{background:#304fd0;color:#fff}
+.webRead .includeQuote{cursor:pointer;display:flex;gap:9px;align-items:center;min-height:42px;font-weight:600;color:#ffe373}
+.webRead input[type=checkbox]{accent-color:#ffe373;width:19px;height:19px;margin:0;flex-shrink:0}
+#modal .webRead textarea,#siteAddress{display:block;resize:vertical;width:100%;height:clamp(124px,21svh,240px);background:#101336;border:1px solid #737ba5;border-radius:14px;padding:13px 15px;color:#fafaff;font:16px/1.6 var(--font);margin:12px 0 18px;overscroll-behavior:contain}
+#siteAddress{height:auto}
+#modal .webRead textarea::placeholder{color:#b1bce5}
+#modal .webRead .actions{display:flex;align-items:center;justify-content:flex-start;gap:14px 22px}
+#modal .webRead .actions a{display:inline-flex;align-items:center;min-height:44px;color:#a7eaff;font-weight:600}
+#modal .webRead .primary{margin:0;background:#ffe05b;color:#16224f}
+#answerError:not(:empty){color:#ffbcaa;margin:8px 0 18px}
+#modal .webRead #copyStatus{margin-bottom:0}
+@media (max-width:760px){
+  #homeFoot{flex-direction:column;gap:0;padding:10px 0 max(8px,env(safe-area-inset-bottom))}
+  #homeFoot .siteFoot{gap:14px;font-size:13px}
+  #home .intro p{margin:clamp(17px,3svh,25px) 0 clamp(13px,2.4svh,22px)}
+  #home .aiLinks{display:grid;grid-template-columns:auto auto;justify-items:center;column-gap:24px}
+  #home .aiLinks button{font-size:14px}
+  #letterbox{width:min(92%,41svh);min-width:195px}
+  #modal:has(.webRead){padding:15px 19px 21px}
+  #modal:has(.webRead) h2{font-size:clamp(19px,5vw,23px)}
+  #modal .webRead .actions{gap:10px 17px}
+  #modal .webRead .includeQuote{font-size:15px}
+}
+@media (max-width:380px){
+  #home .actions :is(button,a){font-size:14px;padding-inline:11px}
+  #home .actions{gap:8px}
+  #modal .webRead .actions a{font-size:14px}
+  #homeFoot .siteFoot{gap:8px;font-size:12px}
+}
+

@@ -1,0 +1,37 @@
+/* Shared by the single-file report and the account edition. */
+.classicExport,.exportLinks,.exportFoot{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+.classicExport{margin-top:10px}
+.classicExport a,.exportLinks a,.exportFoot a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+.classicExport #needHelp{margin:0}
+#modal:has(#exportGuide){width:min(554px,94vw);max-height:92svh}
+#modal:has(#exportGuide) h2{font-size:clamp(20px,4.8vw,25px);text-wrap:balance}
+#exportGuide{--gold:#ffe05b;--link:#a6eaff}
+#exportGuide .exportSteps{counter-reset:export-step;list-style:none;padding:0;margin:20px 0 0}
+.exportSteps li{counter-increment:export-step;position:relative;padding:0 0 18px 46px;margin:0}
+.exportSteps li::before{content:counter(export-step);position:absolute;left:0;top:0;width:31px;height:31px;display:grid;place-items:center;line-height:1;font-size:15px;font-weight:700;border-radius:50%;background:#ffffff16;color:white;font-variant-numeric:tabular-nums}
+.exportSteps li:not(:last-child)::after{position:absolute;content:'';width:1px;top:36px;bottom:6px;left:15px;background:#ffffff35}
+#exportGuide:not(.requested) li:first-child::before,#exportGuide.requested li:nth-child(2)::before{background:var(--gold);color:#141e4c}
+#exportGuide.requested li:first-child::before{content:'✓';color:#9bffe9}
+#exportGuide li>strong{font-size:17px;line-height:31px}
+#exportGuide p{font-size:15px;line-height:1.66;margin:3px 0;color:#e0e2fb}
+#exportGuide button,#exportGuide a{min-height:44px;margin:0;font-size:14px}
+#exportGuide a{color:var(--link)}
+#exportGuide button:not(.primary){color:#fff7d8;text-decoration:underline;text-underline-offset:5px}
+#exportGuide #requestNote{margin-top:8px;color:var(--gold);font-size:14px;line-height:1.65}
+#exportGuide #ready{margin-top:9px;background:var(--gold);color:#111f5b;font-size:15px;min-height:48px}
+#exportGuide #ready:hover{background:#fff0a7}
+#exportGuide .exportFoot{border-top:1px solid var(--line);justify-content:space-between;padding-top:8px}
+#exportGuide .exportLinks{margin-bottom:-7px}
+@media(max-width:760px){
+ .classicExport{justify-content:center;gap:0 14px;font-size:14px}
+ #modal:has(#exportGuide){padding:18px 19px 16px}
+ #exportGuide .exportSteps{margin-top:14px}
+ #exportGuide li{padding:0 0 14px 39px}
+ #exportGuide p{font-size:14px}
+ #exportGuide .exportFoot{gap:0 10px}
+ #exportGuide .exportLinks{gap:0 12px}
+}
+@media(max-width:380px){
+ #exportGuide button,#exportGuide a{font-size:13px}
+ #exportGuide li>strong{font-size:16px}
+}
