@@ -11,6 +11,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.1.0.0")]
+
 internal sealed class Reader : Form
 {
     readonly string root = AppDomain.CurrentDomain.BaseDirectory;
@@ -228,9 +231,10 @@ internal sealed class Reader : Form
         BeginInvoke(new Action(() => {
             try
             {
+                bool movie = ext == ".mp4" || ext == ".webm";
                 using (var dialog = new SaveFileDialog {
-                    Title = "保存回声录报告", FileName = name, DefaultExt = ext.Substring(1),
-                    Filter = "报告文件 (*" + ext + ")|*" + ext, OverwritePrompt = true,
+                    Title = movie ? "保存回声录影片" : "保存回声录报告", FileName = name, DefaultExt = ext.Substring(1),
+                    Filter = (movie ? "视频文件 (*" : "报告文件 (*") + ext + ")|*" + ext, OverwritePrompt = true,
                     AddExtension = true, RestoreDirectory = true
                 })
                 {
@@ -343,6 +347,30 @@ internal sealed class Reader : Form
             for (int i = 0; i < 100 && !(smokeAuth && smokeExport); i++) await Task.Delay(100);
             if (!smokeAuth || !smokeExport) { Fail("Auth bridge=" + smokeAuth + " download=" + smokeExport); return; }
             Log("Auth bridge and HTML download dialog OK");
+            // Reuse the built-in report. Test the silent recording path without
+            // waiting for a whole movie or requiring a sound device on the runner.
+            string film = await core.ExecuteScriptAsync(@"(() => {
+              el('returnToBook').click();
+              if (!el('deskCinema')) return false;
+              el('bookCinema').click();
+              const frame = el('cinFrame'), cuts = document.querySelectorAll('#cinema [data-cut]');
+              if (!frame || frame.width !== 1280 || frame.height !== 720 || cuts.length !== 8 ||
+                  !el('cinTitle').value || !el('cinSkills').value) return false;
+              for (const [id, value] of [['cinRatio','tall'], ['cinScore','mute']]) {
+                el(id).value = value;
+                el(id).dispatchEvent(new Event('change'));
+              }
+              cuts[5].click();
+              if (frame.width !== 720 || frame.height !== 1280 || cuts[5].getAttribute('aria-pressed') !== 'true' ||
+                  !frame.getContext('2d').getImageData(4,4,1,1).data.slice(0,3).some(x => x > 0) ||
+                  el('cinMake').disabled) return false;
+              el('cinMake').click();
+              if (el('cinCancel').hidden) return false;
+              el('cinCancel').click();
+              return !el('cinMake').hidden && !el('cinPanel').disabled;
+            })()");
+            if (film != "true") { Fail("Annual movie checks failed."); return; }
+            Log("PASS annual movie editor, landscape, portrait, skill frame and silent recorder start/cancel");
             string started = await core.ExecuteScriptAsync(@"(() => {
               el('dismiss').click();
               el('exit').click();

@@ -23,8 +23,8 @@ function showCollection(state,tab='story'){
     <div class="collectionTabs" role="group" aria-label="六部分深读">${Object.entries(deskNames).map(([key,name])=>`<button data-part="${key}" aria-pressed="${tab===key}">${name}</button>`).join('')}</div>
     <div id="partBody"></div>
     <div class="collectionFoot">
-      <p>${sample?'阅读演示不消耗账号额度。':'AI 可能误读原意。手记与技能树选取了 '+num(book.sampled)+' 段本人发言，请点开原话核对。'} 深读不会进入分享图或短片。</p>
-      <div class="actions"><button id="saveCollection" class="primary">保存整本报告</button>
+      <p>${sample?'阅读演示不消耗账号额度。':'AI 可能误读原意。手记与技能树选取了 '+num(book.sampled)+' 段本人发言，请点开原话核对。'} 分享图和 18 秒短片不含深读。年度电影可使用发言节选，请在导出前核对。</p>
+      <div class="actions"><button id="saveCollection" class="primary">保存整本报告</button><button id="bookCinema">我的年度电影</button>
       ${sample?'':'<button id="deskJournal">逐批笔记</button><button id="deskRestart">改选范围</button>'}</div>
     </div>
   </div>`
@@ -49,6 +49,7 @@ function showCollection(state,tab='story'){
       <h4>留给你的问题</h4>${para(r.question)}</div>`
   }
   el('collection').querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>showCollection(state,b.dataset.part))
+  el('bookCinema').onclick=()=>cinemaEditor(reading.reports[a.year],state)
   el('saveCollection').onclick=()=>exportCollection(state,tab)
   attach('deskJournal',()=>showJournal(state))
   attach('deskRestart',changeDeep)

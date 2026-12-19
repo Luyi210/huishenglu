@@ -125,7 +125,7 @@ def package(tmp):
             'CFBundleIdentifier': IDENTIFIER, 'CFBundleExecutable': binary.name,
             'CFBundleIconFile':'Echo.icns', 'CFBundlePackageType':'APPL',
             'CFBundleInfoDictionaryVersion':'6.0',
-            'CFBundleShortVersionString':'1.0.0', 'CFBundleVersion':'1',
+            'CFBundleShortVersionString':'1.1.0', 'CFBundleVersion':'2',
             'CFBundleDevelopmentRegion':'zh-Hans',
             'CFBundleLocalizations':['zh-Hans'],
             'LSApplicationCategoryType':'public.app-category.productivity',

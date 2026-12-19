@@ -22,6 +22,7 @@ function resetDeskArt(){
   stopBeat();setAuto(false);endProjection();stopMusic()
 }
 function clearLibrary(){
+  clearCinema()
   deskTab='story';deskDemo=null
   deskLib.replaceChildren()
   deskLib.hidden=true
@@ -81,13 +82,14 @@ function refreshDesktop(){
   if(deskHas('long'))add('long','最长的对话','你发了 '+num(b.longest.count)+' 条',()=>launchDeskScene('long','long'))
   add('letter','给你的回信','按日期与原话整理',()=>launchDeskScene('letter','privateBtn'))
   add('poster','年度长图','预览和保存 PNG',()=>posterDialog(b))
-  add('movie','年度短片','预览与导出',()=>movieDialog(b))
+  add('movie','年度短片','18 秒 · 只有统计数字',()=>movieDialog(b))
   add('text','文字总结','保存一份文字记录',()=>textOptions(b))
   if(links.length<8)add('share','分享卡片','不含聊天原文',()=>launchDeskScene('share'))
   deskLib.innerHTML=`<section class="deskHero">
     <div><h2>${heading}</h2>
     <p>${b.partial?'所选片段中':'这段时间里'}，你有 <strong>${num(b.days)}</strong> 天和 ChatGPT 聊天。<br>共 <strong>${num(b.chats)}</strong> 段对话，发出 <strong>${num(b.total)}</strong> 条消息。</p>
-    <button class="primary" id="deskStory">${icon('play')}看 ${scenes.length} 幕故事</button></div>
+    <div class="deskFeature"><button class="primary" id="deskStory">${icon('play')}看 ${scenes.length} 幕故事</button>
+    <button id="deskCinema"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 4v16M18 4v16M2 9h4m-4 6h4M18 9h4m-4 6h4M10 9l5 3-5 3z"/></svg>我的年度电影</button></div></div>
     <div class="deskArt">${b.frames.length?filmArt(b,loudestFrame(b)).replaceAll('filmWindow','libraryFilm'):cover(b.year||'回声录')}</div></section>
     <section class="deskRead"><div class="deskIntro"><h2>${isDemo?'示例深读':'私人深读'}</h2><p>${txt(message)}</p></div>
       <div class="deskActions"><button id="deskDeep">${txt(verb)}</button>${!isDemo||quickDemo?'<button class="plain" id="deskAccount">账号与用量</button>':''}</div>
@@ -95,6 +97,7 @@ function refreshDesktop(){
     </section>
     <section class="deskGrid">${links.map(({key,title,subtitle},i)=>`<button data-report="${key}" data-route="${i}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${deskIcons[key]}"/></svg></i><span>${title}<small>${txt(subtitle)}</small></span></button>`).join('')}</section>
     <p class="deskStatus">${isDemo?'虚构记录 · 统计按示例重新计算。':reading.partial?txt(reading.notice):'年度统计在此设备上完成，章节按记录内容显示。'} 关闭年报前请保存需要的内容。</p>`
+  el('deskCinema').onclick=()=>cinemaEditor(b)
   el('deskStory').onclick=()=>launchDeskScene('first')
   el('deskDeep').onclick=()=>desktopDeep(isDemo?'notes':'story')
   attach('deskAccount',()=>showPlanAccount())

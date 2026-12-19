@@ -15,12 +15,14 @@ foreach ($target in @($shortcut, $start, $uninstall, "$path\Huishenglu.exe", "$p
     if (!(Test-Path $target)) { throw "Missing after install: $target" }
 }
 Write-Output 'PASS installation, registry and shortcuts'
+if ((Get-ItemPropertyValue -Path $uninstall -Name DisplayVersion) -ne '1.1.0') { throw 'Incorrect installed version' }
 $env:ECHO_SMOKE_LOG = "$env:RUNNER_TEMP\echo-smoke.log"
 $app = Start-Process "$path\Huishenglu.exe" -ArgumentList '--smoke' -PassThru
 $finished = $app.WaitForExit(95000)
 if (Test-Path $env:ECHO_SMOKE_LOG) { Get-Content $env:ECHO_SMOKE_LOG }
 if (!$finished -or $app.ExitCode -ne 0) { throw "Windows app smoke test failed (exit $($app.ExitCode))" }
 if (!(Select-String -Path $env:ECHO_SMOKE_LOG -Pattern 'PASS synthetic JSON')) { throw 'Incomplete test' }
+if (!(Select-String -Path $env:ECHO_SMOKE_LOG -Pattern 'PASS annual movie')) { throw 'Incomplete movie test' }
 $uninstalled = Start-Process "$path\Uninstall.exe" -ArgumentList '/S' -PassThru -Wait
 if ($uninstalled.ExitCode) { throw 'Uninstallation failed' }
 foreach ($target in @($path, $shortcut, $start, $uninstall)) {

@@ -445,6 +445,15 @@ final class Reader: NSObject, NSApplicationDelegate, NSWindowDelegate,
             window.echoDesktopOpen("https://auth.openai.com/api/accounts/authorize?redirect_uri="+encodeURIComponent(location.origin+"/auth/callback"))
             document.querySelector('[data-lens="tree"]').click()
             info.skills=document.querySelectorAll('#partBody [data-skill]').length
+            el('bookCinema').click()
+            info.filmCuts=document.querySelectorAll('#cinema [data-cut]').length
+            info.film=el('cinFrame').width===1280 && el('cinTitle').value.length>0
+            info.filmRecorder=cinemaTypes(true).length>0 && !el('cinMake').disabled
+            el('cinRatio').value='tall'
+            el('cinRatio').dispatchEvent(new Event('change'))
+            info.portrait=el('cinFrame').height===1280 && el('cinFrame').width===720
+            el('dismiss').click()
+            document.querySelector('[data-lens="tree"]').click()
             el('saveCollection').click()
             el('saveFile').click()
             el('dismiss').click()

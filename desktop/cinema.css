@@ -1,0 +1,82 @@
+.deskFeature{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#deskCinema{color:#fff8e6;font-weight:690;border:1.5px solid #ffffffad;padding-inline:20px;min-height:49px;border-radius:44px;font-size:16px}
+#deskCinema svg{width:22px;height:22px;stroke-width:1.8}
+#deskCinema:hover{color:#12308a;background:#fff9e9}
+.nativeApp #modal.private:has(#cinema){color-scheme:light;width:min(1240px,96vw);max-height:95svh;border:0;padding:17px 26px 23px;overscroll-behavior:contain;--fg:#244bd3}
+#modal:has(#cinema)>div{margin:0 0 8px;padding:0;top:-1px}
+#modal.private:has(#cinema) h2{font-size:26px;font-weight:780}
+#cinema{color:#162958;--edge:#17275829;line-height:1.55;font-size:15px}
+.cinSource,.cinTransport,.cinCuts,.cinFoot,.cinRow,.cinSwitch,.cinText{display:flex;align-items:center;gap:11px}
+.cinSource{gap:9px;flex-wrap:wrap;justify-content:space-between;font-size:14px;border-block:1px solid var(--edge);margin:0 0 16px;color:#254761}
+#cinLoad,#cinBack,#cinCancel{color:#1842b3;font-weight:690;min-height:41px}
+#cinLoad{text-decoration:underline;text-underline-offset:4px}
+#cinema button:disabled{cursor:default;opacity:.55;transform:none}
+.cinBody{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(353px,1fr);gap:clamp(16px,2vw,29px)}
+.cinMonitor{min-width:0;align-self:center;position:relative}
+.cinScreen{border-radius:16px;overflow:hidden;background:#102456;display:grid;place-items:center;aspect-ratio:16/9}
+.cinScreen :is(canvas,video){display:block;max-width:100%;width:100%;height:auto;aspect-ratio:16/9}
+.cinTall .cinScreen{aspect-ratio:auto;min-height:0;background:#dddccf}
+.cinTall .cinScreen :is(canvas,video){height:min(54svh,515px);width:auto;aspect-ratio:9/16;object-fit:contain}
+.cinTransport{padding:10px 1px 7px;gap:13px}
+#cinPlay{background:#17295c;color:white;min-height:42px;min-width:74px;border-radius:36px}
+#cinSeek{min-width:30px;flex:1;height:38px;cursor:pointer;accent-color:#2751dd}
+#cinClock{font-weight:600;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cinCuts{gap:4px}
+.cinCuts button{border-top:5px solid #18275820;flex:1;min-width:0;font-size:14px;padding:9px 0 3px}
+.cinCuts button[aria-pressed=true]{color:#1745d0;border-color:#224bd4;font-weight:700}
+.cinCuts button:hover,.cinRow button:hover{color:#204ace;background:#ffe5925e}
+#cinStatus,#cinema #cinHelp{display:block;font-size:13px;line-height:1.5;color:#495878;margin-top:8px}
+#cinPanel{min-width:0;border:0;padding:0;margin:0}
+#cinPanel legend{font-size:18px;font-weight:710;padding:0;margin-bottom:8px}
+#cinPanel label{font-size:14px;line-height:1.4;font-weight:600}
+.cinSettings{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7px 14px}
+.cinSettings label{display:flex;gap:9px;align-items:center;white-space:nowrap}
+#cinPanel :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;min-width:0;color:#14274f;font:500 14px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#fffefb;border:1px solid #b7bfd3;border-radius:9px;margin:0;min-height:38px;padding:6px 9px;resize:none}
+#cinPanel select,#cinPanel input:not([type=checkbox]){flex:1;max-width:100%;width:0}
+#cinPanel select{appearance:auto;cursor:pointer}
+#cinPanel textarea{flex:1;width:0;height:57px}
+#cinPanel .cinText{gap:9px;margin:10px 0 0;white-space:nowrap}
+.cinSwitch{cursor:pointer;min-height:39px;gap:8px}
+#cinQuotes{margin:0;accent-color:#204bdc}
+#cinPanel .cinRow+.cinRow{margin-top:7px}
+#cinPanel .cinRow{gap:7px}
+#cinPanel .cinRow button{flex-flow:column;gap:1px;min-width:44px;color:#1944ac;font-size:14px;padding:0}
+#cinPanel .cinRow small{color:#4f5d77;font-size:11px;line-height:1.4}
+#cinPanel input:invalid{border-color:#ab2a00}
+#cinPanel:disabled{opacity:.72}
+#cinema .cinFoot{border-top:1px solid var(--edge);padding:10px 0;margin-top:10px;background:#fff8e3;position:sticky;bottom:0;z-index:2}
+#cinema .cinFoot p{margin:0 auto 0 0;font-size:14px;line-height:1.5;color:#414d6c}
+#cinema .cinFoot button{margin:0;font-size:15px;min-height:45px;flex:none}
+#cinema .cinFoot .primary{background:#214cdb;color:white;font-weight:690}
+#cinema .cinFoot .primary:hover,#cinPlay:hover{background:#14399f}
+@media(min-width:781px) and (min-height:610px){
+ .nativeApp #modal.private:has(#cinema){padding-block:12px 1px}
+ .cinSource{margin-bottom:10px}
+ .cinBody{--available:max(365px,calc(95svh - 208px));max-height:var(--available)}
+ #cinPanel{max-height:var(--available);overflow-y:auto;padding:0 5px 4px 2px;scroll-padding-block:8px}
+ #cinPanel legend{margin-bottom:4px}
+ #cinPanel .cinText{margin-top:7px}
+ #cinPanel .cinRow+.cinRow{margin-top:5px}
+ .cinMonitor{width:100%;max-width:calc((var(--available) - 144px)*16/9);justify-self:center}
+ .cinTall .cinScreen :is(canvas,video){height:min(calc(var(--available) - 144px),515px)}
+}
+@media(max-width:985px){
+ .deskFeature{gap:8px}
+ #deskCinema,#deskStory{padding-inline:14px;font-size:15px;min-height:45px}
+ .nativeApp #modal.private:has(#cinema){padding:14px 17px 20px}
+ .cinBody{grid-template-columns:minmax(0,1.33fr) minmax(312px,1fr)}
+ #cinPanel select{padding-inline:5px}
+ .cinSettings{gap:5px 8px}
+ .cinCuts button{font-size:13px}
+}
+@media(max-width:780px){
+ .cinBody{grid-template-columns:1fr}
+ .cinMonitor{max-width:530px;width:100%;margin:auto}
+ #cinema .cinSource{font-size:13px;gap:0}
+ #cinema .cinFoot{flex-wrap:wrap;justify-content:flex-end}
+ #cinema .cinFoot p{width:100%}
+ .cinTall .cinScreen :is(canvas,video){height:min(42svh,398px)}
+ .cinCuts{flex-wrap:wrap}
+ .cinCuts button{min-width:32px}
+ .cinSettings{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+}
