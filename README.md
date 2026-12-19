@@ -2,25 +2,41 @@
 
 从你主动选择的 ChatGPT 导出文件中，整理出年度故事、个人技能树和成长手记。还没有拿到导出文件时，可以先用内置的虚构摄影故事试读。
 
-**[直接下载 Mac 版（Apple 芯片）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip)** · [打开网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [阅读深读说明](AI深读说明.md)
+**[下载 Windows 版（x64）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe)** · **[下载 Mac 版（Apple 芯片）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip)** · **[图文使用指南](https://luyi210.github.io/huishenglu/)** · [打开网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [深读说明](AI深读说明.md)
 
 ![用虚构摄影记录生成的年报目录](desktop/preview.png)
 
-## Mac 桌面版
+## 安装桌面版
+
+### Windows
+
+适用于 Windows 10 / 11 x64 的 Intel 或 AMD 电脑。双击 `Huishenglu-Windows-x64-Setup.exe`，按中文向导为当前用户安装。可从桌面或开始菜单打开「回声录」，在系统应用列表中卸载。安装包自带 Node.js，需要 .NET Framework 4.8。缺少 Microsoft Edge WebView2 时，安装程序会联网获取运行库。
+
+当前安装包未签名，Windows 可能提示无法验证发布者。请核对发布页和校验值。如果系统策略不允许安装，可以先用网页版。
+
+### Mac
 
 适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。点击上方下载链接，解压 `Huishenglu-Mac-arm64.zip`，双击 `回声录.app` 即可启动。应用自带运行环境，无需下载源码或登录 GitHub。
 
 当前试用版仅做了本机签名，尚未完成 Apple Developer ID 签名和公证，macOS 可能会阻止打开。[查看版本说明](https://github.com/Luyi210/huishenglu/releases/latest) · [下载 SHA-256 校验文件](https://github.com/Luyi210/huishenglu/releases/latest/download/SHA256SUMS.txt)
 
+### 首次使用
+
 1. 想先看效果，点「试读完整年报」。摄影故事使用虚构记录和预写手记，浏览示例无需登录，也不消耗模型用量。
-2. 点「导入 ZIP / JSON」或按 ⌘O，选择官方导出文件。也能拖入压缩包或多份 JSON。首页提供官方导出指引和粘贴对话入口。
+2. 点「导入 ZIP / JSON」或按 Ctrl+O（Mac 用 ⌘O），选择官方导出文件。也能拖入压缩包或多份 JSON。首页提供官方导出指引和粘贴对话入口。
 3. 在报告目录右上角选择年份或全部记录。统计、技能线索和年度故事在本机生成，章节数量取决于有效记录。右上角的 × 会清空当前年报。
 4. 点「登录并生成深读」，在系统浏览器里完成 ChatGPT 授权，再切回回声录。授权不会自动读取账号里的历史记录。已连接时直接点「生成全部深读」。也可以先登录再导入。
 5. 先看本人发言数、批次数、模型和预计调用次数。确认后，桌面版通过所授权账号将文字分批发送给 OpenAI，消耗套餐用量或允许使用的点数。默认整套深读会处理所选范围内可读的本人文字和保留的分支，不发 GPT 回复、原始 ZIP 或图片。文字中的敏感信息不会自动打码。「重新选择」可缩小范围或只做单项。选择单独的私人回信时会包括 GPT 回复，确认页会注明。
 6. 六部分深读共用一次分批阅读，按代表性证据生成整体回顾、个人技能树、成长手记、项目推进、选择标准、待解问题。可查阅原话和逐批笔记。可以暂停并在本次会话中继续。内容可能有误读，请结合原文核对。
 7. 「保存整本报告」可下载含统计、活动分布和六部分深读的私人 HTML，可离线阅读并从浏览器打印。原话节选需另行勾选。分享图和短片不含私人手记。关闭应用会清除本次报告和内存中的访问凭据，请先保存。账号登记和掩码邮箱会留在本机，重新打开后需要重新连接。
 
-开发时在项目根目录运行 `node annual/build.mjs --desktop` 和 `python3 desktop/package.py`。打包脚本使用本机匹配的 Node 24 发行文件和许可，只复制应用所需的页面、图标和五个服务文件。原生自检运行 `ECHO_SMOKE=1 ./回声录.app/Contents/MacOS/Echo`，用于验证内置虚构数据、模拟授权跳转、读取合成 ZIP 和保存面板。用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。
+### 构建和验证
+
+**Windows**　在装有 Visual Studio C# 桌面生成工具的 x64 电脑上，用 PowerShell 7 运行 `./windows/build.ps1`。脚本校验 Node、WebView2 SDK、NSIS 及微软运行库引导程序，再输出 `windows/out/Huishenglu-Windows-x64-Setup.exe`。仓库的 [Windows desktop 工作流](https://github.com/Luyi210/huishenglu/actions/workflows/windows.yml) 在临时 Windows 环境安装程序，启动真实窗口，检查示例、技能树、授权地址、保存入口、合成数据导入和卸载。它不连接真实账号或调用模型。
+
+**Mac**　在项目根目录运行 `node annual/build.mjs --desktop` 和 `python3 desktop/package.py`。打包脚本使用本机匹配的 Node 24 发行文件和许可，只复制应用所需的页面、图标和五个服务文件。原生自检运行 `ECHO_SMOKE=1 ./回声录.app/Contents/MacOS/Echo`，用于验证内置虚构数据、模拟授权跳转、读取合成 ZIP 和保存面板。
+
+**共用界面**　用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。使用指南的静态网页位于 `docs/`。
 
 ## 免安装网页
 

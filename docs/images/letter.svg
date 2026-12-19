@@ -1,0 +1,75 @@
+<svg font-family="PingFang SC,Microsoft YaHei,sans-serif" viewBox="0 0 740 680" fill="none" stroke="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<pattern id="airstripe0" width="54" height="53" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+<rect width="15" height="60" fill="#1743ce"/>
+<rect x="27" width="15" height="60" fill="#fa5c42"/>
+</pattern>
+</defs>
+<path class="trail" d="M16 566C-110 317 241 350 115 206C43 123 6 297 90 316C240 349 346 19 536 82" stroke="#fffbe5" opacity=".7" stroke-width="3.5" stroke-dasharray="10 13"/>
+<g class="fly">
+<g transform="translate(565 71) rotate(7) scale(0.86)">
+<path fill="#95bafb" d="M0 0L145 -44L-9 18Z"/>
+<path fill="#dce6ff" d="M-9 18L145 -44L24 40Z"/>
+<path fill="#fffdf4" d="M-39 -30L145 -44L-3 -1Z"/>
+<path fill="#fff" d="M10 12L145 -44L51 70Z"/>
+<path fill="#92a3e2" d="M-9 18L10 12L25 33Z"/>
+</g>
+</g>
+<g transform="rotate(-9 390 355)">
+<g class="floating">
+<path d="M105 279L356 113Q392 88 422 112L672 279V598H105Z" fill="#092986" opacity=".4" transform="translate(5 16)"/>
+<path d="M105 279L356 103Q392 78 422 102L672 279V589H105Z" fill="#ff9572"/>
+<path d="M105 279H672L404 493Z" fill="#b83428"/>
+<g class="paperlift">
+<rect x="159" y="144" width="474" height="390" rx="11" fill="#ffcbd6" transform="rotate(7 396 292)"/>
+<g transform="rotate(3 390 330)">
+<rect x="146" y="130" width="479" height="403" rx="8" fill="#fff9e7"/>
+<rect x="158" y="143" width="455" height="378" rx="3" stroke="url(#airstripe0)" stroke-width="11"/>
+<g fill="#1743ce" font-weight="850" text-anchor="middle">
+<text x="383" y="212" font-size="28" letter-spacing="6">年度来信</text>
+<text x="377" y="332" font-size="145" letter-spacing="-9" font-family="Avenir Next,Arial,sans-serif">2026</text>
+</g>
+<g stroke="#a6bdeb" stroke-width="3">
+<path d="M213 359h372M218 386H555M221 413H511"/>
+</g>
+</g>
+</g>
+<path fill="#ff7751" d="M105 279L396 443 672 279V578Q672 591 659 591H118Q105 591 105 578Z"/>
+<path fill="#fc6344" d="M105 280L392 443 108 586Z"/>
+<path fill="#e9492d" d="M106 584L368 412Q393 397 416 414L670 582V579Z"/>
+<path fill="#ff5739" d="M105 579L367 423Q389 408 417 424L672 577Q672 592 659 592H118Q105 592 105 579Z"/>
+<path stroke="#ffa382" d="M108 577L367 423Q389 408 417 424L670 577"/>
+<g transform="translate(393 434) scale(0.84) rotate(16)">
+<polygon points="102,0 80.4243929930649,15.997406405322517 94.23571231615125,39.03371010123916 68.1805082088087,45.55675910760738 72.12489168102785,72.12489168102785 45.55675910760739,68.1805082088087 39.033710101239166,94.23571231615125 15.997406405322524,80.4243929930649 6.245698675651501e-15,102 -15.997406405322511,80.4243929930649 -39.03371010123915,94.23571231615125 -45.55675910760736,68.18050820880872 -72.12489168102785,72.12489168102785 -68.18050820880872,45.55675910760738 -94.23571231615125,39.033710101239166 -80.4243929930649,15.997406405322545 -102,1.2491397351303002e-14 -80.4243929930649,-15.997406405322526 -94.23571231615126,-39.03371010123914 -68.18050820880873,-45.55675910760736 -72.12489168102786,-72.12489168102785 -45.55675910760738,-68.1805082088087 -39.033710101239215,-94.23571231615122 -15.99740640532255,-80.42439299306488 -1.8737096026954503e-14,-102 15.99740640532252,-80.4243929930649 39.03371010123918,-94.23571231615124 45.55675910760735,-68.18050820880873 72.12489168102783,-72.12489168102786 68.1805082088087,-45.55675910760738 94.23571231615122,-39.03371010123922 80.42439299306488,-15.997406405322556" fill="#ffdf4a" stroke="#fffae8" stroke-width="7"/>
+<g fill="#111f57">
+<ellipse cx="-20" cy="-14" rx="6.8" ry="15"/>
+<ellipse cx="19" cy="-14" rx="6.8" ry="15"/>
+</g>
+<path d="M-33 13Q-9 60 32 12" fill="none" stroke="#111f57" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g transform="translate(580 496) rotate(10) scale(0.79)">
+<rect x="-51" y="-60" width="102" height="120" fill="#fffbee" stroke="#fffbee" stroke-width="12" stroke-dasharray="6 6" stroke-linecap="butt"/>
+<rect x="-45" y="-54" width="90" height="108" fill="#2b69db"/>
+<circle r="24" cy="-15" fill="#ffda58"/>
+<path d="M-45 4Q-5 -19 45 11V54H-45Z" fill="#57c28d"/>
+<path d="M-45 30Q3 2 45 12V54H-45Z" fill="#0e7164"/>
+<path d="M-25 54Q45 14 -8 10Q36 9 -5 54" fill="#f9e6b2"/>
+<path d="M-34 -31l7 3 6-5M5 -38l9 4 7-5" stroke="white" stroke-width="3"/>
+</g>
+<g transform="translate(518 518) scale(0.65) rotate(-14)" fill="none" stroke="#111f57" stroke-width="2.7" opacity=".8">
+<circle r="50"/>
+<circle r="42" stroke-dasharray="3 6"/>
+<path d="M-38 -14h76M-38 14h76"/>
+<text y="8" stroke="none" text-anchor="middle" font-size="23" font-weight="800" fill="#111f57">2026</text>
+<path d="M-51 -12c-32 20 -51 -14 -91 0M-50 0c-32 20 -51 -14 -91 0M-51 12c-32 20 -51 -14 -91 0"/>
+</g>
+</g>
+</g>
+<path transform="translate(102 96) scale(0.7)" fill="#ffdf4a" d="M0 -37Q3 -3 30 0Q4 4 0 37Q-4 4 -30 0Q-4 -5 0 -37"/>
+<path transform="translate(69 119) scale(0.3)" fill="#fffae8" d="M0 -37Q3 -3 30 0Q4 4 0 37Q-4 4 -30 0Q-4 -5 0 -37"/>
+<path transform="translate(669 212) scale(0.8666666666666667)" fill="#ffdf4a" d="M0 -37Q3 -3 30 0Q4 4 0 37Q-4 4 -30 0Q-4 -5 0 -37"/>
+<path transform="translate(691 173) scale(0.3333333333333333)" fill="#fffae8" d="M0 -37Q3 -3 30 0Q4 4 0 37Q-4 4 -30 0Q-4 -5 0 -37"/>
+<path transform="translate(617 601) scale(0.5333333333333333)" fill="#fffae8" d="M0 -37Q3 -3 30 0Q4 4 0 37Q-4 4 -30 0Q-4 -5 0 -37"/>
+<path transform="translate(130 582) scale(0.9)" fill="#ffdf4a" d="M0 -37Q3 -3 30 0Q4 4 0 37Q-4 4 -30 0Q-4 -5 0 -37"/>
+<path stroke="#fff9e7" stroke-width="7" d="M575 632l30-20m-32 2-7 27M66 387l-29-8m40-14-15-24"/>
+</svg>

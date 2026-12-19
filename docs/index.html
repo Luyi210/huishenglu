@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="下载回声录 Windows 或 Mac 桌面版。跟着五步图解，从导出 ChatGPT 聊天记录，到生成个人技能树、保存私人年报。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>回声录使用指南 · 制作你的 ChatGPT 年报</title>
+  <link rel="icon" href="images/echo.png">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="brand" viewBox="0 0 44 44"><path d="M5 36 7 28C-2 9 21-2 33 10C45 22 33 43 15 35Z" stroke-width="3.1"/><path d="M13 23Q22 3 30 20Q33 26 27 29Q19 33 17 24Q17 20 21 19Q25 18 25 23" stroke-width="2.7"/></symbol>
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></symbol>
+  <symbol id="mac" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M16.7 1c-.1 2.5-1.9 4.9-4.6 4.8-.1-2 1.5-4.5 4.6-4.8ZM21 16.7c-.5 1.7-2.8 6.1-5 6.1-1.3 0-2.4-1-3.9-1-1.7 0-2.6 1-4 1-2.7 0-6-6.6-5.4-11.1.4-3.1 2.6-5.5 5.6-5.5 1.6 0 2.8 1.1 3.9 1.1 1.2 0 2.6-1.2 4.4-1.2 1.7 0 3.3.8 4.3 2.1-3.9 2.6-3.1 7.1.1 8.5Z"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15.2 15.2 6 6M7 10h6m-3-3v6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
+</svg>
+<a class="skip" href="#install">跳到第一步</a>
+<header>
+ <div class="wrap">
+  <nav class="topline" aria-label="主要导航">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>回声录<span>使用指南</span></a>
+    <a href="#faq">常见问题</a>
+    <a class="source" href="https://github.com/Luyi210/huishenglu">GitHub<svg aria-hidden="true"><use href="#ext"/></svg></a>
+    <a class="web" href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">试用网页版<svg aria-hidden="true"><use href="#ext"/></svg></a>
+  </nav>
+  <div class="hero">
+    <div class="intro">
+      <h1>把 ChatGPT 对话<br>做成一本年报</h1>
+      <p>从第一句提问到一整年的变化，跟着五步图解，<br class="wide">读年度故事、探索技能树，保存你的私人报告。</p>
+      <div class="downloads">
+        <div><a class="download" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a><small>Windows 10 / 11 · x64</small></div>
+        <div><a class="download apple" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip"><svg aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a><small>Apple 芯片 · macOS 14+</small></div>
+      </div>
+    </div>
+    <img class="letter" alt="" width="740" height="680" src="images/letter.svg">
+  </div>
+ </div>
+</header>
+<nav class="steps" aria-label="五步使用指南">
+ <div class="wrap">
+  <a href="#install"><i>1</i>安装<span>试读</span></a>
+  <a href="#export"><i>2</i><span>申请</span>导出</a>
+  <a href="#import"><i>3</i>导入<span>记录</span></a>
+  <a href="#read"><i>4</i><span>AI </span>深读</a>
+  <a href="#save"><i>5</i>保存<span>报告</span></a>
+ </div>
+</nav>
+<main>
+ <div class="wrap">
+  <section class="step" id="install">
+   <div>
+    <h2>先试读一份年报</h2>
+    <p>还没拿到聊天记录？先试读一份虚构的摄影年报。无需登录，也不会消耗模型用量。</p>
+    <div class="options" aria-label="选择使用方式" role="group" hidden>
+     <button data-key="pc" aria-pressed="true">Windows</button><button data-key="macos" aria-pressed="false">Mac</button><button data-key="web" aria-pressed="false">网页版</button>
+    </div>
+    <div class="platform" id="pc">
+     <h3>Windows</h3><p>双击下载的 <b>Huishenglu-Windows-x64-Setup.exe</b>，按中文向导安装。从桌面或开始菜单打开「回声录」，点「试读完整年报」。</p>
+     <p class="fine">无需另装 Node.js。缺少 WebView2 时，安装程序会联网获取。当前安装包未签名，首次运行可能有<a href="#install-faq">系统提示</a>。</p>
+    </div>
+    <div class="platform" id="macos">
+     <h3>Mac</h3><p>解压 <b>Huishenglu-Mac-arm64.zip</b>，把「回声录.app」拖到「应用程序」，双击打开，点「试读完整年报」。</p>
+     <p class="fine">仅适用于 Apple 芯片的 Mac。试用版尚未完成 Apple Developer ID 签名和公证，macOS 可能会<a href="#install-faq">阻止打开</a>。</p>
+    </div>
+    <div class="platform" id="web">
+     <h3>网页版</h3><p><a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">在浏览器打开回声录</a>，直接体验示例或导入文件。下面的导出方式也适用。</p>
+     <p class="fine">以下截图来自桌面版。网页版的 AI 深读需要手动复制材料和回复，<a href="#web-faq">查看网页版步骤</a>。</p>
+    </div>
+   </div>
+   <figure><a class="shot" href="images/gallery.png" aria-label="放大查看回声录首页，左侧有导入、申请导出和试读按钮。"><img width="1180" height="832" src="images/gallery.png" loading="eager" alt="回声录首页，左侧有导入、申请导出和试读按钮。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>安装后可以从「试读完整年报」开始。</figcaption></figure>
+  </section>
+  <section class="step" id="export">
+   <div>
+    <h2>从 ChatGPT 导出对话</h2>
+    <p>登录只能授权深读。要回顾自己的历史对话，还需要你向 ChatGPT 申请一份导出文件。</p>
+    <ol>
+     <li>在回声录点「去官网申请导出」，或直接<a href="https://chatgpt.com/settings/data-controls" target="_blank" rel="noopener noreferrer">打开 ChatGPT 数据控制 ↗</a>。</li>
+     <li>确认登录的是想回顾的账号。若没有自动跳转，依次点头像、设置、数据控制、导出数据，确认导出。</li>
+     <li>查收邮件或短信，收到通知后在 <b>24 小时内</b>用同一账号下载 ZIP。请把它保存在自己的设备上。</li>
+    </ol>
+    <p class="fine">准备数据最长可能需要 7 天。<a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data">查看 OpenAI 导出说明</a>。已经有文件可以<a href="#import">直接导入</a>。</p>
+   </div>
+   <figure><a class="shot" href="images/export.png" aria-label="放大查看导出指南中的打开数据控制、我已申请和选择导出文件。"><img width="1180" height="832" src="images/export.png" loading="lazy" alt="导出指南中的打开数据控制、我已申请和选择导出文件。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>在软件右上角点「导出指南」也能看到这三步。</figcaption></figure>
+  </section>
+  <section class="step" id="import">
+   <div>
+    <h2>选一段时间，翻开年报</h2>
+    <ol>
+      <li>在首页点「导入 ZIP / JSON」，或将官方 ZIP 直接拖进窗口。<b>无需解压</b>。如果已经解压，同时选中所有以 <code>conversations</code> 开头的 JSON 分卷。</li>
+      <li>在报告目录右上角切换年份或「全部记录」。点带播放图标的按钮，逐幕阅读年度故事。也可以直接看对话日历、最长的对话和技能线索。</li>
+    </ol>
+    <p>这些统计在本机完成，无需登录。章节随实际记录变化。手头只有几段对话时，点「粘贴对话」，填入日期和内容，得到一份片段报告。</p>
+   </div>
+   <figure><a class="shot" href="images/library.png" aria-label="放大查看报告目录列出年度故事、六部分深读和长图短片入口。"><img width="1180" height="832" src="images/library.png" loading="lazy" alt="报告目录列出年度故事、六部分深读和长图短片入口。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>试读目录使用虚构的摄影故事。</figcaption></figure>
+  </section>
+  <section class="step" id="read">
+   <div>
+    <h2>用自己的账号深读</h2>
+    <p>想看统计背后的变化？这一步可选。桌面版能一次生成整体回顾、个人技能树、成长手记、项目推进、选择标准和待解问题。</p>
+    <ol>
+     <li>在报告目录点「登录并生成深读」，再点 <b>Continue with ChatGPT</b>。到系统浏览器的 OpenAI 官方页面完成授权，然后回到回声录。已连接时点「生成全部深读」。</li>
+     <li>核对本人发言数、批次、模型和预计调用次数。可以点「重新选择」缩小范围。接受用量和发送内容后，再点「同意发送并使用套餐」。</li>
+     <li>需要休息时点「暂停深读」。只要不退出软件或清空年报，就能继续。完成后点技能树上的标签，展开「核对原话」查看依据。</li>
+    </ol>
+    <p class="fine">确认后，会将所选文字、日期、角色和阶段笔记发给 OpenAI，消耗你的套餐用量或可用点数。整套深读默认只读你的发言，不发送原始 ZIP、图片或 GPT 回复。敏感信息不会自动打码。</p>
+   </div>
+   <figure><a class="shot" href="images/consent.png" aria-label="放大查看深读确认页列出阅读范围、模型、预计调用次数和同意发送按钮。"><img width="1220" height="834" src="images/consent.png" loading="lazy" alt="深读确认页列出阅读范围、模型、预计调用次数和同意发送按钮。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>这是模拟账号的示例。模型和用量以你的确认页为准。</figcaption></figure>
+  </section>
+  <section class="step" id="save">
+   <div>
+    <h2>留一份给自己</h2>
+    <p><b>退出前先保存。</b>在六部分深读下方点「保存整本报告」，选择是否附上原话节选与日期，再点「选择保存位置」。不勾选也可能包含私人信息。</p>
+    <p>下载的 HTML 可以离线打开。想留一份 PDF，用浏览器打开文件，按 <kbd>Ctrl</kbd> + <kbd>P</kbd>，Mac 用 <kbd>⌘</kbd> + <kbd>P</kbd>，在打印窗口选择存为 PDF。</p>
+    <p>只想发给朋友？回到「报告目录」，选择「年度长图」或「年度短片」。它们不含私人深读，分享前请先预览，检查统计信息是否适合公开。</p>
+   </div>
+   <figure><a class="shot" href="images/notes.png" aria-label="放大查看技能树列出摄影叙事等六项技能，底部提供保存整本报告按钮。"><img width="1180" height="912" src="images/notes.png" loading="lazy" alt="技能树列出摄影叙事等六项技能，底部提供保存整本报告按钮。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>示例技能树左下方有「保存整本报告」。</figcaption></figure>
+  </section>
+ </div>
+ <section id="faq">
+  <div class="wrap questions">
+   <h2>常见问题</h2>
+   <div>
+    <details id="install-faq"><summary>系统提示无法验证开发者，怎么办？</summary>
+     <p>Windows 版未签名，Mac 版只有本机签名，尚未公证。请先确认下载来自<a href="https://github.com/Luyi210/huishenglu/releases/latest">回声录发布页</a>，可对照<a href="https://github.com/Luyi210/huishenglu/releases/latest/download/SHA256SUMS.txt">校验文件</a>。若来源不明、校验不符或设备策略不允许安装，请停止运行，无需关闭系统安全防护。可以先用<a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">网页版</a>。</p>
+     <p>Windows 版支持 Intel 或 AMD 的 x64 电脑，需要 .NET Framework 4.8 和 WebView2。若提示缺少运行库，先完成 Windows 更新，必要时从微软安装 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Evergreen 运行时</a>。卸载时在系统的「已安装的应用」里找到「回声录」。</p>
+    </details>
+    <details><summary>还没收到导出邮件，能先做年报吗？</summary>
+     <p>可以先试读，或在「粘贴对话」里输入几段有日期的记录。它只会统计这些片段。检查申请时的账号、垃圾邮件和短信。ChatGPT 的 Business、Enterprise 和 Healthcare 工作区不提供个人自助导出，请联系工作区管理员。<a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data">查看官方说明</a>。</p>
+    </details>
+    <details><summary>导入失败或记录偏少，怎么检查？</summary>
+     <p>请选 ChatGPT 发来的完整 ZIP，别选回声录安装包或其中的 chat.html。也可以解压后一次选中全部 conversations 开头的 JSON 文件。导入后检查右上角年份、导出日期和页面上的缺失提示。报告只能覆盖文件中可读取的内容。</p>
+    </details>
+    <details><summary>登录失败、额度不足或本机服务断开怎么办？</summary>
+     <p>授权期间保留软件窗口，使用系统浏览器完成登录，回到回声录查看「账号与用量」。模型和额度以账号实际授权为准。若额度不足，可以在当前会话暂停，或先看本机年报。若本机服务断开，先保存可用的内容，再退出软件重新打开。重新打开后需要重新导入和授权。</p>
+    </details>
+    <details><summary>哪些数据会留下？</summary>
+     <p>导入文件和你保存的报告由你自己保管。关闭应用后，当前报告、进度和内存中的访问凭据会清除。设备标识、账号关联及掩码邮箱会留在本机。深读发给 OpenAI 的内容由对应服务处理。单独生成私人回信时可能包含 GPT 回复，请查看确认页。不要把私人 ZIP 或报告发到公开仓库。</p>
+    </details>
+    <details id="web-faq"><summary>网页版怎么做 AI 深读？</summary>
+     <p>在<a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">网页版</a>导入后，点「用 ChatGPT 深读」，核对并复制材料，在自己的 ChatGPT 会话中粘贴发送。再把完整 JSON 回复复制回来，点「粘贴回复」。网页版通过手动复制生成报告，自动分批阅读和整本六部分报告需使用桌面版。</p>
+    </details>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <a href="#top" class="brand"><svg aria-hidden="true"><use href="#brand"/></svg>回声录</a>
+  <span>独立制作的 ChatGPT 年报工具</span>
+  <button id="copyLink" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span role="status">复制指南链接</span></button>
+  <a href="#top">回到顶部 ↑</a>
+ </div>
+</footer>
+<dialog id="viewer" aria-label="操作截图">
+ <div><button type="button" id="resize">查看原图</button><button type="button" id="dismiss" aria-label="关闭截图"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="scroll"><img alt=""></div>
+</dialog>
+</body>
+</html>
