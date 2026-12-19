@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="下载回声录 Windows 或 Mac 桌面版。跟着五步图解，从导出 ChatGPT 聊天记录，到生成个人技能树、保存私人年报。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="看游戏开发者和物理老师的年报短片，点开技能树读原话。跟着五步图解，在 Windows、Mac 或浏览器中制作自己的 ChatGPT 年报。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#214cdc">
+  <meta property="og:title" content="回声录 · 把 ChatGPT 对话做成一本年报">
+  <meta property="og:description" content="一款游戏，一堂物理课。先看两支短片，再试读年报和技能树。">
+  <meta property="og:image" content="https://luyi210.github.io/huishenglu/stories/game.jpg">
   <title>回声录使用指南 · 制作你的 ChatGPT 年报</title>
   <link rel="icon" href="images/echo.png">
-  <link rel="stylesheet" href="guide.css">
-  <script src="guide.js" defer></script>
+  <link rel="stylesheet" href="guide.css?v=stories1">
+  <script src="guide.js?v=stories1" defer></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,12 +24,17 @@
   <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15.2 15.2 6 6M7 10h6m-3-3v6"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3.2L21 11Q22.8 12 21 13L8 20.8Q6 22 6 20Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="tree" viewBox="0 0 24 24"><path d="M12 21V9m0 9-6-5m6 3 6-5M8 21h8"/><circle cx="12" cy="6" r="3"/><circle cx="5" cy="11" r="2.6"/><circle cx="19" cy="9" r="2.6"/></symbol>
+  <symbol id="long" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="m5 13 5-5 5 5 4-3M9 17h6"/></symbol>
 </svg>
 <a class="skip" href="#install">跳到第一步</a>
 <header>
  <div class="wrap">
   <nav class="topline" aria-label="主要导航">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>回声录<span>使用指南</span></a>
+    <a class="watch-nav" href="#stories"><svg aria-hidden="true"><use href="#play"/></svg>看短片</a>
     <a href="#faq">常见问题</a>
     <a class="source" href="https://github.com/Luyi210/huishenglu">GitHub<svg aria-hidden="true"><use href="#ext"/></svg></a>
     <a class="web" href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">试用网页版<svg aria-hidden="true"><use href="#ext"/></svg></a>
@@ -39,10 +48,55 @@
         <div><a class="download apple" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip"><svg aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a><small>Apple 芯片 · macOS 14+</small></div>
       </div>
     </div>
-    <img class="letter" alt="" width="740" height="680" src="images/letter.svg">
+    <img class="letter" alt="" width="740" height="680" fetchpriority="high" src="images/letter.svg">
   </div>
  </div>
 </header>
+<main>
+ <section id="stories" aria-labelledby="stories-title">
+  <div class="wrap">
+   <div class="stories-heading">
+    <h2 id="stories-title">先看两支年报短片</h2>
+    <a href="#install">跳到五步教程 <span aria-hidden="true">↓</span></a>
+   </div>
+   <p>两段故事都来自虚构对话。无需登录，点开技能树就能对照原话。</p>
+   <div class="samples">
+    <article class="sample" data-story="game" aria-label="游戏开发者的年报示例">
+     <a class="cover" href="stories/game.mp4" aria-label="播放游戏开发者短片《云端邮差》，40 秒">
+      <img src="stories/game.jpg" alt="" width="1200" height="675" loading="lazy">
+      <span><svg aria-hidden="true"><use href="#play"/></svg>播放 <time datetime="PT40S">0:40</time></span>
+     </a>
+     <div class="sample-title">
+      <h3>游戏开发者<span>《云端邮差》</span></h3>
+      <a class="read-sample" href="stories/game.html" target="_blank" rel="noopener" aria-label="在新标签页读游戏开发者完整年报">读年报<svg aria-hidden="true"><use href="#ext"/></svg></a>
+     </div>
+     <p>为了让小邮差跳过断崖，他给起跳多留了六帧。</p>
+     <div class="sample-actions">
+      <a class="show-skills" href="stories/game.html#tree" aria-label="体验游戏开发者技能树"><svg aria-hidden="true"><use href="#tree"/></svg>技能树</a>
+      <a class="show-poster" href="stories/game.png" aria-label="查看游戏开发者年度长图"><svg aria-hidden="true"><use href="#long"/></svg>年度长图</a>
+      <a href="stories/game.zip" download="回声录-游戏开发者-虚构记录.zip" aria-label="下载游戏开发者虚构聊天记录 ZIP"><svg aria-hidden="true"><use href="#down"/></svg>示例 ZIP</a>
+     </div>
+    </article>
+    <article class="sample" data-story="teacher" aria-label="物理老师的年报示例">
+     <a class="cover" href="stories/teacher.mp4" aria-label="播放物理老师短片《再试一次》，45 秒">
+      <img src="stories/teacher.jpg" alt="" width="1200" height="675" loading="lazy">
+      <span><svg aria-hidden="true"><use href="#play"/></svg>播放 <time datetime="PT45S">0:45</time></span>
+     </a>
+     <div class="sample-title">
+      <h3>物理老师<span>《再试一次》</span></h3>
+      <a class="read-sample" href="stories/teacher.html" target="_blank" rel="noopener" aria-label="在新标签页读物理老师完整年报">读年报<svg aria-hidden="true"><use href="#ext"/></svg></a>
+     </div>
+     <p>老师收起一根短线，等学生自己提出下一次实验。</p>
+     <div class="sample-actions">
+      <a class="show-skills" href="stories/teacher.html#tree" aria-label="体验物理老师技能树"><svg aria-hidden="true"><use href="#tree"/></svg>技能树</a>
+      <a class="show-poster" href="stories/teacher.png" aria-label="查看物理老师年度长图"><svg aria-hidden="true"><use href="#long"/></svg>年度长图</a>
+      <a href="stories/teacher.zip" download="回声录-物理老师-虚构记录.zip" aria-label="下载物理老师虚构聊天记录 ZIP"><svg aria-hidden="true"><use href="#down"/></svg>示例 ZIP</a>
+     </div>
+    </article>
+   </div>
+   <p class="sample-tip">想亲手试一次？下载任一示例 ZIP，在<a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">网页版</a>或桌面版直接导入，就能查看年度统计。片中的深读和动画为示例专门制作。</p>
+  </div>
+ </section>
 <nav class="steps" aria-label="五步使用指南">
  <div class="wrap">
   <a href="#install"><i>1</i>安装<span>试读</span></a>
@@ -52,12 +106,11 @@
   <a href="#save"><i>5</i>保存<span>报告</span></a>
  </div>
 </nav>
-<main>
  <div class="wrap">
   <section class="step" id="install">
    <div>
-    <h2>先试读一份年报</h2>
-    <p>还没拿到聊天记录？先试读一份虚构的摄影年报。无需登录，也不会消耗模型用量。</p>
+    <h2>打开回声录，试读年报</h2>
+    <p>先打开内置的摄影年报，或<a href="#stories">下载短片里的示例 ZIP</a>，按第三步导入。这两种体验都无需登录。</p>
     <div class="options" aria-label="选择使用方式" role="group" hidden>
      <button data-key="pc" aria-pressed="true">Windows</button><button data-key="macos" aria-pressed="false">Mac</button><button data-key="web" aria-pressed="false">网页版</button>
     </div>
@@ -74,7 +127,7 @@
      <p class="fine">以下截图来自桌面版。网页版的 AI 深读需要手动复制材料和回复，<a href="#web-faq">查看网页版步骤</a>。</p>
     </div>
    </div>
-   <figure><a class="shot" href="images/gallery.png" aria-label="放大查看回声录首页，左侧有导入、申请导出和试读按钮。"><img width="1180" height="832" src="images/gallery.png" loading="eager" alt="回声录首页，左侧有导入、申请导出和试读按钮。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>安装后可以从「试读完整年报」开始。</figcaption></figure>
+   <figure><a class="shot" href="images/gallery.png" aria-label="放大查看回声录首页，左侧有导入、申请导出和试读按钮。"><img width="1180" height="832" src="images/gallery.png" loading="lazy" alt="回声录首页，左侧有导入、申请导出和试读按钮。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>安装后可以从「试读完整年报」开始。</figcaption></figure>
   </section>
   <section class="step" id="export">
    <div>
@@ -127,6 +180,10 @@
   <div class="wrap questions">
    <h2>常见问题</h2>
    <div>
+    <details id="sample-faq"><summary>导入示例 ZIP 后，能生成和短片一样的内容吗？</summary>
+     <p>选择 2026 年，游戏开发者示例有 90 段对话、185 条本人发言，物理老师示例有 72 段对话、147 条本人发言。统计和年度故事来自实际导入。</p>
+     <p>两支宣传片的动画、配乐和深读解读专为示例制作。软件导出的年度短片有自己的版式。要看配套的六部分报告，在<a href="#stories">短片下方</a>点「读年报」，无需消耗账号额度。</p>
+    </details>
     <details id="install-faq"><summary>系统提示无法验证开发者，怎么办？</summary>
      <p>Windows 版未签名，Mac 版只有本机签名，尚未公证。请先确认下载来自<a href="https://github.com/Luyi210/huishenglu/releases/latest">回声录发布页</a>，可对照<a href="https://github.com/Luyi210/huishenglu/releases/latest/download/SHA256SUMS.txt">校验文件</a>。若来源不明、校验不符或设备策略不允许安装，请停止运行，无需关闭系统安全防护。可以先用<a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">网页版</a>。</p>
      <p>Windows 版支持 Intel 或 AMD 的 x64 电脑，需要 .NET Framework 4.8 和 WebView2。若提示缺少运行库，先完成 Windows 更新，必要时从微软安装 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Evergreen 运行时</a>。卸载时在系统的「已安装的应用」里找到「回声录」。</p>
@@ -158,8 +215,31 @@
   <a href="#top">回到顶部 ↑</a>
  </div>
 </footer>
+<dialog id="screen" aria-labelledby="screen-title">
+ <div class="screen-head">
+  <h2 id="screen-title"></h2>
+  <button type="button" id="share-story" aria-label="复制当前示例链接"><svg aria-hidden="true"><use href="#copy"/></svg><span role="status">复制链接</span></button>
+  <button type="button" id="close-story" aria-label="关闭示例" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+ </div>
+ <div id="watch">
+  <video controls playsinline preload="none" aria-label="年报短片"></video>
+  <p id="media-error" role="status" hidden>播放遇到问题，可以<a id="raw-video">直接打开 MP4</a>，或下载后用本机播放器观看。</p>
+  <div id="chapters" role="group" aria-label="跳转到短片章节"></div>
+ </div>
+ <div id="explore" hidden>
+  <div class="skill-map" role="group" aria-label="选择一项技能">
+   <img src="images/tree.svg" alt="" width="740" height="652" loading="lazy">
+  </div>
+  <section id="skill-note" aria-live="polite" aria-atomic="true"></section>
+ </div>
+ <div class="screen-foot">
+  <button type="button" id="change-mode"></button>
+  <a id="screen-read" target="_blank" rel="noopener">读完整年报<svg aria-hidden="true"><use href="#ext"/></svg></a>
+  <button type="button" id="other-story"></button>
+ </div>
+</dialog>
 <dialog id="viewer" aria-label="操作截图">
- <div><button type="button" id="resize">查看原图</button><button type="button" id="dismiss" aria-label="关闭截图"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div><a id="save-poster" download hidden><svg aria-hidden="true"><use href="#down"/></svg>保存长图</a><button type="button" id="resize">查看原图</button><button type="button" id="dismiss" aria-label="关闭截图"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
  <div class="scroll"><img alt=""></div>
 </dialog>
 </body>

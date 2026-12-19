@@ -6,9 +6,10 @@ const bar = find('.steps')
 const steps = all('main .step')
 function highlight(){
   const y = bar.offsetHeight + 65
-  const index = Math.max(0, steps.filter(el => el.getBoundingClientRect().top <= y).length - 1)
+  const index = steps.filter(el => el.getBoundingClientRect().top <= y).length - 1
+  const beforeFAQ = find('#faq').getBoundingClientRect().top > y
   links.forEach((a,i) => {
-    if(i === index && find('#faq').getBoundingClientRect().top > y) a.setAttribute('aria-current','step')
+    if(i === index && beforeFAQ) a.setAttribute('aria-current','step')
     else a.removeAttribute('aria-current')
   })
 }
@@ -45,14 +46,19 @@ function setSize(large){
   scrollArea.scrollTo(0,0)
 }
 if(viewer.showModal){
-  all('.shot').forEach(a => a.addEventListener('click',event => {
+  all('.shot, .show-poster').forEach(a => a.addEventListener('click',event => {
     if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     image.src = a.href
-    image.alt = a.querySelector('img').alt
+    const poster = a.classList.contains('show-poster')
+    const save = find('#save-poster')
+    image.alt = a.querySelector('img')?.alt || a.getAttribute('aria-label')
+    viewer.setAttribute('aria-label',poster ? '年度长图' : '操作截图')
+    save.hidden = !poster
+    if(poster) save.href = a.href
     viewer.showModal()
     setSize(false)
-    resize.hidden = image.clientWidth >= a.querySelector('img').naturalWidth && image.clientWidth > 0
+    resize.hidden = false
     find('#dismiss').focus()
   }))
   resize.onclick = () => setSize(!scrollArea.classList.contains('large'))
@@ -73,4 +79,228 @@ if(navigator.clipboard?.writeText){
     }
     setTimeout(() => { label.textContent = '复制指南链接' },2600)
   })
+}
+
+// The covers remain ordinary MP4 links on clients without native dialogs.
+const stories = {
+  game: {
+    title:'游戏开发者《云端邮差》',
+    chapters:[[0,'做个游戏'],[8,'导入年报'],[16,'调试跳跃'],[20,'技能树'],[30,'朋友试玩']]
+  },
+  teacher: {
+    title:'物理老师《再试一次》',
+    chapters:[[0,'学生提问'],[7.5,'导入年报'],[15,'单摆实验'],[22.5,'技能树'],[32.5,'下课以后']]
+  }
+}
+const studio = find('#screen')
+const film = studio.querySelector('video')
+const chapterBar = find('#chapters')
+const map = find('.skill-map')
+const note = find('#skill-note')
+const shareLabel = find('#share-story span')
+const cache = new Map()
+let currentKey, currentMode, shareTimer, activeLeaf, renderId = 0
+function element(tag,label){
+  const el=document.createElement(tag)
+  el.textContent=label
+  return el
+}
+function action(label,run){
+  const el=element('button',label)
+  el.type='button'
+  el.addEventListener('click',run)
+  return el
+}
+function stopFilm(){
+  film.pause()
+  if(!film.hasAttribute('src'))return
+  film.removeAttribute('src')
+  film.replaceChildren()
+  film.load()
+}
+function setChapter(){
+  if(!currentKey)return
+  const times=stories[currentKey].chapters
+  const next=times.findIndex(([at])=>at > film.currentTime + .04)
+  const active=(next<0?times.length:next)-1
+  Array.from(chapterBar.children).forEach((node,i)=>{
+    if(i===active)node.setAttribute('aria-current','true')
+    else node.removeAttribute('aria-current')
+  })
+}
+function playFilm(){
+  // Mobile browsers may require a second gesture. Keep native controls available.
+  film.play()?.catch(()=>{})
+}
+function showFilm(key,play){
+  const item=stories[key]
+  const path='stories/'+key
+  const subtitle=document.createElement('track')
+  subtitle.kind='captions'
+  subtitle.srclang='zh'
+  subtitle.label='中文'
+  subtitle.src=path+'.vtt'
+  film.setAttribute('aria-label',item.title)
+  film.poster=path+'.jpg'
+  film.append(subtitle)
+  film.src=path+'.mp4'
+  find('#raw-video').href=film.src
+  find('#media-error').hidden=true
+  chapterBar.replaceChildren(...item.chapters.map(([at,name])=>{
+    const b=action(name,()=>{
+      film.currentTime=at
+      playFilm()
+    })
+    const stamp='0:'+String(Math.floor(at)).padStart(2,'0')
+    b.prepend(element('time',stamp))
+    b.setAttribute('aria-label',stamp+' '+name)
+    return b
+  }))
+  setChapter()
+  if(play)playFilm()
+}
+// Only the approved, same-origin examples are read. Copy text from the report,
+// never markup or code, so the tree stays in sync with the six-part reading.
+async function readSkills(key){
+  if(cache.has(key))return cache.get(key)
+  const response=await fetch('stories/'+key+'.html',{credentials:'omit',redirect:'error'})
+  if(!response.ok)throw Error('示例年报暂时不可用')
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html')
+  const entries=Array.from(doc.querySelectorAll('#tree h3'),heading=>{
+    const name=heading.textContent
+    const info=heading.nextElementSibling.textContent
+    const refs=[]
+    for(let it=heading.nextElementSibling;it&&it.tagName!=='H3';it=it.nextElementSibling){
+      if(it.tagName==='BLOCKQUOTE')refs.push([it.firstChild.textContent,it.querySelector('small').textContent])
+    }
+    return {name,info,refs}
+  })
+  if(entries.length!==6||entries.some(skill=>!skill.refs.length))throw Error('缺少原话')
+  cache.set(key,entries)
+  return entries
+}
+function storyHash(){
+  return '#'+currentKey+(currentMode==='skills'?'-skills-'+(activeLeaf+1):'')
+}
+function changeAddress(first){
+  const hash=storyHash()
+  if(location.hash===hash)return
+  if(first) history.pushState({fromGuide:true},'',hash)
+  else history.replaceState(history.state,'',hash)
+}
+function selectLeaf(skills,index){
+  activeLeaf=index
+  all('#explore .leaf').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+  const {name,info,refs}=skills[index]
+  const quote=element('blockquote','')
+  const counter=element('span','')
+  let source=0
+  function showRef(offset){
+    source=(source+offset+refs.length)%refs.length
+    const [excerpt,origin]=refs[source]
+    quote.replaceChildren(document.createTextNode('“'+excerpt+'”'),element('small',origin))
+    counter.textContent='原话 '+(source+1)+' / '+refs.length
+  }
+  const nav=element('div','')
+  nav.className='evidence-nav'
+  nav.append(action('上一条',()=>showRef(-1)),counter,action('下一条',()=>showRef(1)))
+  nav.hidden=refs.length<2
+  showRef(0)
+  note.replaceChildren(element('h3',name),element('p',info),quote,nav)
+}
+async function showSkills(key,id){
+  map.querySelectorAll('button').forEach(b=>b.remove())
+  note.textContent='正在展开技能树…'
+  try{
+    const skills=await readSkills(key)
+    if(id!==renderId)return
+    skills.forEach((skill,i)=>{
+      const b=action(skill.name,()=>{
+        selectLeaf(skills,i)
+        changeAddress(false)
+        resetShare()
+      })
+      b.className='leaf'
+      map.append(b)
+    })
+    selectLeaf(skills,activeLeaf)
+  }catch{
+    if(id!==renderId)return
+    note.textContent='技能树暂时没能加载。点下方「读完整年报」，可以在个人技能树章节查看全部原话。'
+  }
+}
+function resetShare(){
+  clearTimeout(shareTimer)
+  shareLabel.textContent='复制链接'
+}
+function openExample(key,mode,options={}){
+  const {play=false,leaf=0,fromHash=false}=options
+  const opening=!studio.open
+  const skills=mode==='skills'
+  const next=key==='game'?'teacher':'game'
+  const id=++renderId
+  stopFilm()
+  currentKey=key
+  currentMode=mode
+  activeLeaf=leaf
+  resetShare()
+  find('#screen-title').textContent=stories[key].title
+  find('#screen-read').href='stories/'+key+'.html'+(skills?'#tree':'')
+  find('#change-mode').textContent=skills?'播放短片':'体验技能树'
+  find('#other-story').textContent=next==='teacher'?'切换到物理老师':'切换到游戏开发者'
+  find('#watch').hidden=skills
+  find('#explore').hidden=!skills
+  if(opening)studio.showModal()
+  studio.scrollTop=0
+  if(!fromHash)changeAddress(opening)
+  if(skills)showSkills(key,id)
+  else showFilm(key,play)
+}
+function closeExample(sync=true){
+  ++renderId
+  stopFilm()
+  if(studio.open)studio.close()
+  if(!sync)return
+  if(history.state?.fromGuide)history.back()
+  else {
+    history.replaceState(null,'','#stories')
+    find('#stories').scrollIntoView()
+    find('[data-story="'+currentKey+'"] .cover').focus({preventScroll:true})
+  }
+}
+function syncStory(){
+  const match=location.hash.match(/^#(game|teacher)(?:-skills-([1-6]))?$/)
+  if(match)openExample(match[1],match[2]?'skills':'watch',{fromHash:true,leaf:Number(match[2]||1)-1})
+  else if(studio.open)closeExample(false)
+}
+if(studio.showModal){
+  all('.cover,.show-skills').forEach(link=>link.addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    const skills=link.classList.contains('show-skills')
+    if(skills&&location.protocol==='file:')return
+    event.preventDefault()
+    openExample(link.closest('[data-story]').dataset.story,skills?'skills':'watch',{play:!skills})
+  }))
+  find('#change-mode').onclick=()=>openExample(currentKey,currentMode==='skills'?'watch':'skills',{play:true})
+  find('#other-story').onclick=()=>openExample(currentKey==='game'?'teacher':'game',currentMode,{play:true})
+  find('#close-story').onclick=()=>closeExample()
+  studio.addEventListener('cancel',e=>{e.preventDefault();closeExample()})
+  studio.addEventListener('click',e=>{
+    if(e.target!==studio)return
+    const box=studio.getBoundingClientRect()
+    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)closeExample()
+  })
+  find('#share-story').onclick=async ()=>{
+    const url='https://luyi210.github.io/huishenglu/'+storyHash()
+    try{
+      await navigator.clipboard.writeText(url)
+      shareLabel.textContent='已复制'
+      shareTimer=setTimeout(resetShare,2400)
+    }catch{window.prompt('复制这份示例的链接',url)}
+  }
+  film.addEventListener('timeupdate',setChapter)
+  film.addEventListener('error',()=>{if(film.error&&film.hasAttribute('src'))find('#media-error').hidden=false})
+  addEventListener('pagehide',()=>film.pause())
+  addEventListener('hashchange',syncStory)
+  syncStory()
 }

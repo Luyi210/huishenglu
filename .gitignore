@@ -90,3 +90,20 @@ node_modules/
 __pycache__/
 conversations*.json
 registrations.json
+
+# Only the two reviewed fictional examples may be shipped with the guide.
+!/docs/images/tree.svg
+!/docs/stories/
+/docs/stories/*
+!/docs/stories/game.mp4
+!/docs/stories/game.jpg
+!/docs/stories/game.vtt
+!/docs/stories/game.png
+!/docs/stories/game.html
+!/docs/stories/game.zip
+!/docs/stories/teacher.mp4
+!/docs/stories/teacher.jpg
+!/docs/stories/teacher.vtt
+!/docs/stories/teacher.png
+!/docs/stories/teacher.html
+!/docs/stories/teacher.zip

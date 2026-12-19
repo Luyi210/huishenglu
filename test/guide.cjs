@@ -1,0 +1,121 @@
+// CHROME_PATH=/path/to/Edge node test/guide.cjs
+// GUIDE_URL can target the deployed Pages site instead of the loopback fixture.
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const http = require('node:http')
+const path = require('node:path')
+const {once} = require('node:events')
+const root = path.resolve(__dirname,'../docs')
+const types = {html:'text/html',js:'text/javascript',css:'text/css',vtt:'text/vtt',mp4:'video/mp4',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',zip:'application/zip'}
+const server = http.createServer((req,res)=>{
+  const route=new URL(req.url,'http://localhost').pathname
+  const file=path.join(root,route==='/'?'index.html':route)
+  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){
+    res.writeHead(404).end()
+    return
+  }
+  const size=fs.statSync(file).size
+  const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'')
+  const start=range?Number(range[1]):0
+  const end=Math.min(size-1,range?.[2]?Number(range[2]):size-1)
+  if(end<start){res.writeHead(416).end();return}
+  res.setHeader('Content-Type',types[path.extname(file).slice(1)]||'application/octet-stream')
+  res.setHeader('Content-Length',end-start+1)
+  res.setHeader('Accept-Ranges','bytes')
+  if(range)res.setHeader('Content-Range',`bytes ${start}-${end}/${size}`)
+  res.writeHead(range?206:200)
+  fs.createReadStream(file,{start,end}).pipe(res)
+})
+async function main(){
+  if(!process.env.GUIDE_URL){
+    server.listen(0,'127.0.0.1')
+    await once(server,'listening')
+  }
+  const base=process.env.GUIDE_URL||`http://127.0.0.1:${server.address().port}/`
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH})
+  try {
+    const page=await browser.newPage({reducedMotion:'reduce',acceptDownloads:true})
+    page.setDefaultTimeout(process.env.GUIDE_URL?30000:6000)
+    const errors=[],media=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())})
+    page.on('request',r=>{if(r.url().endsWith('.mp4'))media.push(r.url())})
+    // Prevent the share check from overwriting the system clipboard.
+    await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>{window.copied=url}}}))
+    await page.goto(base)
+    const $=s=>page.locator(s)
+    const checkFit=async()=>assert(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open]')].every(e=>e.scrollWidth<=e.clientWidth+1)))
+    for(const width of [320,390,760,820,1024,1366]){
+      await page.setViewportSize({width,height:825})
+      await checkFit()
+    }
+    assert.equal(media.length,0,'Do not preload movies')
+    assert.equal(await $('.steps a').count(),5)
+    await page.click('.watch-nav')
+    for(const [key,duration,at,width] of [['game',40,16,1366],['teacher',45,15,320]]){
+      await page.setViewportSize({width,height:742})
+      const item=$('.sample[data-story='+key+']')
+      await item.locator('.cover').press('Enter')
+      await page.waitForURL(base+'#'+key)
+      await page.waitForFunction(()=>document.querySelector('video').currentTime>.05)
+      await checkFit()
+      const video=$('#watch video')
+      assert.equal(await video.evaluate(v=>Math.round(v.duration)),duration)
+      await video.evaluate(v=>{v.textTracks[0].mode='showing'})
+      await page.waitForFunction(()=>document.querySelector('video').textTracks[0].cues?.length>0)
+      await $('#chapters button').nth(2).click()
+      await page.waitForFunction(t=>{const v=document.querySelector('video');return !v.seeking&&v.currentTime>=t&&v.currentTime<t+3},at)
+      await page.click('#share-story')
+      assert.equal(await page.evaluate(()=>window.copied),'https://luyi210.github.io/huishenglu/#'+key)
+      await page.click('#change-mode')
+      await page.waitForSelector('#explore .leaf')
+      assert.equal(await video.evaluate(v=>v.paused&&!v.hasAttribute('src')),true)
+      assert.equal(await $('.leaf').count(),6)
+      for(const b of await $('.leaf').all()){
+        await b.click()
+        assert.equal(await $('#skill-note h3').textContent(),await b.textContent())
+        assert.match(await $('#skill-note small').textContent(),/2026-\d\d-\d\d/)
+        await checkFit()
+      }
+      await $('.leaf').first().click()
+      const before=await $('#skill-note blockquote').textContent()
+      await $('#skill-note button').last().click()
+      assert.notEqual(await $('#skill-note blockquote').textContent(),before)
+      await page.click('#other-story')
+      await page.waitForSelector('.leaf')
+      assert.equal(await $('#skill-note h3').textContent(),key==='game'?'实验设计':'跳跃手感')
+      await page.keyboard.press('Escape')
+      await page.waitForURL(base+'#stories')
+      await item.locator('.show-poster').click()
+      await page.waitForFunction(()=>document.querySelector('#viewer img').naturalHeight>1000)
+      await page.click('#resize')
+      assert.equal(await $('#viewer .large').count(),1)
+      await page.click('#dismiss')
+      const [zip]=await Promise.all([page.waitForEvent('download'),item.locator('a[download]').click()])
+      assert.deepEqual(fs.readFileSync(await zip.path()),fs.readFileSync(path.join(root,'stories',key+'.zip')))
+      const [report]=await Promise.all([page.waitForEvent('popup'),item.locator('.read-sample').click()])
+      await report.waitForSelector('#tree h3')
+      assert.equal(await report.locator('#tree h3').count(),6)
+      await report.close()
+      console.log(key,'OK: playback, captions, seek, share, six skills, evidence, poster, ZIP, full report')
+    }
+    await page.goto(base+'#teacher-skills-2')
+    await page.reload()
+    await page.waitForSelector('.leaf')
+    assert.equal(await $('#skill-note h3').textContent(),'课堂追问')
+    await page.click('#close-story')
+    await page.click('.stories-heading a')
+    await page.click('[data-key=web]')
+    assert(await $('#web').isVisible())
+    await page.click('#web-faq summary')
+    assert(await $('#web-faq p').first().isVisible())
+    await page.goto(base+'#game')
+    await page.reload()
+    assert(await $('#screen').isVisible())
+    assert(await $('video').evaluate(v=>v.paused))
+    assert.deepEqual(errors,[])
+    console.log('OK: responsive widths, deep links, no autoplay, installation, FAQ')
+  }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close())

@@ -4,6 +4,10 @@
 
 **[下载 Windows 版（x64）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe)** · **[下载 Mac 版（Apple 芯片）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip)** · **[图文使用指南](https://luyi210.github.io/huishenglu/)** · [打开网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [深读说明](AI深读说明.md)
 
+**直接看年报短片**　[游戏开发者《云端邮差》 · 40 秒](https://luyi210.github.io/huishenglu/#game)　/　[物理老师《再试一次》 · 45 秒](https://luyi210.github.io/huishenglu/#teacher)
+
+[进入短片和示例区](https://luyi210.github.io/huishenglu/#stories)，可以点开技能树核对原话、读六部分年报、保存长图或下载示例 ZIP 试导入。两个故事都使用虚构记录，动画、音乐和深读内容为示例专门制作。观看和试读无需账号。
+
 ![用虚构摄影记录生成的年报目录](desktop/preview.png)
 
 ## 安装桌面版
@@ -36,7 +40,7 @@
 
 **Mac**　在项目根目录运行 `node annual/build.mjs --desktop` 和 `python3 desktop/package.py`。打包脚本使用本机匹配的 Node 24 发行文件和许可，只复制应用所需的页面、图标和五个服务文件。原生自检运行 `ECHO_SMOKE=1 ./回声录.app/Contents/MacOS/Echo`，用于验证内置虚构数据、模拟授权跳转、读取合成 ZIP 和保存面板。
 
-**共用界面**　用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。使用指南的静态网页位于 `docs/`。
+**共用界面**　用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。使用指南的静态网页位于 `docs/`。用 `node test/guide.cjs` 检查短片、章节、字幕、技能树和示例下载，需要 Playwright 和支持 H.264 / AAC 的浏览器。可通过 `CHROME_PATH` 指定 Chrome 或 Edge 可执行文件。
 
 ## 免安装网页
 
