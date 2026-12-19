@@ -14,6 +14,8 @@
 
 ## 安装桌面版
 
+安装前可以在[下载页核对安装包](https://luyi210.github.io/huishenglu/#verify)。选择 Windows 的 EXE 或 Mac 未解压的 ZIP，浏览器会在本机比对 SHA-256，不上传文件。请确认页面版本与你下载的版本一致。校验值相符只能说明文件与发布版一致，无法排除恶意软件。如果校验不符或系统报告恶意软件，请停止安装。[查看下载安全海报](docs/images/check-download.png)
+
 ### Windows
 
 适用于 Windows 10 / 11 x64 的 Intel 或 AMD 电脑。双击 `Huishenglu-Windows-x64-Setup.exe`，按中文向导为当前用户安装。可从桌面或开始菜单打开「回声录」，在系统应用列表中卸载。安装包自带 Node.js，需要 .NET Framework 4.8。缺少 Microsoft Edge WebView2 时，安装程序会联网获取运行库。

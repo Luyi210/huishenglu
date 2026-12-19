@@ -36,6 +36,49 @@ all('a[href^="#"]').forEach(a => a.addEventListener('click',() => {
   if(target?.tagName === 'DETAILS') target.open = true
 }))
 reveal()
+// Only read files the size of a known release. The EXE and ZIP are never
+// opened, unpacked, stored or sent to a server. Use the pinned release above.
+const packageButton=find('#choose-package')
+const packagePicker=find('#package-file')
+const packageResult=find('#package-result')
+function checkMessage(state, message) {
+  packageResult.dataset.state=state
+  packageResult.textContent=message
+}
+if(window.crypto?.subtle && typeof Blob.prototype.arrayBuffer==='function') {
+  packageButton.hidden=false
+  packageButton.onclick=()=>{
+    checkMessage('','')
+    packagePicker.click()
+  }
+  packagePicker.onchange=async()=>{
+    const file=packagePicker.files[0]
+    packagePicker.value=''
+    if(!file)return
+    const candidate=all('#checksums code').find(el=>Number(el.dataset.bytes)===file.size)
+    if(!candidate){
+      checkMessage('mismatch','文件大小与 v1.1.0 的两个安装包都不符。请停止安装，核对版本和下载来源。')
+      return
+    }
+    packageButton.disabled=true
+    checkMessage('busy','正在本机计算 SHA-256…')
+    try {
+      const bytes=await window.crypto.subtle.digest('SHA-256',await file.arrayBuffer())
+      const digest=Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('')
+      if(digest===candidate.textContent.trim()){
+        checkMessage('match','校验值一致。文件与回声录 v1.1.0 的 '+candidate.dataset.platform+' 安装包相符。')
+      }else{
+        checkMessage('mismatch','SHA-256 不一致。请停止安装，从上方项目发布页重新下载。')
+      }
+    }catch{
+      checkMessage('error','未能读取文件。请检查下载是否完成，或使用下方校验值手动比对。')
+    }finally{
+      packageButton.disabled=false
+    }
+  }
+}else{
+  checkMessage('error','当前浏览器不支持本机校验。请展开下方校验值手动比对。')
+}
 const viewer = find('#viewer')
 const image = viewer.querySelector('img')
 const resize = find('#resize')
@@ -53,7 +96,7 @@ if(viewer.showModal){
     const poster = a.classList.contains('show-poster')
     const save = find('#save-poster')
     image.alt = a.querySelector('img')?.alt || a.getAttribute('aria-label')
-    viewer.setAttribute('aria-label',poster ? '年度长图' : '操作截图')
+    viewer.setAttribute('aria-label',poster ? '年度长图' : a.id==='check-poster'?'下载安全海报':'操作截图')
     save.hidden = !poster
     if(poster) save.href = a.href
     viewer.showModal()

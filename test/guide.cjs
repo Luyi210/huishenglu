@@ -1,5 +1,6 @@
 // CHROME_PATH=/path/to/Edge node test/guide.cjs
 // GUIDE_URL can target the deployed Pages site instead of the loopback fixture.
+// VERIFY_INSTALLERS=1 also exercises the two public v1.1.0 installers from the project root.
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -52,6 +53,40 @@ async function main(){
     }
     assert.equal(media.length,0,'Do not preload movies')
     assert.equal(await $('.steps a').count(),6)
+    await page.click('.intro-links a[href="#verify"]')
+    await page.waitForURL(base+'#verify')
+    await page.click('#check-poster')
+    await page.waitForFunction(()=>document.querySelector('#viewer img').naturalWidth===1122)
+    await page.click('#dismiss')
+    await page.click('#checksums summary')
+    await page.click('#warnings summary')
+    for(const width of [320,390,768,800,1366]){
+      await page.setViewportSize({width,height:850})
+      await checkFit()
+    }
+    for(const link of await $('.downloads a').all()){
+      assert.match(await link.getAttribute('href'),/^https:\/\/github\.com\/Luyi210\/huishenglu\/releases\/download\/v1\.1\.0\//)
+    }
+    await page.waitForLoadState('networkidle')
+    const reads=[]
+    const monitor=r=>reads.push([r.method(),r.url()])
+    page.on('request',monitor)
+    const verify=async(file,state,expected)=>{
+      const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.click('#choose-package')])
+      await chooser.setFiles(file)
+      await page.waitForSelector('#package-result[data-state="'+state+'"]')
+      assert.match(await $('#package-result').innerText(),expected)
+      assert.equal(await $('#package-file').inputValue(),'')
+    }
+    if(process.env.VERIFY_INSTALLERS==='1'){
+      await verify(path.resolve(root,'../Huishenglu-Windows-x64-Setup.exe'),'match',/Windows x64/)
+      await verify(path.resolve(root,'../回声录-Mac-Apple芯片.zip'),'match',/Mac Apple/)
+    }
+    await verify({name:'wrong.zip',mimeType:'application/zip',buffer:Buffer.from('test')},'mismatch',/大小/)
+    await verify({name:'same-size.exe',mimeType:'application/octet-stream',buffer:Buffer.alloc(26358699)},'mismatch',/SHA-256 不一致/)
+    page.off('request',monitor)
+    assert.deepEqual(reads,[],'Choosing an installer must not initiate requests')
+    console.log('OK: poster, release links, offline checks, incorrect size and checksum')
     await page.click('.watch-nav')
     for(const [key,duration,at,width] of [['game-auto',45,16.45,1366],['teacher-auto',45,16.45,320],['game',40,16,1366],['teacher',45,15,320]]){
       await page.setViewportSize({width,height:742})

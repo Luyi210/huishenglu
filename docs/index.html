@@ -10,13 +10,14 @@
   <meta property="og:title" content="回声录 · 把 ChatGPT 对话做成一本年报">
   <meta property="og:description" content="从云端的小邮差到讲台上的单摆。看两部由桌面版生成的年度电影，用示例试做自己的第一部。">
   <meta property="og:image" content="https://luyi210.github.io/huishenglu/stories/game-auto.jpg">
-  <title>回声录使用指南 · 制作 ChatGPT 年报与年度电影</title>
+  <title>回声录下载与使用指南 · 制作 ChatGPT 年报与年度电影</title>
   <link rel="icon" href="images/echo.png">
-  <link rel="stylesheet" href="guide.css?v=movie110">
-  <script src="guide.js?v=movie110" defer></script>
+  <link rel="stylesheet" href="guide.css?v=verify110a">
+  <script src="guide.js?v=verify110a" defer></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="verify-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6M7 10l2 2 4-4"/></symbol>
   <symbol id="brand" viewBox="0 0 44 44"><path d="M5 36 7 28C-2 9 21-2 33 10C45 22 33 43 15 35Z" stroke-width="3.1"/><path d="M13 23Q22 3 30 20Q33 26 27 29Q19 33 17 24Q17 20 21 19Q25 18 25 23" stroke-width="2.7"/></symbol>
   <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></symbol>
   <symbol id="mac" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M16.7 1c-.1 2.5-1.9 4.9-4.6 4.8-.1-2 1.5-4.5 4.6-4.8ZM21 16.7c-.5 1.7-2.8 6.1-5 6.1-1.3 0-2.4-1-3.9-1-1.7 0-2.6 1-4 1-2.7 0-6-6.6-5.4-11.1.4-3.1 2.6-5.5 5.6-5.5 1.6 0 2.8 1.1 3.9 1.1 1.2 0 2.6-1.2 4.4-1.2 1.7 0 3.3.8 4.3 2.1-3.9 2.6-3.1 7.1.1 8.5Z"/></symbol>
@@ -33,7 +34,7 @@
 <header>
  <div class="wrap">
   <nav class="topline" aria-label="主要导航">
-    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>回声录<span>使用指南</span></a>
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>回声录<span>下载与使用指南</span></a>
     <a class="watch-nav" href="#stories"><svg aria-hidden="true"><use href="#play"/></svg>看电影</a>
     <a href="#faq">常见问题</a>
     <a class="source" href="https://github.com/Luyi210/huishenglu">GitHub<svg aria-hidden="true"><use href="#ext"/></svg></a>
@@ -44,8 +45,12 @@
       <h1>把 ChatGPT 对话<br>做成一本年报</h1>
       <p>从第一句提问到这一年的变化，翻开你的技能树，<br class="wide">再用桌面版把对话做成一部有配乐的年度电影。</p>
       <div class="downloads">
-        <div><a class="download" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a><small><span>Windows 10 / 11</span> <span>x64 · v1.1.0</span></small></div>
-        <div><a class="download apple" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip"><svg aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a><small><span>macOS 14+</span> <span>Apple 芯片 · v1.1.0</span></small></div>
+        <div><a class="download" href="https://github.com/Luyi210/huishenglu/releases/download/v1.1.0/Huishenglu-Windows-x64-Setup.exe"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a><small><span>Windows 10 / 11</span> <span>x64 · v1.1.0</span></small></div>
+        <div><a class="download apple" href="https://github.com/Luyi210/huishenglu/releases/download/v1.1.0/Huishenglu-Mac-arm64.zip"><svg aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a><small><span>macOS 14+</span> <span>Apple 芯片 · v1.1.0</span></small></div>
+      </div>
+      <div class="intro-links">
+       <a href="#verify"><svg aria-hidden="true"><use href="#verify-icon"/></svg>下载安全与文件校验</a>
+       <a href="#install">使用指南 <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <img class="letter" alt="" width="740" height="680" fetchpriority="high" src="images/letter.svg">
@@ -107,6 +112,44 @@
    <p class="sample-tip">想用相同的片名和技能树？除了示例 ZIP，还需下载配套年报。<a download="游戏开发者-示例年报.html" href="stories/game.html">游戏开发者年报 HTML</a>　<a download="物理老师-示例年报.html" href="stories/teacher.html">物理老师年报 HTML</a></p>
   </div>
  </section>
+<section id="verify" aria-labelledby="verify-title">
+ <div class="wrap verify-layout">
+  <figure>
+   <a id="check-poster" class="shot" href="images/check-download.png" aria-label="放大下载安全海报">
+    <img src="images/check-download.png" loading="lazy" width="1122" height="1402" alt="回声录下载提示。从项目发布页下载，核对安装包的 SHA-256，文件不一致时停止安装。">
+   </a>
+   <figcaption><a href="images/check-download.png" download="回声录-下载安全海报.png"><svg aria-hidden="true"><use href="#down"/></svg>保存安全海报</a></figcaption>
+  </figure>
+  <div class="verify-copy">
+   <h2 id="verify-title">安装前，核对一下文件</h2>
+   <p>从 <a href="https://github.com/Luyi210/huishenglu/releases/tag/v1.1.0">回声录 v1.1.0 发布页</a>下载后，选择 Windows 安装程序（EXE）或 Mac 原始压缩包（ZIP）。核对在本机完成，文件不会上传。</p>
+   <div class="check-actions">
+    <button type="button" id="choose-package" hidden><svg aria-hidden="true"><use href="#verify-icon"/></svg>选择安装包核对</button>
+    <input id="package-file" type="file" accept=".exe,.zip" aria-label="选择回声录桌面安装包" hidden>
+    <a href="#install">查看安装步骤 <span aria-hidden="true">↓</span></a>
+   </div>
+   <div id="package-result" role="status" aria-live="polite" aria-atomic="true"></div>
+   <noscript><p>当前未启用 JavaScript，请展开下方的校验值手动比对。</p></noscript>
+   <p class="fine">SHA-256 校验只确认文件内容是否与发布版相符，不能排除病毒。请保留系统防护。</p>
+   <details id="checksums">
+    <summary>查看两份安装包的 SHA-256</summary>
+    <dl>
+     <dt>Windows x64 · 26,358,699 字节</dt>
+     <dd><code data-platform="Windows x64" data-bytes="26358699">4432cbd486424317dab89a66566d6c1efbf1957a60ba8811e39548dcaf7582a1</code></dd>
+     <dt>Mac Apple 芯片 · 39,678,783 字节</dt>
+     <dd><code data-platform="Mac Apple 芯片" data-bytes="39678783">935f433d9dc2fa610658c474fce13205cf175ead93817e379970f73b0933dd0c</code></dd>
+    </dl>
+    <p><a href="https://github.com/Luyi210/huishenglu/releases/download/v1.1.0/SHA256SUMS.txt">从 GitHub 下载校验文件</a>　<a href="https://github.com/Luyi210/huishenglu/tree/v1.1.0">查看对应源码</a></p>
+   </details>
+   <details id="warnings">
+    <summary>系统提示无法验证开发者怎么办？</summary>
+    <p><b>Windows</b> 安装包未签名。SmartScreen 可能因缺少信誉记录而提示风险。请先确认来源并使用系统防护扫描安装包。<a href="https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation">微软说明</a></p>
+    <p><b>Mac</b> 版只有本机签名，尚无 Apple 开发者 ID 签名和公证。请先确认来源并核对压缩包，再根据 <a href="https://support.apple.com/zh-cn/102445">Apple 的安全提示</a>判断是否打开。</p>
+    <p><b>如果系统报告恶意软件或文件损坏、文件校验不符，或设备管理策略阻止安装，请停止安装。</b>不确定时，可以<a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">先用网页版</a>。</p>
+   </details>
+  </div>
+ </div>
+</section>
 <nav class="steps" aria-label="六步使用指南">
  <div class="wrap">
   <a href="#install"><i>1</i>安装<span>试读</span></a>
@@ -121,7 +164,7 @@
   <section class="step" id="install">
    <div>
     <h2>打开回声录，试读年报</h2>
-    <p>先打开内置的摄影年报，或<a href="#stories">下载短片里的示例 ZIP</a>，按第三步导入。这两种体验都无需登录。</p>
+    <p>安装前可先<a href="#verify">核对下载的文件</a>。打开内置摄影年报，或<a href="#stories">下载短片里的示例 ZIP</a>，按第三步导入。这两种体验都无需登录。</p>
     <div class="options" aria-label="选择使用方式" role="group" hidden>
      <button data-key="pc" aria-pressed="true">Windows</button><button data-key="macos" aria-pressed="false">Mac</button><button data-key="web" aria-pressed="false">网页版</button>
     </div>
@@ -214,7 +257,7 @@
      <p>视频格式取决于系统录制能力。如果只能保存 WebM，可以直接使用该格式。若带配乐无法录制，试试「无配乐」。生成过程中请保持窗口可见。</p>
     </details>
     <details id="install-faq"><summary>系统提示无法验证开发者，怎么办？</summary>
-     <p>Windows 版未签名，Mac 版只有本机签名，尚未公证。请先确认下载来自<a href="https://github.com/Luyi210/huishenglu/releases/latest">回声录发布页</a>，可对照<a href="https://github.com/Luyi210/huishenglu/releases/latest/download/SHA256SUMS.txt">校验文件</a>。若来源不明、校验不符或设备策略不允许安装，请停止运行，无需关闭系统安全防护。可以先用<a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">网页版</a>。</p>
+     <p>先<a href="#verify">核对安装包</a>，再查看<a href="#warnings">不同系统的安全提示</a>。如果系统报告恶意软件、文件受损或来源不明，请停止安装。无需关闭系统防护。</p>
      <p>Windows 版支持 Intel 或 AMD 的 x64 电脑，需要 .NET Framework 4.8 和 WebView2。若提示缺少运行库，先完成 Windows 更新，必要时从微软安装 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Evergreen 运行时</a>。卸载时在系统的「已安装的应用」里找到「回声录」。</p>
     </details>
     <details><summary>还没收到导出邮件，能先做年报吗？</summary>
