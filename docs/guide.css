@@ -34,6 +34,8 @@ h1::after{content:"";display:block;width:5.7em;height:.12em;border-radius:90% 30
 .download{border-radius:50px;background:var(--gold);border:2px solid var(--gold);color:#102560;font-size:clamp(16px,1.28vw,19px);font-weight:700;line-height:1.3;min-height:58px;padding:0 clamp(18px,2vw,35px);gap:10px}
 .apple{background:transparent;color:var(--cream);border-color:#fff9e9c9}
 .downloads small{display:block;margin-top:9px;color:#e0e9ff;font-size:14px;font-weight:500}
+.downloads small span+span::before{content:"· "}
+#screen #share-story{flex:none;white-space:nowrap}
 .steps{position:sticky;top:0;background:var(--cream);box-shadow:0 1px 0 #13265821;z-index:2}
 .steps .wrap{justify-content:space-between;height:var(--bar)}
 .steps a{position:relative;text-align:center;font-weight:650;font-size:17px;min-height:100%}
@@ -337,4 +339,44 @@ time,#chapters{font-variant-numeric:tabular-nums}
 @media(max-height:520px) and (orientation:landscape){
  #screen:has(#watch:not([hidden])){width:min(94vw,max(60vw,calc((100dvh - 68px) * 1.77778)))}
  #screen .screen-head{position:static}
+}
+
+/* Pair each exported movie with its original trailer and source materials. */
+.sample-title h3{display:flex;gap:12px;align-items:center}
+.sample-title h3 span{font-size:14px;color:#246346;background:#e8f6d9;padding:3px 10px;border-radius:5px}
+.sample a.promo{width:100%;margin-top:14px;padding:13px 0;gap:12px;border-block:1px solid var(--edge);color:var(--ink)}
+.promo img{width:94px;aspect-ratio:16/9;border-radius:7px}
+.promo time{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums;color:var(--body)}
+.promo svg{color:var(--blue)}
+#stories p.sample-tip{border:0;padding-top:3px}
+.sample-tip a{white-space:nowrap;font-weight:600}
+#chapters:has(:nth-child(6)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
+#chapters:has(:nth-child(6)) button{padding-inline:0;min-width:0}
+@media(max-width:950px){
+ #chapters:has(:nth-child(6)) button{flex-direction:column-reverse;gap:1px}
+}
+@media(max-width:780px){
+ .samples .sample+.sample{border:0;padding-top:0}
+ .sample a.promo{margin-top:7px;gap:9px}
+}
+@media(max-width:610px){
+ .downloads small span{display:block}
+ .downloads small span+span::before{content:none}
+ #chapters:has(:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #chapters:has(:nth-child(6)) button{flex-direction:row;gap:5px;min-height:42px}
+ .steps a{flex-direction:column;gap:2px;font-size:13px;line-height:1.25;min-width:43px}
+ .steps a i{margin:0}
+ .downloads small{font-size:11px}
+}
+@media(max-width:430px){
+ .downloads small{line-height:1.6}
+ .promo img{width:68px}
+ .sample a.promo{gap:6px}
+ .sample-title h3 span{font-size:12px;padding:3px 7px}
+ #chapters:has(:nth-child(6)) button{gap:4px;font-size:12px}
+ #chapters:has(:nth-child(6)) time{font-size:11px}
+}
+@media(max-width:369px){
+ .sample a.promo img{width:54px}
+ #chapters:has(:nth-child(6)) button{flex-direction:column-reverse;gap:1px;min-height:46px}
 }

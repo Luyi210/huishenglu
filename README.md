@@ -1,14 +1,16 @@
 # 回声录
 
-从你主动选择的 ChatGPT 导出文件中，整理出年度故事、个人技能树和成长手记。还没有拿到导出文件时，可以先用内置的虚构摄影故事试读。
+从你主动选择的 ChatGPT 导出文件中，整理出年度故事、个人技能树和成长手记。Windows 和 Mac 桌面版还可以把这一年做成有配乐的电影。还没有拿到导出文件时，可以先用内置的虚构摄影故事试读。
 
 **[下载 Windows 版（x64）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe)** · **[下载 Mac 版（Apple 芯片）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip)** · **[图文使用指南](https://luyi210.github.io/huishenglu/)** · [打开网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [深读说明](AI深读说明.md)
 
-**直接看年报短片**　[游戏开发者《云端邮差》 · 40 秒](https://luyi210.github.io/huishenglu/#game)　/　[物理老师《再试一次》 · 45 秒](https://luyi210.github.io/huishenglu/#teacher)
+**桌面版自动生成的年度电影**　[游戏开发者《你们都在山顶停了一会儿》](https://luyi210.github.io/huishenglu/#game-auto)　/　[物理老师《你收起来的那根线》](https://luyi210.github.io/huishenglu/#teacher-auto)　/　[制作步骤](https://luyi210.github.io/huishenglu/#cinema)
 
-[进入短片和示例区](https://luyi210.github.io/huishenglu/#stories)，可以点开技能树核对原话、读六部分年报、保存长图或下载示例 ZIP 试导入。两个故事都使用虚构记录，动画、音乐和深读内容为示例专门制作。观看和试读无需账号。
+**原版宣传片**　[游戏开发者《云端邮差》 · 40 秒](https://luyi210.github.io/huishenglu/#game)　/　[物理老师《再试一次》 · 45 秒](https://luyi210.github.io/huishenglu/#teacher)
 
-![用虚构摄影记录生成的年报目录](desktop/preview.png)
+[进入短片和示例区](https://luyi210.github.io/huishenglu/#stories)，可以点开技能树核对原话、读六部分年报、保存长图或下载示例 ZIP 试导入。两个故事都使用虚构记录。两部 45 秒年度电影复用了相应的示例深读，原版宣传片另行制作。观看和试读无需账号。
+
+![用虚构摄影记录生成的年报目录](docs/images/library.png)
 
 ## 安装桌面版
 
@@ -34,13 +36,23 @@
 6. 六部分深读共用一次分批阅读，按代表性证据生成整体回顾、个人技能树、成长手记、项目推进、选择标准、待解问题。可查阅原话和逐批笔记。可以暂停并在本次会话中继续。内容可能有误读，请结合原文核对。
 7. 「保存整本报告」可下载含统计、活动分布和六部分深读的私人 HTML，可离线阅读并从浏览器打印。原话节选需另行勾选。分享图和短片不含私人手记。关闭应用会清除本次报告和内存中的访问凭据，请先保存。账号登记和掩码邮箱会留在本机，重新打开后需要重新连接。
 
+### 我的年度电影（桌面版）
+
+1. 导入记录，选好年份，在报告目录或「六部分深读」里点「我的年度电影」。没有导出包时，也可以粘贴几段对话试做。影片会标明「对话片段」。
+2. 如果已在本次会话完成同一范围的深读，电影会复用标题、技能线索和引用。想沿用以前的结果，可在导入原记录后点「复用已保存年报」，选择保存时附有原话的整本 HTML 年报（不超过 2 MB）。只采用能和本机样本核对的引文。记录很多时，样本可能不足以核对旧年报。
+3. 没有深读也能生成。软件在本机按时间和话题从本人发言样本中选取最多四段原话，安排八个镜头。深读需要单独授权和消耗用量，生成、预览和重复导出电影都不调用模型。
+4. 点镜头查看画面，可编辑片名、字幕、技能和片尾。改写的字幕会标为旁白。取消「使用发言节选」可隐藏四段字幕，片名、统计、技能和片尾仍会显示。分享前请逐项核对隐私。
+5. 选择横屏或竖屏、30 / 45 / 60 秒和配乐，点「确认内容并生成」，保持窗口在前台。播放核对后保存。成片为 1280 × 720 或 720 × 1280，优先 MP4，部分系统会提供 WebM。
+
+![物理老师的虚构记录生成的电影编辑界面](docs/images/cinema.jpg)
+
 ### 构建和验证
 
-**Windows**　在装有 Visual Studio C# 桌面生成工具的 x64 电脑上，用 PowerShell 7 运行 `./windows/build.ps1`。脚本校验 Node、WebView2 SDK、NSIS 及微软运行库引导程序，再输出 `windows/out/Huishenglu-Windows-x64-Setup.exe`。仓库的 [Windows desktop 工作流](https://github.com/Luyi210/huishenglu/actions/workflows/windows.yml) 在临时 Windows 环境安装程序，启动真实窗口，检查示例、技能树、授权地址、保存入口、合成数据导入和卸载。它不连接真实账号或调用模型。
+**Windows**　在装有 Visual Studio C# 桌面生成工具的 x64 电脑上，用 PowerShell 7 运行 `./windows/build.ps1`。脚本校验 Node、WebView2 SDK、NSIS 及微软运行库引导程序，再输出 `windows/out/Huishenglu-Windows-x64-Setup.exe`。仓库的 [Windows desktop 工作流](https://github.com/Luyi210/huishenglu/actions/workflows/windows.yml) 在临时 Windows 环境安装程序，启动真实窗口，检查示例、技能树、授权地址、保存入口、电影预览、横竖屏切换、无声录制启动与取消、合成数据导入和卸载。它不连接真实账号或调用模型。
 
 **Mac**　在项目根目录运行 `node annual/build.mjs --desktop` 和 `python3 desktop/package.py`。打包脚本使用本机匹配的 Node 24 发行文件和许可，只复制应用所需的页面、图标和五个服务文件。原生自检运行 `ECHO_SMOKE=1 ./回声录.app/Contents/MacOS/Echo`，用于验证内置虚构数据、模拟授权跳转、读取合成 ZIP 和保存面板。
 
-**共用界面**　用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。使用指南的静态网页位于 `docs/`。用 `node test/guide.cjs` 检查短片、章节、字幕、技能树和示例下载，需要 Playwright 和支持 H.264 / AAC 的浏览器。可通过 `CHROME_PATH` 指定 Chrome 或 Edge 可执行文件。
+**共用界面**　用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。使用指南的静态网页位于 `docs/`。用 `node test/cinema-story.cjs` 和 `node test/cinema-archive.cjs` 检查电影选材与旧年报复用。用 `node test/guide.cjs` 检查四支影片、章节、字幕、技能树和示例下载，需要 Playwright 和支持 H.264 / AAC 的浏览器。可通过 `CHROME_PATH` 指定 Chrome 或 Edge 可执行文件。
 
 ## 免安装网页
 

@@ -35,7 +35,6 @@
 !/desktop/*.js
 !/desktop/*.css
 !/desktop/package.py
-!/desktop/preview.png
 !/.github/
 /.github/*
 !/.github/workflows/
@@ -107,3 +106,10 @@ registrations.json
 !/docs/stories/teacher.png
 !/docs/stories/teacher.html
 !/docs/stories/teacher.zip
+!/docs/images/cinema.jpg
+!/docs/stories/game-auto.mp4
+!/docs/stories/game-auto.jpg
+!/docs/stories/game-auto.vtt
+!/docs/stories/teacher-auto.mp4
+!/docs/stories/teacher-auto.jpg
+!/docs/stories/teacher-auto.vtt

@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="看游戏开发者和物理老师的年报短片，点开技能树读原话。跟着五步图解，在 Windows、Mac 或浏览器中制作自己的 ChatGPT 年报。">
+  <meta name="description" content="观看两部由回声录自动生成的年度电影，下载虚构对话试做。用 Windows 或 Mac 把 ChatGPT 对话整理成年报、技能树和有配乐的短片。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#214cdc">
   <meta property="og:title" content="回声录 · 把 ChatGPT 对话做成一本年报">
-  <meta property="og:description" content="一款游戏，一堂物理课。先看两支短片，再试读年报和技能树。">
-  <meta property="og:image" content="https://luyi210.github.io/huishenglu/stories/game.jpg">
-  <title>回声录使用指南 · 制作你的 ChatGPT 年报</title>
+  <meta property="og:description" content="从云端的小邮差到讲台上的单摆。看两部由桌面版生成的年度电影，用示例试做自己的第一部。">
+  <meta property="og:image" content="https://luyi210.github.io/huishenglu/stories/game-auto.jpg">
+  <title>回声录使用指南 · 制作 ChatGPT 年报与年度电影</title>
   <link rel="icon" href="images/echo.png">
-  <link rel="stylesheet" href="guide.css?v=stories1">
-  <script src="guide.js?v=stories1" defer></script>
+  <link rel="stylesheet" href="guide.css?v=movie110">
+  <script src="guide.js?v=movie110" defer></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,7 +34,7 @@
  <div class="wrap">
   <nav class="topline" aria-label="主要导航">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>回声录<span>使用指南</span></a>
-    <a class="watch-nav" href="#stories"><svg aria-hidden="true"><use href="#play"/></svg>看短片</a>
+    <a class="watch-nav" href="#stories"><svg aria-hidden="true"><use href="#play"/></svg>看电影</a>
     <a href="#faq">常见问题</a>
     <a class="source" href="https://github.com/Luyi210/huishenglu">GitHub<svg aria-hidden="true"><use href="#ext"/></svg></a>
     <a class="web" href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">试用网页版<svg aria-hidden="true"><use href="#ext"/></svg></a>
@@ -42,10 +42,10 @@
   <div class="hero">
     <div class="intro">
       <h1>把 ChatGPT 对话<br>做成一本年报</h1>
-      <p>从第一句提问到一整年的变化，跟着五步图解，<br class="wide">读年度故事、探索技能树，保存你的私人报告。</p>
+      <p>从第一句提问到这一年的变化，翻开你的技能树，<br class="wide">再用桌面版把对话做成一部有配乐的年度电影。</p>
       <div class="downloads">
-        <div><a class="download" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a><small>Windows 10 / 11 · x64</small></div>
-        <div><a class="download apple" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip"><svg aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a><small>Apple 芯片 · macOS 14+</small></div>
+        <div><a class="download" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a><small><span>Windows 10 / 11</span> <span>x64 · v1.1.0</span></small></div>
+        <div><a class="download apple" href="https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip"><svg aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a><small><span>macOS 14+</span> <span>Apple 芯片 · v1.1.0</span></small></div>
       </div>
     </div>
     <img class="letter" alt="" width="740" height="680" fetchpriority="high" src="images/letter.svg">
@@ -56,54 +56,65 @@
  <section id="stories" aria-labelledby="stories-title">
   <div class="wrap">
    <div class="stories-heading">
-    <h2 id="stories-title">先看两支年报短片</h2>
-    <a href="#install">跳到五步教程 <span aria-hidden="true">↓</span></a>
+    <h2 id="stories-title">我的年度电影</h2>
+    <a href="#cinema">查看制作步骤 <span aria-hidden="true">↓</span></a>
    </div>
-   <p>两段故事都来自虚构对话。无需登录，点开技能树就能对照原话。</p>
+   <p>两部电影均由桌面版自动生成。下载虚构记录和配套年报，就能自己试做。</p>
    <div class="samples">
     <article class="sample" data-story="game" aria-label="游戏开发者的年报示例">
-     <a class="cover" href="stories/game.mp4" aria-label="播放游戏开发者短片《云端邮差》，40 秒">
-      <img src="stories/game.jpg" alt="" width="1200" height="675" loading="lazy">
-      <span><svg aria-hidden="true"><use href="#play"/></svg>播放 <time datetime="PT40S">0:40</time></span>
+     <a class="cover" href="stories/game-auto.mp4" aria-label="播放游戏开发者年度电影《你们都在山顶停了一会儿》，45 秒">
+      <img src="stories/game-auto.jpg" alt="" width="1280" height="720" loading="lazy">
+      <span><svg aria-hidden="true"><use href="#play"/></svg>播放 <time datetime="PT45S">0:45</time></span>
      </a>
      <div class="sample-title">
-      <h3>游戏开发者<span>《云端邮差》</span></h3>
+      <h3>游戏开发者<span>自动生成</span></h3>
       <a class="read-sample" href="stories/game.html" target="_blank" rel="noopener" aria-label="在新标签页读游戏开发者完整年报">读年报<svg aria-hidden="true"><use href="#ext"/></svg></a>
      </div>
-     <p>为了让小邮差跳过断崖，他给起跳多留了六帧。</p>
+     <p>“我把教程删了，换成三枚金币。”</p>
      <div class="sample-actions">
       <a class="show-skills" href="stories/game.html#tree" aria-label="体验游戏开发者技能树"><svg aria-hidden="true"><use href="#tree"/></svg>技能树</a>
       <a class="show-poster" href="stories/game.png" aria-label="查看游戏开发者年度长图"><svg aria-hidden="true"><use href="#long"/></svg>年度长图</a>
       <a href="stories/game.zip" download="回声录-游戏开发者-虚构记录.zip" aria-label="下载游戏开发者虚构聊天记录 ZIP"><svg aria-hidden="true"><use href="#down"/></svg>示例 ZIP</a>
      </div>
+     <a class="promo" href="stories/game.mp4" aria-label="播放游戏开发者宣传片《云端邮差》，40 秒">
+      <img loading="lazy" src="stories/game.jpg" alt="" width="1200" height="675">
+      <span>原版宣传片《云端邮差》</span><time datetime="PT40S">0:40</time>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+     </a>
     </article>
     <article class="sample" data-story="teacher" aria-label="物理老师的年报示例">
-     <a class="cover" href="stories/teacher.mp4" aria-label="播放物理老师短片《再试一次》，45 秒">
-      <img src="stories/teacher.jpg" alt="" width="1200" height="675" loading="lazy">
+     <a class="cover" href="stories/teacher-auto.mp4" aria-label="播放物理老师年度电影《你收起来的那根线》，45 秒">
+      <img src="stories/teacher-auto.jpg" alt="" width="1280" height="720" loading="lazy">
       <span><svg aria-hidden="true"><use href="#play"/></svg>播放 <time datetime="PT45S">0:45</time></span>
      </a>
      <div class="sample-title">
-      <h3>物理老师<span>《再试一次》</span></h3>
+      <h3>物理老师<span>自动生成</span></h3>
       <a class="read-sample" href="stories/teacher.html" target="_blank" rel="noopener" aria-label="在新标签页读物理老师完整年报">读年报<svg aria-hidden="true"><use href="#ext"/></svg></a>
      </div>
-     <p>老师收起一根短线，等学生自己提出下一次实验。</p>
+     <p>“老师，能换根短一点的线再试吗？”</p>
      <div class="sample-actions">
       <a class="show-skills" href="stories/teacher.html#tree" aria-label="体验物理老师技能树"><svg aria-hidden="true"><use href="#tree"/></svg>技能树</a>
       <a class="show-poster" href="stories/teacher.png" aria-label="查看物理老师年度长图"><svg aria-hidden="true"><use href="#long"/></svg>年度长图</a>
       <a href="stories/teacher.zip" download="回声录-物理老师-虚构记录.zip" aria-label="下载物理老师虚构聊天记录 ZIP"><svg aria-hidden="true"><use href="#down"/></svg>示例 ZIP</a>
      </div>
+     <a class="promo" href="stories/teacher.mp4" aria-label="播放物理老师宣传片《再试一次》，45 秒">
+      <img loading="lazy" src="stories/teacher.jpg" alt="" width="1200" height="675">
+      <span>原版宣传片《再试一次》</span><time datetime="PT45S">0:45</time>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+     </a>
     </article>
    </div>
-   <p class="sample-tip">想亲手试一次？下载任一示例 ZIP，在<a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">网页版</a>或桌面版直接导入，就能查看年度统计。片中的深读和动画为示例专门制作。</p>
+   <p class="sample-tip">想用相同的片名和技能树？除了示例 ZIP，还需下载配套年报。<a download="游戏开发者-示例年报.html" href="stories/game.html">游戏开发者年报 HTML</a>　<a download="物理老师-示例年报.html" href="stories/teacher.html">物理老师年报 HTML</a></p>
   </div>
  </section>
-<nav class="steps" aria-label="五步使用指南">
+<nav class="steps" aria-label="六步使用指南">
  <div class="wrap">
   <a href="#install"><i>1</i>安装<span>试读</span></a>
   <a href="#export"><i>2</i><span>申请</span>导出</a>
   <a href="#import"><i>3</i>导入<span>记录</span></a>
   <a href="#read"><i>4</i><span>AI </span>深读</a>
   <a href="#save"><i>5</i>保存<span>报告</span></a>
+  <a href="#cinema"><i>6</i><span>年度</span>电影</a>
  </div>
 </nav>
  <div class="wrap">
@@ -124,7 +135,7 @@
     </div>
     <div class="platform" id="web">
      <h3>网页版</h3><p><a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">在浏览器打开回声录</a>，直接体验示例或导入文件。下面的导出方式也适用。</p>
-     <p class="fine">以下截图来自桌面版。网页版的 AI 深读需要手动复制材料和回复，<a href="#web-faq">查看网页版步骤</a>。</p>
+     <p class="fine">年度电影仅支持桌面版。网页版的 AI 深读需要手动复制材料和回复，<a href="#web-faq">查看网页版步骤</a>。</p>
     </div>
    </div>
    <figure><a class="shot" href="images/gallery.png" aria-label="放大查看回声录首页，左侧有导入、申请导出和试读按钮。"><img width="1180" height="832" src="images/gallery.png" loading="lazy" alt="回声录首页，左侧有导入、申请导出和试读按钮。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>安装后可以从「试读完整年报」开始。</figcaption></figure>
@@ -151,7 +162,7 @@
     </ol>
     <p>这些统计在本机完成，无需登录。章节随实际记录变化。手头只有几段对话时，点「粘贴对话」，填入日期和内容，得到一份片段报告。</p>
    </div>
-   <figure><a class="shot" href="images/library.png" aria-label="放大查看报告目录列出年度故事、六部分深读和长图短片入口。"><img width="1180" height="832" src="images/library.png" loading="lazy" alt="报告目录列出年度故事、六部分深读和长图短片入口。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>试读目录使用虚构的摄影故事。</figcaption></figure>
+   <figure><a class="shot" href="images/library.png" aria-label="放大查看报告目录列出年度故事、六部分深读和长图短片入口。"><img width="1366" height="867" src="images/library.png?v=110" loading="lazy" alt="报告目录列出年度故事、六部分深读和长图短片入口。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>点「我的年度电影」就能先看剧本，无需登录。</figcaption></figure>
   </section>
   <section class="step" id="read">
    <div>
@@ -171,9 +182,23 @@
     <h2>留一份给自己</h2>
     <p><b>退出前先保存。</b>在六部分深读下方点「保存整本报告」，选择是否附上原话节选与日期，再点「选择保存位置」。不勾选也可能包含私人信息。</p>
     <p>下载的 HTML 可以离线打开。想留一份 PDF，用浏览器打开文件，按 <kbd>Ctrl</kbd> + <kbd>P</kbd>，Mac 用 <kbd>⌘</kbd> + <kbd>P</kbd>，在打印窗口选择存为 PDF。</p>
-    <p>只想发给朋友？回到「报告目录」，选择「年度长图」或「年度短片」。它们不含私人深读，分享前请先预览，检查统计信息是否适合公开。</p>
+    <p>想下次继续用这份深读做电影，请勾选「附上引用的本人发言节选与日期」。只分享统计数字时，可以在「报告目录」选择 18 秒的「年度短片」。</p>
    </div>
-   <figure><a class="shot" href="images/notes.png" aria-label="放大查看技能树列出摄影叙事等六项技能，底部提供保存整本报告按钮。"><img width="1180" height="912" src="images/notes.png" loading="lazy" alt="技能树列出摄影叙事等六项技能，底部提供保存整本报告按钮。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>示例技能树左下方有「保存整本报告」。</figcaption></figure>
+   <figure><a class="shot" href="images/notes.png" aria-label="放大查看技能树列出摄影叙事等六项技能，底部提供保存整本报告按钮。"><img width="1220" height="1010" src="images/notes.png?v=110" loading="lazy" alt="技能树列出摄影叙事等六项技能，底部提供保存整本报告按钮。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>在技能树下方可以保存报告，也可以直接制作电影。</figcaption></figure>
+  </section>
+  <section class="step" id="cinema">
+   <div>
+    <h2>把这一年剪成电影</h2>
+    <p>Windows 和 Mac 版都能在本机生成电影。可以直接选用本人发言，也可以复用同一范围的深读。<b>制片和重复导出都不消耗额外的 AI 用量。</b></p>
+    <ol>
+     <li>导入自己的记录或<a href="#stories">示例 ZIP</a>，选好年份，在「报告目录」或六部分深读里点「我的年度电影」。</li>
+     <li>本次深读会自动沿用。要使用上次的结果，点「复用已保存年报」，选同一份记录的 HTML 年报。示例请选择 2026 年。</li>
+     <li>逐个点开八个镜头，核对片名、原话、技能和片尾。可修改字幕，或取消「使用发言节选」。</li>
+     <li>选择横屏或竖屏、配乐和 30、45 或 60 秒。点「确认内容并生成」，保持窗口在前台，预览后保存 MP4 或 WebM。</li>
+    </ol>
+    <p class="fine">影片会包含所选内容。隐藏发言后仍会显示片名、统计、技能和片尾，分享前请确认这些信息可以公开。</p>
+   </div>
+   <figure><a class="shot" href="images/cinema.jpg" aria-label="放大年度电影编辑器截图"><img width="1366" height="865" src="images/cinema.jpg" loading="lazy" alt="物理老师示例的电影编辑器，左侧预览单摆与八个镜头，右侧调整配乐、字幕和片尾。"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></a><figcaption>物理老师示例核对了 59 条原话，从中选出四段电影字幕。</figcaption></figure>
   </section>
  </div>
  <section id="faq">
@@ -182,7 +207,11 @@
    <div>
     <details id="sample-faq"><summary>导入示例 ZIP 后，能生成和短片一样的内容吗？</summary>
      <p>选择 2026 年，游戏开发者示例有 90 段对话、185 条本人发言，物理老师示例有 72 段对话、147 条本人发言。统计和年度故事来自实际导入。</p>
-     <p>两支宣传片的动画、配乐和深读解读专为示例制作。软件导出的年度短片有自己的版式。要看配套的六部分报告，在<a href="#stories">短片下方</a>点「读年报」，无需消耗账号额度。</p>
+     <p><a href="#stories">两部年度电影</a>用桌面版自动生成，复用了示例年报，各 45 秒。旁边的两支原版宣传片经过单独制作。单独导入 ZIP 时，软件会自行选材，片名和技能可能不同。</p>
+    </details>
+    <details id="movie-faq"><summary>为什么无法复用年报，或者没有保存 MP4 的选项？</summary>
+     <p>请导入和年报对应的聊天文件，选对年份。年报需是回声录保存的六部分 HTML 文件，包含原话且不超过 2 MB。记录很多时，本机抽样可能不足以核对原话。此时可以直接使用本机选材。</p>
+     <p>视频格式取决于系统录制能力。如果只能保存 WebM，可以直接使用该格式。若带配乐无法录制，试试「无配乐」。生成过程中请保持窗口可见。</p>
     </details>
     <details id="install-faq"><summary>系统提示无法验证开发者，怎么办？</summary>
      <p>Windows 版未签名，Mac 版只有本机签名，尚未公证。请先确认下载来自<a href="https://github.com/Luyi210/huishenglu/releases/latest">回声录发布页</a>，可对照<a href="https://github.com/Luyi210/huishenglu/releases/latest/download/SHA256SUMS.txt">校验文件</a>。若来源不明、校验不符或设备策略不允许安装，请停止运行，无需关闭系统安全防护。可以先用<a href="https://echoes-of-my-chats.balancedtoad32.chatgpt.site/">网页版</a>。</p>

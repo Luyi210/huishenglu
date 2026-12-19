@@ -90,8 +90,18 @@ const stories = {
   teacher: {
     title:'物理老师《再试一次》',
     chapters:[[0,'学生提问'],[7.5,'导入年报'],[15,'单摆实验'],[22.5,'技能树'],[32.5,'下课以后']]
+  },
+  'game-auto': {
+    title:'游戏开发者《你们都在山顶停了一会儿》',
+    chapters:[[0,'云上送信'],[10.35,'年度足迹'],[16.45,'跳跃手感'],[22.5,'三枚金币'],[29.25,'技能树'],[36,'第二关']]
+  },
+  'teacher-auto': {
+    title:'物理老师《你收起来的那根线》',
+    chapters:[[0,'学生提问'],[10.35,'年度足迹'],[16.45,'零点一秒'],[22.5,'藏起短线'],[29.25,'技能树'],[36,'下课铃响']]
   }
 }
+const subject=key=>key.replace(/-auto$/,'')
+const otherFilm=key=>(subject(key)==='game'?'teacher':'game')+(key.endsWith('-auto')?'-auto':'')
 const studio = find('#screen')
 const film = studio.querySelector('video')
 const chapterBar = find('#chapters')
@@ -151,7 +161,7 @@ function showFilm(key,play){
       film.currentTime=at
       playFilm()
     })
-    const stamp='0:'+String(Math.floor(at)).padStart(2,'0')
+    const stamp='0:'+String(Math.round(at)).padStart(2,'0')
     b.prepend(element('time',stamp))
     b.setAttribute('aria-label',stamp+' '+name)
     return b
@@ -237,7 +247,7 @@ function openExample(key,mode,options={}){
   const {play=false,leaf=0,fromHash=false}=options
   const opening=!studio.open
   const skills=mode==='skills'
-  const next=key==='game'?'teacher':'game'
+  const next=subject(otherFilm(key))
   const id=++renderId
   stopFilm()
   currentKey=key
@@ -245,15 +255,15 @@ function openExample(key,mode,options={}){
   activeLeaf=leaf
   resetShare()
   find('#screen-title').textContent=stories[key].title
-  find('#screen-read').href='stories/'+key+'.html'+(skills?'#tree':'')
-  find('#change-mode').textContent=skills?'播放短片':'体验技能树'
+  find('#screen-read').href='stories/'+subject(key)+'.html'+(skills?'#tree':'')
+  find('#change-mode').textContent=skills?(key.endsWith('-auto')?'播放电影':'播放短片'):'体验技能树'
   find('#other-story').textContent=next==='teacher'?'切换到物理老师':'切换到游戏开发者'
   find('#watch').hidden=skills
   find('#explore').hidden=!skills
   if(opening)studio.showModal()
   studio.scrollTop=0
   if(!fromHash)changeAddress(opening)
-  if(skills)showSkills(key,id)
+  if(skills)showSkills(subject(key),id)
   else showFilm(key,play)
 }
 function closeExample(sync=true){
@@ -265,24 +275,25 @@ function closeExample(sync=true){
   else {
     history.replaceState(null,'','#stories')
     find('#stories').scrollIntoView()
-    find('[data-story="'+currentKey+'"] .cover').focus({preventScroll:true})
+    find('[data-story="'+subject(currentKey)+'"] '+(currentKey.endsWith('-auto')?'.cover':'.promo')).focus({preventScroll:true})
   }
 }
 function syncStory(){
-  const match=location.hash.match(/^#(game|teacher)(?:-skills-([1-6]))?$/)
+  const match=location.hash.match(/^#((?:game|teacher)(?:-auto)?)(?:-skills-([1-6]))?$/)
   if(match)openExample(match[1],match[2]?'skills':'watch',{fromHash:true,leaf:Number(match[2]||1)-1})
   else if(studio.open)closeExample(false)
 }
 if(studio.showModal){
-  all('.cover,.show-skills').forEach(link=>link.addEventListener('click',event=>{
+  all('.cover,.promo,.show-skills').forEach(link=>link.addEventListener('click',event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
     const skills=link.classList.contains('show-skills')
     if(skills&&location.protocol==='file:')return
     event.preventDefault()
-    openExample(link.closest('[data-story]').dataset.story,skills?'skills':'watch',{play:!skills})
+    const key=link.closest('[data-story]').dataset.story+(link.classList.contains('promo')?'':'-auto')
+    openExample(key,skills?'skills':'watch',{play:!skills})
   }))
   find('#change-mode').onclick=()=>openExample(currentKey,currentMode==='skills'?'watch':'skills',{play:true})
-  find('#other-story').onclick=()=>openExample(currentKey==='game'?'teacher':'game',currentMode,{play:true})
+  find('#other-story').onclick=()=>openExample(otherFilm(currentKey),currentMode,{play:true})
   find('#close-story').onclick=()=>closeExample()
   studio.addEventListener('cancel',e=>{e.preventDefault();closeExample()})
   studio.addEventListener('click',e=>{
