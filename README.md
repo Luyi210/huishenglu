@@ -1,14 +1,22 @@
 # 回声录
 
-从你主动选择的 ChatGPT 导出文件中，整理出年度故事、个人技能树和成长手记。Windows 和 Mac 桌面版还可以把这一年做成有配乐的电影。还没有拿到导出文件时，可以先用内置的虚构摄影故事试读。
+**Windows 与 Mac 桌面版 v1.2.0** · 用自己的 ChatGPT 导出记录回看这一年。从个人技能树和成长手记出发，新增年度人格画像、人生项目时间轴、跨年度成长对比和 GPT 编剧的年度电影。没有导出文件也可以先试读。
 
-**[下载 Windows 版（x64）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe)** · **[下载 Mac 版（Apple 芯片）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip)** · **[图文使用指南](https://luyi210.github.io/huishenglu/)** · [打开网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [深读说明](AI深读说明.md)
+**[下载 Windows 版（x64）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe)** · **[下载 Mac 版（Apple 芯片）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip)** · **[图文使用指南](https://luyi210.github.io/huishenglu/)** · [独立网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [深读说明](AI深读说明.md)
 
-**桌面版自动生成的年度电影**　[游戏开发者《你们都在山顶停了一会儿》](https://luyi210.github.io/huishenglu/#game-auto)　/　[物理老师《你收起来的那根线》](https://luyi210.github.io/huishenglu/#teacher-auto)　/　[制作步骤](https://luyi210.github.io/huishenglu/#cinema)
+### 先看一位物理老师的三年
+
+[![播放《夹在物理书里的桥》 · GPT 编剧的年度电影](docs/stories/bridge-gpt.jpg)](https://luyi210.github.io/huishenglu/#bridge-gpt)
+
+**[播放《夹在物理书里的桥》 · 60 秒](https://luyi210.github.io/huishenglu/#bridge-gpt)** · [打开互动年报](https://luyi210.github.io/huishenglu/stories/bridge-gpt.html) · [读八幕剧本](https://luyi210.github.io/huishenglu/stories/bridge-gpt.md) · [下载虚构记录 ZIP](https://luyi210.github.io/huishenglu/stories/bridge-gpt.zip)
+
+一座塌掉的纸桥，后来怎么进了展柜？2024 至 2026 年的 42 段虚构对话里有 84 条老师的发言。GPT 根据其中 28 条节选写成剧本。点开[项目时间轴](https://luyi210.github.io/huishenglu/stories/bridge-gpt.html#project)，可以对照日期和原话。桌面版首页点「试读 GPT 三年成长档案」即可打开这份预先生成的示例，无需账号或模型用量。
+
+**更多桌面版自动生成的年度电影**　[游戏开发者《你们都在山顶停了一会儿》](https://luyi210.github.io/huishenglu/#game-auto)　/　[物理老师《你收起来的那根线》](https://luyi210.github.io/huishenglu/#teacher-auto)　/　[制作步骤](https://luyi210.github.io/huishenglu/#cinema)
 
 **原版宣传片**　[游戏开发者《云端邮差》 · 40 秒](https://luyi210.github.io/huishenglu/#game)　/　[物理老师《再试一次》 · 45 秒](https://luyi210.github.io/huishenglu/#teacher)
 
-[进入短片和示例区](https://luyi210.github.io/huishenglu/#stories)，可以点开技能树核对原话、读六部分年报、保存长图或下载示例 ZIP 试导入。两个故事都使用虚构记录。两部 45 秒年度电影复用了相应的示例深读，原版宣传片另行制作。观看和试读无需账号。
+[进入短片和示例区](https://luyi210.github.io/huishenglu/#stories)，可以点开技能树核对原话、读六部分年报、保存长图或下载示例 ZIP 试导入。这些示例都使用虚构记录。两部 45 秒年度电影复用了相应的示例深读，原版宣传片另行制作。观看和试读无需账号。
 
 ![用虚构摄影记录生成的年报目录](docs/images/library.png)
 
@@ -28,23 +36,39 @@
 
 当前试用版仅做了本机签名，尚未完成 Apple Developer ID 签名和公证，macOS 可能会阻止打开。[查看版本说明](https://github.com/Luyi210/huishenglu/releases/latest) · [下载 SHA-256 校验文件](https://github.com/Luyi210/huishenglu/releases/latest/download/SHA256SUMS.txt)
 
-### 首次使用
+### 第一次做自己的年报
 
-1. 想先看效果，点「试读完整年报」。摄影故事使用虚构记录和预写手记，浏览示例无需登录，也不消耗模型用量。
-2. 点「导入 ZIP / JSON」或按 Ctrl+O（Mac 用 ⌘O），选择官方导出文件。也能拖入压缩包或多份 JSON。首页提供官方导出指引和粘贴对话入口。
-3. 在报告目录右上角选择年份或全部记录。统计、技能线索和年度故事在本机生成，章节数量取决于有效记录。右上角的 × 会清空当前年报。
-4. 点「登录并生成深读」，在系统浏览器里完成 ChatGPT 授权，再切回回声录。授权不会自动读取账号里的历史记录。已连接时直接点「生成全部深读」。也可以先登录再导入。
-5. 先看本人发言数、批次数、模型和预计调用次数。确认后，桌面版通过所授权账号将文字分批发送给 OpenAI，消耗套餐用量或允许使用的点数。默认整套深读会处理所选范围内可读的本人文字和保留的分支，不发 GPT 回复、原始 ZIP 或图片。文字中的敏感信息不会自动打码。「重新选择」可缩小范围或只做单项。选择单独的私人回信时会包括 GPT 回复，确认页会注明。
-6. 六部分深读共用一次分批阅读，按代表性证据生成整体回顾、个人技能树、成长手记、项目推进、选择标准、待解问题。可查阅原话和逐批笔记。可以暂停并在本次会话中继续。内容可能有误读，请结合原文核对。
-7. 「保存整本报告」可下载含统计、活动分布和六部分深读的私人 HTML，可离线阅读并从浏览器打印。原话节选需另行勾选。分享图和短片不含私人手记。关闭应用会清除本次报告和内存中的访问凭据，请先保存。账号登记和掩码邮箱会留在本机，重新打开后需要重新连接。
+1. 首页点「去官网申请导出」，在 [ChatGPT 数据控制](https://chatgpt.com/settings/data-controls) 中确认「导出数据」。登录授权无法取得历史对话。等待期间可点「试读完整年报」看虚构摄影故事，或试读物理老师的三年档案。
+2. 收到通知后，点「导入 ZIP / JSON」或按 Ctrl+O（Mac 用 ⌘O）。可以直接拖入 ZIP，也可以一次选中解压后所有 conversations 开头的 JSON 分卷。只想看几段时用「粘贴对话」，结果会标明范围。
+3. 在目录右上角选年份。想比较几年，请选「全部记录」，并在深读确认页核对范围。年度统计、技能线索和本机电影都能离线生成，无需登录。
+4. 点「登录并生成深读」，在系统浏览器完成 ChatGPT 授权后返回应用。已连接时点「生成全部深读」。需要改范围时点「重新选择」，在「阅读重点」里选「深读报告与成长档案」，清点对话。
+5. 核对账号、模型、范围、发言数和预计调用次数，选好生成内容，再点「同意发送并使用套餐」。分析会使用自己的 ChatGPT 套餐用量或获准使用的点数。账号权限和额度可能限制使用。预计次数无法换算成固定的 token 数或费用。
 
-### 我的年度电影（桌面版）
+| 生成内容 | 怎么阅读 | 适合什么时候用 |
+| --- | --- | --- |
+| 十项完整深读 | 分批读所选范围的本人文字，生成六部分，再复用笔记、引用和线索，追加一次请求写四项 | 想看完整年报并查阅依据 |
+| 只写四项成长档案 | 在本机挑选最多 28 条带日期的本人发言节选，一次请求生成四项 | 想先看重点，接受抽样可能遗漏细节 |
+| 只写原六部分 | 分批阅读并生成原六部分 | 已写完时可在同一次打开的报告里点「复用深读，补齐四项」，确认后追加一次请求 |
 
-1. 导入记录，选好年份，在报告目录或「六部分深读」里点「我的年度电影」。没有导出包时，也可以粘贴几段对话试做。影片会标明「对话片段」。
-2. 如果已在本次会话完成同一范围的深读，电影会复用标题、技能线索和引用。想沿用以前的结果，可在导入原记录后点「复用已保存年报」，选择保存时附有原话的整本 HTML 年报（不超过 2 MB）。只采用能和本机样本核对的引文。记录很多时，样本可能不足以核对旧年报。
-3. 没有深读也能生成。软件在本机按时间和话题从本人发言样本中选取最多四段原话，安排八个镜头。深读需要单独授权和消耗用量，生成、预览和重复导出电影都不调用模型。
-4. 点镜头查看画面，可编辑片名、字幕、技能和片尾。改写的字幕会标为旁白。取消「使用发言节选」可隐藏四段字幕，片名、统计、技能和片尾仍会显示。分享前请逐项核对隐私。
-5. 选择横屏或竖屏、30 / 45 / 60 秒和配乐，点「确认内容并生成」，保持窗口在前台。播放核对后保存。成片为 1280 × 720 或 720 × 1280，优先 MP4，部分系统会提供 WebM。
+原六部分包括**整体回顾、个人技能树、成长手记、项目推进、选择标准、待解问题**。若补写时中断，先查看已生成的六部分。重新尝试可能增加用量。三种模式均不发送 GPT 回复、原始 ZIP、图片或附件。单独选择私人回信时可能包括 GPT 回复。文字不会全面自动脱敏，请在发送前检查。[详细了解材料、用量和退出方式](AI深读说明.md)
+
+### 新增的四项如何看
+
+- **年度人格画像**从思维方式、学习习惯、创造力和决策偏好四个角度回看提问。可查看引用，避免把一次提问当成长期特征。
+- **人生项目时间轴**沿一个主要项目整理最多七个节点。日期对应发言，计划是否落地还需核对原文。
+- **跨年度成长对比**结合不同年份的发言看兴趣和方法的变化。需要至少两年有可用证据。记录不足时先查看已有年份，避免把消息数量当成能力。
+- **我的年度电影**把项目线索写成八幕剧本，在本机用场景、字幕、配乐和可选中文旁白合成影片。
+
+完整报告点「保存整本报告」，仅生成四项时回目录点「保存四项报告」。HTML 可离线阅读或打印，视频需另外导出。整本报告可选附上引用的本人发言节选与日期。正文和剧本也可能涉及隐私。改范围、关闭报告或退出前请先保存。
+
+### 制作和保存年度电影
+
+1. 完整报告点「用 AI 剧本剪辑电影」，也可在「我的年度电影」选「GPT 主线」，点「进入剪辑室 · 预览和导出」。逐幕核对字幕、场景和旁白。预览、编辑和再次导出都在本机完成，无需再次请求模型。剪辑修改不会回写原报告。
+2. 可选横屏或竖屏、30 / 45 / 60 秒、配乐及中文旁白。Mac 需有系统 Tingting 语音，Windows 需启用 System.Speech 能识别的 Microsoft 普通话语音（zh-CN）。没有兼容语音时可以只用配乐或静音。念不完时请缩短旁白或增加片长。
+3. 取消「使用 GPT 剧本」会隐藏个性化文字和旁白。点「确认内容并生成」，保持窗口在前台。播放核对后保存。横屏为 1280 × 720，竖屏为 720 × 1280。优先 MP4，部分系统提供 WebM。不支持录制时仍可预览分镜。
+4. 没有 AI 剧本时，可用本机电影从发言样本中选取最多四段原话，安排八个镜头。可改片名、字幕、技能和片尾，改写的字幕标为旁白。取消「使用发言节选」仍会保留片名、统计、技能和片尾。分享前请逐项检查。
+
+**复用旧 HTML 年报**　先导入原记录并选相同范围，在本机电影编辑器点「复用已保存年报」。需选择附有本人原话节选、大小不超过 2 MB 的六部分或十项整本 HTML。仅复用能与本机样本核对的材料，无法恢复之前的 GPT 剧本或继续补写。四项报告、公开互动示例和未附原话的报告不适用。匹配不足时可以继续用本机电影。
 
 ![物理老师的虚构记录生成的电影编辑界面](docs/images/cinema.jpg)
 
@@ -52,11 +76,23 @@
 
 **Windows**　在装有 Visual Studio C# 桌面生成工具的 x64 电脑上，用 PowerShell 7 运行 `./windows/build.ps1`。脚本校验 Node、WebView2 SDK、NSIS 及微软运行库引导程序，再输出 `windows/out/Huishenglu-Windows-x64-Setup.exe`。仓库的 [Windows desktop 工作流](https://github.com/Luyi210/huishenglu/actions/workflows/windows.yml) 在临时 Windows 环境安装程序，启动真实窗口，检查示例、技能树、授权地址、保存入口、电影预览、横竖屏切换、无声录制启动与取消、合成数据导入和卸载。它不连接真实账号或调用模型。
 
-**Mac**　在项目根目录运行 `node annual/build.mjs --desktop` 和 `python3 desktop/package.py`。打包脚本使用本机匹配的 Node 24 发行文件和许可，只复制应用所需的页面、图标和五个服务文件。原生自检运行 `ECHO_SMOKE=1 ./回声录.app/Contents/MacOS/Echo`，用于验证内置虚构数据、模拟授权跳转、读取合成 ZIP 和保存面板。
+**Mac**　在项目根目录运行 `node annual/build.mjs --desktop` 和 `python3 desktop/package.py`。打包脚本使用本机匹配的 Node 24 发行文件和许可，只复制应用所需的页面、图标和六个服务文件。原生自检运行 `ECHO_SMOKE=1 ./回声录.app/Contents/MacOS/Echo`，用于验证内置虚构数据、模拟授权跳转、读取合成 ZIP 和保存面板。
 
-**共用界面**　用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。使用指南的静态网页位于 `docs/`。用 `node test/cinema-story.cjs` 和 `node test/cinema-archive.cjs` 检查电影选材与旧年报复用。用 `node test/guide.cjs` 检查四支影片、章节、字幕、技能树和示例下载，需要 Playwright 和支持 H.264 / AAC 的浏览器。可通过 `CHROME_PATH` 指定 Chrome 或 Edge 可执行文件。
+**共用界面**　用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。使用指南的静态网页位于 `docs/`。用 `node test/cinema-story.cjs` 和 `node test/cinema-archive.cjs` 检查电影选材与旧年报复用。用 `node test/guide.cjs` 检查示例影片、章节、字幕、技能树和示例下载，需要 Playwright 和支持 H.264 / AAC 的浏览器。可通过 `CHROME_PATH` 指定 Chrome 或 Edge 可执行文件。
+
+**成长档案测试**　在项目根目录分别运行以下脚本。模拟测试用于检查选材、请求次数、报告保存与降级逻辑，实际账号能否使用仍取决于授权与额度。
+
+```sh
+node test/ai-journey.cjs
+node test/journey-data.cjs
+node test/journey-plan.cjs
+node test/journey-book.cjs
+node test/combined-reader.mjs
+```
 
 ## 免安装网页
+
+这是独立的网页版。上文的自动深读、四项成长档案和电影剪辑室均为桌面版功能。
 
 **分享公开网页版**　直接发送 [回声录网址](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/)。任何拿到网址的人都能试用，不需要安装。首页的「复制网站链接」只复制网址。每位访客在自己的浏览器导入文件，或直接用虚构示例体验。
 
@@ -103,7 +139,7 @@
 
 用电脑浏览器打开同目录的 [index.html](./index.html)，点“先看示例”体验虚构的 2023 至 2026 年记录。可以把这个 HTML 单文件发给朋友。它包含全部程序，可离线运行，无需安装或登录。导出指南中的官网链接需要联网。
 
-## 生成自己的回顾
+## 生成自己的回顾（离线 HTML）
 
 1. 在 ChatGPT 的设置中进入“数据控制”，申请“导出数据”。收到通知后用申请时的账号下载 ZIP，具体步骤见 [OpenAI 导出指南](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data)。部分受管理的工作区不支持自助导出。[ChatGPT 登录权限](https://developers.openai.com/siwc/token-sharing-open-source)不包含历史聊天。
 2. 在首页选择或拖入 ZIP，也可以解压后一次选中全部 conversations 开头的 JSON 分卷。一次只导入一个账号的一份快照。请不要把自己的 ZIP 放到网站目录或发给他人。
@@ -119,7 +155,7 @@
 - 主题和问法基于中英文关键词，允许交叉计数。高频词来自对话标题与开场，不是对所有发言的完整语义分析。代表性片段和称号仅供回顾。不会分析附件，无法恢复删除的对话。
 - 直接打开离线 HTML 时，文件只在当前浏览器内处理，无第三方脚本、远程字体、服务器、跟踪或本地数据库。若用户另行将 TXT 发给其他服务，该操作受相应服务的数据处理规则约束。
 
-## 维护
+## 维护早期启动器与离线年报
 
 运行 `python3 annual/package.py` 生成分享包。按白名单打包，只有套餐调用通道。原先仅供开发测试的 ai/server.mjs、ai/private-ui.js 和 ai/model.mjs 不随包发布，两个 Mac 启动器都打开个人账号版。运行 `node test/plan-page.cjs` 测试模拟登录、授权、清点、片段和 ZIP 导入及深读。运行 `node test/desktop.mjs` 检查本机服务生命周期和路由。
 

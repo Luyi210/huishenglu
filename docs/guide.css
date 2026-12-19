@@ -179,7 +179,7 @@ html:has(dialog[open]){overflow:hidden}
  .download{padding:0 8px}
 }
 
-/* Two illustrated annual stories and their player. */
+/* Annual stories and their player. */
 a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:#ffda6350}
 h1,h2,h3{text-wrap:balance}
 .watch-nav{gap:6px}
@@ -383,7 +383,7 @@ time,#chapters{font-variant-numeric:tabular-nums}
 
 /* Download checks and the printable cover use the same palette as the annual letter. */
 .intro-links,.intro-links a,.check-actions,.check-actions a,#choose-package,#verify figcaption a{display:flex;align-items:center}
-.intro-links{gap:24px;margin-top:14px;font-size:15px;font-weight:600}
+.intro-links{flex-wrap:wrap;gap:0 24px;margin-top:14px;font-size:15px;font-weight:600}
 .intro-links a{color:var(--cream);min-height:44px;text-decoration:none;gap:7px}
 .intro-links a:hover,.check-actions a:hover,#verify figcaption a:hover{text-decoration:underline}
 .intro-links svg,.intro-links span{color:var(--gold)}
@@ -419,11 +419,97 @@ time,#chapters{font-variant-numeric:tabular-nums}
  .verify-layout{grid-template-columns:minmax(0,1fr);max-width:540px;gap:30px;padding-block:38px}
  #verify figure{width:min(75%,300px)}
  .verify-copy{grid-row:1;font-size:16px}
- .intro-links{justify-content:center;font-size:14px;gap:18px;margin-top:8px}
+ .intro-links{justify-content:center;font-size:14px;gap:0 18px;margin-top:8px}
 }
 @media(max-width:420px){
+ .intro-links{column-gap:13px}
+ .intro-links a{gap:3px}
  #verify summary{font-size:15px}
  #choose-package,.check-actions a{font-size:14px}
  #choose-package{padding-inline:14px;gap:6px;min-height:48px}
  .check-actions{gap:8px 12px}
+}
+
+/* The annual letter opens the featured film directly. */
+#stories,#verify{scroll-margin-top:calc(-1 * var(--bar) - 12px)}
+.letter-film{display:grid;justify-items:center;align-items:end;text-decoration:none;color:var(--ink)}
+.letter-film>*{grid-area:1/1}
+.letter-film span{position:relative;display:flex;align-items:center;gap:9px;padding:8px 19px 8px 9px;border-radius:36px;background:var(--cream);box-shadow:0 5px 14px #0b287e40;font-size:16px;font-weight:700;white-space:nowrap}
+.letter-film svg{background:var(--blue);color:white;padding:9px;border-radius:50%;width:37px;height:37px}
+.letter-film time{font-size:14px;font-weight:620;padding-left:10px;border-left:1px solid #13265842;line-height:1.2}
+.letter-film:hover span,.letter-film:focus-visible span{background:var(--gold)}
+.feature{display:grid;grid-template-columns:minmax(0,1.21fr) minmax(0,1fr);align-items:center;gap:4.5%;margin:23px 0 38px;padding-bottom:36px;border-bottom:1px solid var(--edge)}
+.feature .cover span{bottom:13%;left:5%}
+.feature p{color:var(--body);line-height:1.76;text-wrap:pretty}
+.feature p+p{margin-top:.45em}
+.feature .byline{font-size:15px;font-weight:670;color:var(--blue)}
+.feature h3{font-size:clamp(23px,2vw,30px);line-height:1.4;letter-spacing:-.025em;margin:8px 0 15px;text-wrap:pretty}
+.feature-links,.feature-links a{display:flex;align-items:center}
+.feature-links{flex-wrap:wrap;gap:4px clamp(13px,1.65vw,24px);margin:18px 0 10px}
+.feature-links a{min-height:44px;gap:4px;text-decoration:none;font-size:15px;font-weight:650;white-space:nowrap}
+.feature-links svg{width:18px;height:18px}
+.feature-links .read-sample,#screen #screen-script{color:white;background:var(--blue);border-radius:30px;padding-inline:18px}
+.feature-links .read-sample:hover,#screen #screen-script:hover{background:#1737b2}
+.feature-links a:not(.read-sample):hover{text-decoration:underline}
+.feature p.fine{color:#53617c}
+.more-stories{font-size:clamp(20px,1.8vw,26px)}
+.consent-example summary{font-size:16px;color:#1543c7}
+.modes{margin:1em 0;padding-inline-start:18px;border-left:3px solid var(--blue)}
+.modes dt{font-weight:700;color:var(--ink)}
+.modes dd{margin:4px 0 .8em;color:var(--body);line-height:1.75}
+#journey{background:#f0f4ff;border-radius:18px;padding:clamp(15px,2.1vw,32px)}
+#journey h3{font-size:clamp(18px,1.65vw,24px)}
+#journey .options{margin:7px 0 17px;max-width:none}
+#journey .options button{padding:0}
+#journey figure:not([hidden])~figure{margin-top:30px}
+#journey figcaption a{display:block;font-size:16px;line-height:44px;text-decoration:none;font-weight:650}
+#journey figcaption a:hover{text-decoration:underline}
+#chapters:has(:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}
+#chapters:has(:nth-child(8)) button{flex-direction:column-reverse;gap:0;min-height:58px}
+@media(min-width:881px){
+ #journey{position:sticky;top:calc(var(--bar) + 28px);align-self:start}
+}
+@media(max-width:1130px){
+ .feature{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:3.5%}
+ .feature-links{gap:4px 12px;margin-top:13px}
+ .feature-links a{font-size:14px}
+ .feature-links .read-sample{padding-inline:12px}
+}
+@media(max-width:940px){
+ .feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .feature p{font-size:15px}
+ .feature h3{font-size:22px;margin:6px 0 9px}
+ .feature-links{margin:9px 0 5px;gap:4px 9px}
+ .feature-links a{font-size:13px;gap:2px}
+ .feature-links svg{width:16px}
+ .feature p.fine{font-size:14px}
+ .letter-film span{font-size:14px}
+}
+@media(max-width:780px){
+ .feature{grid-template-columns:minmax(0,1fr);gap:20px;margin:16px 0 28px;padding-bottom:26px}
+ .feature h3{font-size:clamp(21px,5.7vw,26px);margin:8px 0 12px}
+ .feature-links{gap:3px 16px;margin:15px 0 9px}
+ .feature-links a{font-size:15px}
+ .feature-links .read-sample{padding-inline:16px}
+}
+@media(max-width:720px){
+ .letter-film{width:100%}
+ .letter-film span{padding:6px 14px 6px 7px;gap:7px}
+ .letter-film svg{width:32px;height:32px;padding:8px}
+ #chapters:has(:nth-child(8)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #chapters:has(:nth-child(8)) button{flex-direction:row;font-size:13px;min-height:44px;gap:5px}
+}
+@media(max-width:450px){
+ .feature-links{gap:3px 10px;justify-content:space-between}
+ .feature-links a{font-size:14px}
+ .feature-links .read-sample{padding-inline:11px}
+ .feature .byline{font-size:14px}
+ #screen #screen-script{padding-inline:9px}
+ #journey .options button{font-size:15px}
+ #chapters:has(:nth-child(8)) button{flex-direction:column-reverse;gap:0;min-height:46px}
+}
+@media(max-width:390px){
+ .intro-links{column-gap:12px;font-size:13px}
+ .feature-links{justify-content:center;gap:3px 22px}
+ .feature-links .read-sample{width:100%;justify-content:center}
 }

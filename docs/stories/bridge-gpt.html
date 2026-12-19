@@ -1,0 +1,3408 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' data:; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>回声录 · 纸桥的三年（虚构示例）</title>
+<style>
+body{margin:0;background:#fff8e5;color:#102750;font-family:system-ui,"PingFang SC",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px clamp(14px,4vw,52px) 48px}
+header{background:#153583;position:relative;overflow:hidden;border-radius:22px;isolation:isolate;padding:34px clamp(20px,4vw,46px);color:#fff9e0;display:flex;align-items:center;min-height:155px}
+header h1{font-size:clamp(29px,4.4vw,55px);letter-spacing:.01em;margin:10px 0 8px;line-height:1.2}
+header b{color:#ffe26c;letter-spacing:.13em;font-size:15px}
+header p{margin:0;max-width:60%;line-height:1.6;font-size:15px}
+header canvas{position:absolute;z-index:-2;width:100%;height:100%;inset:0;object-fit:cover;object-position:50% 55%}
+header:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#11275efa,#162e64e6 34%,#13275500 71%)}
+main .jIdentity{margin-top:16px}
+footer{margin-top:26px;color:#495879;font-size:13px}
+@media(max-width:640px){
+main{padding-top:14px}
+header{min-height:204px;align-items:start;padding-bottom:12px}
+header canvas{object-position:right bottom;height:89%;top:auto}
+header:before{background:linear-gradient(#153583 12%,#153583bf 36%,#15358300 61%)}
+header p{display:none}
+}
+
+.nativeApp #home .aiLinks{flex-wrap:wrap;gap:10px 22px}
+.nativeApp #home #journeyDemo{color:#ffef8b;font-weight:750}
+.nativeApp #modal.private:has(#journey){color-scheme:light;width:min(1100px,96vw);max-height:94svh;padding:20px clamp(15px,3vw,40px) 28px;border:none;overscroll-behavior:contain}
+#modal.private:has(#journey)>div{padding:0;top:0;margin:0}
+.journeyNav,.jTabs,.jByYear,.jIdentity,.jMeta,.jActions,.jFilter,.jFilter form,.jFilter label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.journeyNav{padding:12px 20px;border-radius:19px;background:#ffe7ac;margin-block:18px}
+.journeyNav b{font-size:21px;margin-right:auto}
+.journeyNav button,#journey button,#journey select,#journey input{box-sizing:border-box;min-height:40px;min-width:0;line-height:1.35;background:transparent;cursor:pointer;appearance:auto;font:inherit;color:#173778;border:none;border-radius:12px;padding:8px 14px;margin:0}
+.journeyNav button{background:#fff9e9;font-weight:650;font-size:16px}
+.journeyNav button:hover,#journey button:hover{background:#e4ebff;color:#132753}
+#journey{--jblue:#224dcc;--jink:#152856;--jline:#1e3b681f;color:var(--jink);font:500 15px/1.62 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+#journey *{box-sizing:border-box}
+#journey :is(p,small,h3,h4,ol){margin:0;letter-spacing:0}
+#journey p{font-size:15px;line-height:1.6;color:#455475}
+#journey small,#journey time,.jIdentity{font-size:13px;line-height:1.55;color:#526181}
+.jIdentity,.jMeta,.jActions,.jByYear{justify-content:space-between}
+.jIdentity{margin:6px 0 14px}
+#journey summary{cursor:pointer;color:var(--jblue);font-weight:660}
+.jIdentity details[open]{flex-basis:100%;background:#ffefc7;border-radius:9px;padding:9px 15px}
+.jTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#ebe9dd;padding:5px;border-radius:16px}
+#journey .jTabs button{font-weight:700;min-height:47px;font-size:16px;display:flex;gap:10px;justify-content:center;align-items:center;padding:8px 5px}
+#journey button[aria-pressed=true],#journey .jBlue{color:white;background:var(--jblue)}
+#journey button[aria-pressed=true] small{color:#ffea8b}
+#journey .jBlue:hover{background:#143790}
+#journey button:focus-visible,#journey :is(summary,select,input):focus-visible{outline:3px solid #ed662b;outline-offset:2px}
+#journey h3{font-size:clamp(23px,3.1vw,35px);line-height:1.25;color:var(--jink);margin:4px 0 8px;font-weight:800}
+#journey h4{font-size:21px;color:var(--jink);line-height:1.4;font-weight:750;margin:18px 0 9px}
+#journey .jIntro{margin:22px 0 18px;max-width:850px}
+#journey .jIntro small{font-weight:650;color:#2251ba}
+#journey select,#journey input{border:1px solid #c7c6bb;max-width:100%;width:auto;border-radius:9px;background:#fffef6;padding:7px 10px}
+#journey input{cursor:text;flex:1;width:190px}
+#journey select{max-width:300px}
+#journey .jByYear select{margin-left:6px}
+.jTraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.jTraits article{background:#e2ecff;padding:20px 23px;border-radius:18px}
+.jTraits article:nth-child(2){background:#e1f1d8}
+.jTraits article:nth-child(3){background:#ffe5bb}
+.jTraits article:nth-child(4){background:#f6e3df}
+#journey .jTraits h4{font-size:27px;margin:7px 0}
+.jMeta b{font-size:16px}
+.jMeta span{font-size:13px}
+.jTraits details{margin-top:11px;border-top:1px solid var(--jline);padding-top:10px}
+.jQuote{font-size:15px;line-height:1.55;border-left:3px solid #52678b5c;padding:0 0 0 12px;margin:12px 0 5px}
+.jQuote time,#journey .jTimeline small{display:block}
+.jFilter{gap:10px 20px}
+.jFilter form{flex:1 1 230px}
+#journey .jFilter label{min-width:0}
+#journey .jFilter button,#journey #jAll{background:#e5ebfa;font-weight:700}
+#jMsg{color:#a23718}
+.jActions{margin:14px 0}
+#journey .jTimeline{list-style:none;padding:0}
+.jTimeline li{color:#152856;margin:0;line-height:1.63;display:grid;grid-template-columns:112px 69px 1fr;align-items:start;gap:15px;position:relative;border-top:1px solid var(--jline);padding:15px 0;font-size:17px;font-weight:600;isolation:isolate}
+#journey .jTimeline time{font-size:15px;font-variant-numeric:tabular-nums;padding:3px 0}
+.jTimeline li:not(:last-child):before{content:"";position:absolute;left:161px;top:30px;bottom:-20px;border-left:1px dashed #9babbc;z-index:-1}
+.jTimeline b{background:#dce7fd;color:#1a439c;border-radius:7px;font-size:14px;padding:3px;text-align:center}
+.jTimeline [data-stage="受阻"]{color:#963413;background:#ffdbc3}
+.jTimeline [data-stage="成果"],.jTimeline [data-stage="改进"]{background:#d0efcc;color:#085344}
+#journey .jTimeline small{font-weight:450;margin-top:4px}
+.jScroll{overflow:auto}
+.jBars{display:grid;grid-template-columns:110px repeat(var(--cols),minmax(116px,1fr));align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--jline);list-style:none}
+.jBars::-webkit-details-marker{display:none}
+#journey summary.jBars span{isolation:isolate;position:relative;background:#eaece5;border-radius:6px;color:#142956;padding:6px 10px;font-size:14px}
+.jBars i{position:absolute;inset:0 auto 0 0;background:#a9c5ff;border-radius:6px;z-index:-1}
+.jBars span:nth-child(3n) i{background:#a7dbbf}
+.jBars span:nth-child(3n+1) i{background:#ffcd82}
+.jBars em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.jBars small{font-weight:400;margin-left:5px}
+summary.jBars b:after{content:" ＋";font-size:13px}
+details[open] summary.jBars b:after{content:" －"}
+.jSources{padding:1px 16px 10px;background:#fff2d4;border-radius:10px}
+.jMovie{display:grid;grid-template-columns:1.42fr 1fr;gap:24px;margin-top:18px}
+.jMovie canvas,.jMovie video{display:block;width:100%;aspect-ratio:16/9;background:#101c43;border-radius:14px;margin-bottom:13px}
+#journey .jScript h4{margin-top:0}
+#journey .jScript p{display:flex;gap:11px;color:#182f5b;margin:0 0 8px}
+#journey .jScript b{flex:none;white-space:nowrap;color:#2450b7}
+#journey .jIdentity strong{color:var(--jblue);font-weight:750}
+#journey .jIdentity>span{margin-right:auto}
+#journey #jBook{min-height:32px;padding:4px 8px;text-decoration:underline;text-underline-offset:4px}
+#journey .jByYear .jIntro{flex:1 1 440px}
+#journey .jByYear h3{text-wrap:balance}
+#journey .jByYear label{min-width:0}
+#journey .jByYear select{max-width:calc(100% - 80px)}
+#journey .jDeepTraits h4{font-size:clamp(20px,2.3vw,26px);line-height:1.35}
+#journey .jDeepTraits p{color:var(--jink);font-size:16px;margin-bottom:auto;padding-bottom:7px}
+#journey .jDeepTraits article{display:flex;flex-direction:column;align-items:stretch}
+#journey .jProof{font-size:14px;line-height:1.6}
+#journey .jProof summary{padding-block:3px}
+#journey .jProof .jQuote{color:#354268;font-weight:500;white-space:pre-line}
+#journey .jProof time{font-size:13px}
+#journey .jNotice{border-left:4px solid #f4b846;background:#fff0cb;padding:12px 15px;margin-top:18px}
+.jChanges{margin-top:24px}
+.jChanges article{display:grid;grid-template-columns:minmax(200px,32%) 1fr;align-items:start;gap:4px 25px;padding:18px 0;border-bottom:1px solid #1d34682b}
+#journey .jChanges small{color:#2351ac;font-weight:670}
+#journey .jChanges h4{grid-column:1;margin:0;line-height:1.35}
+#journey .jChanges p{grid-column:2;grid-row:1/3;color:var(--jink);font-size:16px}
+.jChanges .jProof{grid-column:2}
+#journey .jThread{list-style:none;padding:0}
+.jThread li{display:grid;grid-template-columns:119px 1fr;position:relative;margin:0;padding:15px 0;color:var(--jink);line-height:1.55}
+.jThread li::before{content:"";width:10px;height:10px;border:3px solid #fff8e5;box-shadow:0 0 0 1.5px #244dcc;background:#244dcc;border-radius:50%;position:absolute;left:114px;top:21px}
+.jThread li:last-child::before{background:#fbb834;box-shadow:0 0 0 1.5px #ae4d11}
+.jThread li:not(:last-child)::after{content:"";position:absolute;left:121px;top:39px;bottom:-18px;width:2px;background:#b4c2dd}
+#journey .jThread li>time{font-size:15px;font-variant-numeric:tabular-nums;padding:3px 10px 0 0;color:#214079}
+.jThread li>time span{display:block;white-space:nowrap;font-size:13px;color:#526181}
+.jThread li>div{padding-left:34px}
+#journey .jThread h4{margin:0 0 5px}
+#journey .jThread p{font-size:16px;color:#344463}
+.jThread .jProof{margin-top:5px}
+.jMovie>*{min-width:0}
+.jScreen{position:sticky;top:58px;align-self:start}
+#journey .jScreen small{display:block;margin-top:8px}
+#journey .jShots h4{margin:0}
+.jShots article{border-bottom:1px solid var(--jline);padding:12px 0}
+#journey .jShots button{width:100%;display:flex;align-items:baseline;justify-content:flex-start;gap:12px;text-align:left;border-radius:7px;font-size:16px;font-weight:750;line-height:1.4;padding:7px 10px;background:#e1e9fa;color:#1d3b84}
+#journey .jShots button[aria-pressed=true]{color:white;background:var(--jblue)}
+#journey .jShots button:hover{box-shadow:inset 0 0 0 2px #224dcc}
+#journey .jShots time{font-weight:650;flex:none;font-variant-numeric:tabular-nums;color:inherit}
+#journey .jShots p{color:var(--jink);font-size:16px;margin:7px 0 2px}
+#journey .jShots .jProof summary{font-size:13px}
+#cinPanel .cinSpoken{margin:9px 0;border-block:1px solid #224dc626;padding:5px 0}
+#cinPanel .cinSpoken details{font-size:14px;line-height:1.5}
+.cinSpoken summary{cursor:pointer;color:#1841a6;font-weight:650;padding:3px 0}
+.cinSpoken input{accent-color:#244bd3}
+.cinSpoken label:has(:disabled){opacity:.55}
+#cinPanel .cinSpoken button{color:#1944ac;font-size:14px}
+#cinPanel .cinSpoken small{display:block;line-height:1.6;color:#43536c}
+@media(max-width:780px){
+ .jMovie,.jTraits{grid-template-columns:1fr}
+ .jTabs{grid-template-columns:repeat(2,1fr)}
+ #journey .jTabs button{font-size:14px;gap:6px}
+ #journey .jFilter select{max-width:60vw}
+ .jTimeline li{grid-template-columns:100px 58px 1fr;gap:6px}
+ .jTimeline li div{grid-column:1/-1}
+ .jTimeline li:before{display:none}
+ .jByYear{margin-bottom:14px}
+ .jTraits article{padding:15px}
+ .journeyNav b{width:100%}
+ .journeyNav button{padding:6px 9px;font-size:14px}
+ #journey :is(button,select,input){min-height:44px}
+ #journey .jFilter label{max-width:100%}
+ #journey .jFilter select{max-width:min(60vw,100% - 78px)}
+ .jScreen{position:static}
+ .jChanges article{display:block;padding:15px 0}
+ #journey .jChanges h4{margin:5px 0}
+ .jChanges .jProof{margin-top:6px}
+ #journey .jThread li{display:block;padding-left:28px}
+ #journey .jThread li>div{padding-left:0}
+ #journey .jThread li>time{display:block;font-size:14px;padding:3px 0 6px}
+ .jThread li>time span{display:inline;margin-left:6px}
+ .jThread li::before{left:2px}
+ .jThread li:not(:last-child)::after{left:9px}
+}
+
+</style></head>
+<body><main><header><canvas aria-hidden="true" id="hero" width="1920" height="1080"></canvas>
+<div><b>回声录　/　GPT 深读</b><h1>夹在物理书里的桥</h1>
+<p>从一位物理老师的 42 段虚构对话里，读到一座没撑过第二枚硬币的桥。</p></div></header>
+<div id="journey"></div><footer>回声录　·　公开试读　/　这份演示使用虚构对话，不读取账号或设备上的聊天记录。</footer></main>
+<script id="jClip" type="text/plain">bridge-gpt.mp4</script>
+<script id="jPoster" type="text/plain">bridge-gpt.jpg</script>
+<script>
+const el=id=>document.getElementById(id)
+const escapeHTML=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+// Run inside the statistics worker only in the desktop build. Sample short,
+// visible user turns in the existing pass; never store a second full transcript.
+function makeCinemaSamples(){
+  const buckets=new WeakMap()
+  return {
+    record(scope,day,ts,str,title){
+      if(!str||str.length<3||str.length>1200)return
+      const text=str.trim().slice(0,180)
+      const blocked=s=>/[@＠<>]|https?:|www\.|(?:[0-9][ \d().+-]*){7}|[\da-z_-]{24}|(?:sk|ghp|ghs|gho|xoxb)[_-][a-z0-9_-]+|password|secret|bearer|api[ _-]?key|token|pwd|密码|口令|密钥|私钥|验证码|身份证|银行卡|家庭住址|地址[：:]|电话[：:]|手机号|联系方式|微信号|学号|病历|诊断书|住在|我叫|姓名[：:]|[路街巷]\d+号|\/(?:Users|home)\/|[a-z]:\\/i.test(s.normalize('NFKC'))
+      if(blocked(str))return
+      const topic=title&&!blocked(title)?title.trim().slice(0,44):''
+      if(!text||/@|https?:|\d[\d -]{8}\d|口令|密钥|密码|验证码|\b(?:bearer|password|token=|sk-)/i.test(text))return
+      let state=buckets.get(scope)
+      if(!state){state={count:0,seed:73,entries:[]};buckets.set(scope,state)}
+      // Deterministic reservoir with bounded memory, even for very active years.
+      state.seed=(Math.imul(1664525,state.seed)+1013904223)>>>0
+      const n=++state.count,slot=n<=600?n-1:Math.floor(state.seed/4294967296*n)
+      if(slot<600)state.entries[slot]={ts,date:new Date(day*86400000).toISOString().slice(0,10),text,topic}
+    },
+    finish(scope){
+      const entries=buckets.get(scope)?.entries||[]
+      scope.cinemaRows=entries.sort((a,b)=>a.ts-b.ts).map(({date,text,topic})=>({date,text,topic}))
+      buckets.delete(scope)
+    }
+  }
+}
+
+// Local hints only. The caller has already filtered role, date, branch and duplicate chats.
+// Each rule requires an object AND a nearby action, not merely a subject-area keyword.
+function makeSkillSignals(){
+  const states=new WeakMap()
+  const rules=[
+    ['画面构思',2,/照片|摄影|镜头|光圈|画面|取景|构图|拍摄|\b(?:photos?|portraits?|shots?|lens|composition|aperture)\b/i,
+      /怎么拍|拍出|拍下|拍了|拍一|拍什么|对焦|曝光|布光|怎么构图|拍摄角度|取景|光影|调色|光圈原理|\b(?:shoot|shot|took|frame|compose|capture|focus|photographed|lighting)\b/i,
+      '从拍什么到怎样取景，记录里出现了对画面的具体设想。','拍同一个场景时，分别留一张全景和一个局部，再选更能讲出故事的那张。'],
+    ['版面设计',2,/排版|版面|配色|布局|海报|图标|封面|字[体号]|界面|幻灯片|\b(?:poster|typeface|font|layout|typography|slides?|palette)\b/i,
+      /调整|放大|缩小|[大小]一点|改[成了过]|留白|对齐|层次|对比度|什么好|换成|设计|重新排|怎么[排配选]|\b(?:design|designed|choose|adjust|adjusted|resize|contrast|align|rearrange|increase|larger)\b/i,
+      '这些对话讨论了怎样借字号、颜色或位置安排阅读顺序。','把版面缩到手机屏幕大小，记录最先看到的三处，再核对它们是不是重点。'],
+    ['叙事编排',3,/故事|摄影集|照片|相册|章节|作品集|分镜|镜头|段落|\b(?:story|chapters?|scenes?|album|paragraphs?|portfolio)\b/i,
+      /顺序|并排|先后|放在最后|衔接|转场|串起来|倒叙|重排|收尾|作结|\b(?:sequence|reorder|reordered|pacing|flow|transition|interleave|arrange|arranged)\b/i,
+      '几段材料如何衔接、先讲什么、最后留下什么，是这里的线索。','把三段材料各写成一句话，交换开头和结尾，再读一遍看意思变了多少。'],
+    ['文字编辑',2,/文章|稿子|文案|措辞|原文|邮件|开场白|标题|句子|段落|摘要|论文|寄语|\b(?:email|draft|paragraph|copy|essay|abstract|title|headline|sentence|article)\b/i,
+      /修订|修改|校对|润色|改[了写一成过]|调整|精简|删[去掉减]|写[一了篇封]|重写|起草|想个|压缩|改错|\b(?:drafted|write|wrote|edit|edited|rewrite|rewrote|revise|revised|condense|proofread|refine|polish|shorten)\b/i,
+      '在原有意思和新的表达之间取舍，是文字编辑的一部分。','改稿前写下读者最需要记住的一句话，再检查每个段落是否帮助读者理解它。'],
+    ['汇报组织',2,/汇报|述职|提案|演讲|答辩|报告|周报|幻灯片|\b(?:presentation|pitch|report|slides?|talk|ppt)\b/i,
+      /逻辑|提纲|结构|开头|复盘|梳理|提炼|大纲|重点|顺序|精简|组织|\b(?:outline|structure|organize|organised|organized|summarize|prioritize|rehearse|rehearsed)\b/i,
+      '汇报里怎样组织论点和证据，是这组对话关心的事。','先写听众需要做的决定，再用一条结论、一个依据和一个限制说明理由。'],
+    ['资料核验',3,/文献|出处|引用|论文|数据来源|参考资料|原始资料|原文|期刊|资料来源|\b(?:sources?|references?|citation[s]?|paper[s]?|doi|bibliography)\b/i,
+      /检索|查[找证到过了]|核[对实查验]|验证|考证|真伪|追溯|比对|是否真实|\b(?:verify|verified|validate|validated|fact-check|check|checked|cross-check|trace|search|searched|look up)\b/i,
+      '这里问到一段说法能否在资料里找到直接依据。','引用之前，把论点、原文位置、适用条件并排记下，确认来源支持这句话。'],
+    ['原理推演',2,/公式|物理|定理|函数|方程|数学|电路|力学|几何|结论|\b(?:theorem|mechanism|formula|equation|physics|calculus|circuit)\b/i,
+      /推导|求证|证明|解释|为什么|怎么理解|原理|验算|如何算|求解|\b(?:derive|derived|prove|proved|explain|why|solve|solved|reasoning)\b/i,
+      '公式或结论背后的推导步骤，是这组记录的共同线索。','从已知条件写起，每次只推进一步，最后代入一个简单例子验算。'],
+    ['实验分析',3,/实验|变量|样本|观测|测量|误差|\b(?:data|experiment[s]?|measurement[s]?|samples?|variables?)\b/i,
+      /控制|对照|假设|拟合|回归|检验|归因|复测|分析|统计|设计|测了|\b(?:measured|analyze|analysed|analyzed|hypothesis|control|regression|fit|test|tested|design)\b/i,
+      '这些提问涉及怎样设计对照或用数据检验一个判断。','下一次先记录预期结果和可能的干扰因素，再把测量结果与预期并排比较。'],
+    ['学习规划',1,/学习|自学|复习|备考|课程|\b(?:learn|learning|study|exam|courses?)\b/i,
+      /计划|推荐|路线|安排|时间表|分阶段|从哪.{0,4}开始|入门|\b(?:plan|schedule|roadmap|path|recommend|organize|designed|planned)\b/i,
+      '这组发言把学习目标和起点、顺序或时间安排联系在了一起。','下次挑一件学完后能独立完成的小事，用它反推第一周的学习任务。'],
+    ['脚本处理',2,/脚本|自动化|程序|\b(?:python|javascript|typescript|sql|bash|scripts?)\b/i,
+      /整理|批量|自动[处生化]|解析|清洗|爬取|重命名|筛选|合并|提取|转换|导出|统计|排序|\b(?:automate|automated|convert|converted|parse|parsed|sort|sorted|organize|organized|extract|rename|renamed|merge|batch|filter|export)\b/i,
+      '这些对话考虑用一段程序完成重复的数据处理。','先用三个样本写清输入和预期输出，试跑通过后再处理整批文件。'],
+    ['代码调试',3,/代码|脚本|程序|运行|函数|接口|网页|前端|后端|数据库|\b(?:python|javascript|typescript|java|api|server|app|scripts?|function|code|sql|tests?)\b/i,
+      /调试|修复|定位|排查|崩溃|异常|报错|错误|复现|测试失败|跑不通|\b(?:fix|fixed|debug|debugged|error|traceback|exception|failing|fails?|failed|crash|crashed|bug|reproduce)\b/i,
+      '问题出现在哪里、如何定位原因，是这组调试线索的重点。','遇到报错时，先保留能复现的最小输入，再一次只改一个地方验证。'],
+    ['方案取舍',2,/方案|版本|选项|路线|做法|机会|产品|\b(?:options?|approaches|plans?|proposals?|versions?|alternatives?)\b/i,
+      /优缺点|利弊|差别|比较|权衡|取舍|对比|更适合|怎么选|选[了哪]|决定用|\b(?:choose|chose|weigh|compare|compared|preferred|trade-offs?|pros and cons|decide|decided)\b/i,
+      '多种做法放在一起时，你谈到了差异或选择依据。','先定下一条不可妥协的条件，再用同一组标准逐项比较候选方案。'],
+    ['拆解计划',2,/项目|任务|进度|需求|目标|活动|工作|\b(?:project|tasks?|goals?|workshop|event|requirements?)\b/i,
+      /拆[分解]|排期|优先级|分工|阶段|里程碑|推进|行动清单|排进度|\b(?:break down|broke down|milestones?|prioritize|prioritized|split|schedule|scheduled|phases?|delegate|delegated)\b/i,
+      '这些对话把一个目标拆成了顺序、分工或进度方面的问题。','列出最小交付物，再给它标出负责人、截止日和验收条件。'],
+    ['跨语表达',1,/英文|英语|法语|日语|西班牙语|中文|译文|双语|德语|韩语|这句话|\b(?:english|chinese|french|japanese|spanish|korean|german|paragraph|sentence)\b/i,
+      /翻译|译成|译为|怎么说|怎么表达|改成|转成|校译|\b(?:translate|translated|translation|say in|render into)\b/i,
+      '这组记录涉及同一层意思在不同语言中的表达。','翻译前写下给谁看、用在什么场景，再用自己的话把译文复述回来。'],
+    ['路线规划',1,/徒步|自驾|旅行|行程|旅游|游玩|出行|\b(?:travel|trip|hike|hiking|itinerary|tour)\b/i,
+      /路线|攻略|规划|设计|安排|换乘|怎么走|\b(?:route|plan|planned|design|organize|organized|schedule)\b/i,
+      '这组对话在讨论怎样把目的地串成一条能走的路线。','先标出必须按时抵达的地点，给路程预留缓冲，再安排沿途的停留。'],
+    ['餐食安排',1,/晚餐|午饭|早餐|晚饭|食谱|菜单|食材|备餐|\b(?:dinner|meal[s]?|breakfast|lunch|recipes?|menu)\b/i,
+      /搭配|安排|推荐|怎么做|做了|计划|几人份|[一二两三四五六]人份|\b(?:plan|planned|recommend|prep|prepared|cook|cooked|make|made)\b/i,
+      '记录中有关于选菜、准备食材或搭配餐食的提问。','先列出手边的食材和可用时间，再选一道能和下一餐共用材料的菜。']
+  ]
+
+  // Remove attributed and copied phrases from matching, preserving the original offsets.
+  const quoted=/“[^”\n]*”|「[^」\n]*」|‘[^’\n]*’|"[^"\n]*"|`[^`\n]*`/g
+  const copied=/扮演|以下是.{0,8}(?:材料|文本|原文|示例)|[他她][说写]|举例来说|比如说|假设[我你他她]|假如|翻译.{0,8}[:：]|\b(?:roleplay|pretend|he said|she said|for example|imagine|translate.{0,10}:)/i
+  const secret=/(?:密码|口令|密钥|api[_ -]?key|password|access[_ -]?token)\s*[:：=]|sk-[a-z0-9_-]{12}|[\w.+-]@[\w.-]|\d{11}|[\u202a-\u202e\u2066-\u2069]/i
+  // "Practice" needs a first-person account of a concrete attempt. Asking repeatedly
+  // is still exploration. Neither tag claims proficiency or verifies a result.
+  const tried=/(?:^|[，,。！!?？\s])(?:今年|去年|之前|上周|上个月|刚才|当时|后来|这次|今天|昨天)?我(?:自己|又|已经|曾经|刚刚?|后来|还|也|先|重新|今天|昨天){0,3}(?:(?:用|把|将|对|按|在)[^，。！？,!?]{0,22})?(?:[改写做选拍画编译读调试查测跑练排删比算]|修改|整理|设计|录制|调整|计划|验证|比较|修复|推导|分析|核对|规划|尝试|翻译|重写|拆分|完成|检查|测试|测试过|推演|拍摄|运行|拍下)(?:完|好|过|下|成|出|通)?(?:了|过)|\bI(?:['’]ve| have)?(?: already| just| recently)? (?:tried|made|used|edited|rewrote|wrote|tested|verified|compiled|debugged|fixed|designed|planned|prepared|cooked|translated|measured|took|chose|analyzed|organised|organized|revised|built|ran|checked|compared|solved|derived|proved|reordered|changed|split|broke down)\b/i
+  const tentative=/如果|假如|要是|还没|并未|没有|打算|我想|计划要|将要|请你|帮我|我让|我请|我没|我不|\b(?:if|suppose|assuming|haven't|have not|didn't|did not|would|might)\b/i
+  const chronological=(a,b)=>a.ts-b.ts||a.chat-b.chat
+  function excerpt(original,at,end){
+    // Work in UTF-16 offsets to keep the exact contiguous input, including newlines.
+    let start=Math.max(0,Math.min(original.length-150,Math.floor((at+end-150)/2)))
+    if(/[\uDC00-\uDFFF]/.test(original[start]))start++
+    let stop=Math.min(original.length,start+150)
+    if(/[\uD800-\uDBFF]/.test(original[stop-1]))stop--
+    return original.slice(start,stop)
+  }
+  function message(b,c,day,ts,str){
+    if(!str||str.length<4||!Number.isFinite(ts)||!Number.isInteger(day))return
+    // A bounded opening keeps pasted source files and prompt transcripts out of the tree.
+    const text=str.slice(0,1500).split(/```|(?:^|\n)\s*(?:>|system:|assistant:|user:)/i,1)[0]
+    if(!text||secret.test(text))return
+    const plain=text.replace(quoted,m=>' '.repeat(m.length))
+    const chat=b.chats+1
+    let state=states.get(b)
+    if(!state){state=new Map();states.set(b,state)}
+    for(const rule of rules){
+      const [name,,object,action]=rule
+      const subject=object.exec(plain)
+      if(!subject)continue
+      const begin=Math.max(0,subject.index-65)
+      const near=plain.slice(begin,subject.index+subject[0].length+65)
+      const cue=action.exec(near)
+      if(!cue)continue
+      if(begin+cue.index===subject.index&&cue[0]===subject[0])continue
+      const at=Math.min(subject.index,begin+cue.index)
+      const end=Math.max(subject.index+subject[0].length,begin+cue.index+cue[0].length)
+      if(/[。！？!?\n]|\.\s/.test(plain.slice(at,end)))continue
+      const lead=plain.slice(Math.max(0,at-48),end)
+      if(copied.test(lead))continue
+      const pos=begin+cue.index
+      const clause=plain.slice(Math.max(0,pos-44),pos).split(/[。！？!?\n，,]|\.\s/).at(-1)+
+        plain.slice(pos,pos+32).split(/[。！？!?\n，,]|\.\s/,1)[0]
+      const did=tried.test(clause)&&!tentative.test(clause)
+      const ref={day,chat,ts,did,excerpt:excerpt(text,at,end)}
+      const item=state.get(name)||{rule,days:new Set(),count:0,chats:0}
+      item.days.add(day)
+      item.count++
+      if(item.lastChat!==chat){item.chats++;item.lastChat=chat}
+      if(!item.first||chronological(ref,item.first)<0)item.first=ref
+      if(!item.last||chronological(ref,item.last)>=0)item.last=ref
+      const quality=(did?200:0)+Math.min(ref.excerpt.length,85)
+      if(!item.best||quality>item.quality){item.best=ref;item.quality=quality}
+      state.set(name,item)
+    }
+  }
+  function finish(b){
+    const state=states.get(b)||new Map()
+    states.delete(b)
+    // Dates and thread coverage outweigh rapid repeats within a single thread.
+    const score=s=>2*Math.log2(s.days.size+1)+Math.log2(s.chats+1)+
+      .2*Math.log2(s.count+1)+s.rule[1]+(s.best.did?4:0)
+    b.practice=[...state.values()].sort((a,b)=>score(b)-score(a)).slice(0,6).map(s=>{
+      const [name,,,,detail,reuse]=s.rule
+      const refs=[s.first,s.best,s.last].sort(chronological)
+        .filter((r,i,a)=>a.findIndex(v=>r.chat===v.chat&&r.day===v.day&&r.excerpt===v.excerpt)===i)
+        .map(({day,chat,excerpt})=>({date:new Date(day*86400000).toISOString().slice(0,10),chat,role:'user',excerpt}))
+      return {name,kind:s.best.did?'练习':'探索',detail,reuse,refs,count:s.count,days:s.days.size,chats:s.chats}
+    })
+  }
+  return {message,finish}
+}
+
+// Extra observations use the same filtered message stream as the main report.
+// Retain short excerpts and aggregates only. All maps are discarded at finish.
+function makeKeepsakes(clean) {
+  const cinema=typeof makeCinemaSamples==='function'?makeCinemaSamples():null
+  const phrases = new WeakMap()
+  const signals=typeof makeSkillSignals==='function'?makeSkillSignals():null
+  const fmt = n=>n.toLocaleString('en-US')
+  function message(b,c,p,day,ts,str,len,styles,hits) {
+    signals?.message(b,c,day,ts,str)
+    cinema?.record(b,day,ts,str,c.title)
+    if(str&&str.length<=200){
+      const words=str.replace(/“[^”]*”|「[^」]*」|"[^"]*"/g,' ').trim()
+      const matches=[/(?:谢谢|多谢|感谢|辛苦了|\bthanks?\b|thank you)/i,/(?:修改|调整|再具体|再改|重写|换一个|\brevise\b|more detail)/i,/(?:核实|核对|依据|出处|证据|为什么|原理|\b(?:why|verify|source)\b)/i]
+      const candidates=b.echoes||=matches.map(()=>({count:0}))
+      matches.forEach((pattern,i)=>{
+        if(!pattern.test(words))return
+        const v=candidates[i]
+        v.count++
+        if(!v.ts||ts<v.ts){v.ts=ts;v.text=str}
+      })
+    }
+    const stamp=new Date(day*86400000)
+    const label=b.year?stamp.getUTCMonth()+1:stamp.getUTCFullYear()
+    const frames=b.frames||={}
+    const frame=frames[label]||={label,total:0,days:0,tags:b.topics.map(()=>0)}
+    frame.total++
+    if(b.calendar[day]===1)frame.days++
+    for(const i of hits)frame.tags[i]++
+    if(str && (!frame.first || ts<frame.first.ts))frame.first={ts,text:clean(str,120)}
+    if(str && (!frame.last || ts>=frame.last.ts))frame.last={ts,text:clean(str,120)}
+    if(str && (!c.memory || ts<c.memory.ts))c.memory={ts,text:clean(str,160),title:c.title}
+    if (!b.longText || b.longText.len<len) b.longText={len,ts,text:clean(str,168)}
+    if (!c.dates) c.dates=new Map()
+    const record=c.dates.get(day)
+    if(!record) {
+      const part={ts,text:clean(str,100)}
+      c.dates.set(day,{first:part,last:part})
+    } else {
+      if(ts<record.first.ts)record.first={ts,text:clean(str,100)}
+      if(ts>=record.last.ts)record.last={ts,text:clean(str,100)}
+    }
+    if(!p.habits) p.habits=b.styles.map(()=>({n:0}))
+    for(const i of styles){
+      const h=p.habits[i]
+      h.n++
+      if(!h.text||ts<h.ts){h.ts=ts;h.text=clean(str,110)}
+    }
+    if(len<2||len>28||str.length>120||/[\n\r]|https?:|@/i.test(str))return
+    const key=clean(str,120).normalize('NFKC').toLowerCase().replace(/\s+/g,' ').replace(/[.。,，!！?？…~～]+$/u,'').trim()
+    if(!/\p{L}/u.test(key)||[...key].length<2)return
+    if(!phrases.has(b))phrases.set(b,new Map())
+    const store=phrases.get(b)
+    const x=store.get(key)||{count:0,chats:0,phrase:clean(str,80),from:ts,to:ts}
+    x.count++
+    if(x.lastChat!==b.chats) {x.chats++;x.lastChat=b.chats}
+    x.from=Math.min(x.from,ts)
+    x.to=Math.max(x.to,ts)
+    store.set(key,x)
+  }
+  function thread(b,c){
+    const groups=b.depths||=Array.from({length:4},()=>({chats:0,messages:0}))
+    const group=groups[c.count===1?0:c.count<6?1:c.count<20?2:3]
+    group.chats++
+    group.messages+=c.count
+    // Keep one opening per sampled conversation, with equal inclusion probability.
+    if(c.memory){
+      const cards=b.cards||=[]
+      b.eligible=(b.eligible||0)+1
+      const slot=cards.length<36?cards.length:Math.floor(Math.random()*b.eligible)
+      if(slot<36)cards[slot]=c.memory
+    }
+    if(c.dates.size<2)return
+    const ordered=[...c.dates.keys()].sort((a,b)=>a-b)
+    for(let i=1;i<ordered.length;i++){
+      const gap=ordered[i]-ordered[i-1]
+      if(gap>=7&&(!b.returned||gap>b.returned.gap)){
+        b.returned={gap,title:c.title,before:c.dates.get(ordered[i-1]).last,after:c.dates.get(ordered[i]).first}
+      }
+    }
+  }
+  function term(entry,c){
+    const d=new Date(c.from), month=d.getFullYear()*12+d.getMonth()
+    if(!entry.months) entry.months=new Set()
+    entry.months.add(month)
+    const ref={ts:c.from,title:c.title,text:c.opening}
+    if(!entry.first||c.from<entry.first.ts)entry.first=ref
+    if(!entry.last||c.from>entry.last.ts)entry.last=ref
+  }
+  function finish(b){
+    signals?.finish(b)
+    cinema?.finish(b)
+    b.practice||=[]
+    b.echoes||=[]
+    b.cards||=[]
+    b.cards=Array.from(new Map(b.cards.map(card=>[card.text,card])).values())
+    b.weekly=Array(7).fill(0)
+    let run=0,runTotal=0
+    for(const [day,count] of Object.entries(b.calendar)){
+      const n=Number(day)
+      b.weekly[(n+3)%7]+=count
+      if(!b.calendar[n-1]){run=0;runTotal=0}
+      run++
+      runTotal+=count
+      if(run===b.streak&&run>1){
+        const interval=b.longRun||={from:n-run+1,to:n,count:runTotal,ties:0}
+        interval.ties++
+      }
+    }
+    b.frames=Object.values(b.frames).map(({tags,...frame})=>{
+      const hits=Math.max(...tags)
+      return {...frame,topic:hits?b.topics[tags.indexOf(hits)].name:'',hits}
+    })
+    b.phrases=[...(phrases.get(b)?.values()||[])].filter(x=>x.count>=3&&x.chats>=2)
+      .sort((a,b)=>b.count-a.count||b.chats-a.chats||a.from-b.from).slice(0,3)
+    for(const [word,e] of b.terms){
+      const k=e.months.size, best=b.recurring
+      if(k<2||e.n<3)continue
+      if(!best || k>best.months || (k===best.months && e.n>best.count))
+        b.recurring={word,months:k,count:e.n,first:e.first,last:e.last}
+    }
+    const periods=Object.values(b.periods), a=periods[0], z=periods.at(-1)
+    if(a!==z && a.count>=5 && z.count>=5){
+      const describe=(p,i)=>({
+        label:b.year?'第'+p.label+'季度':p.label+' 年',
+        total:p.count, ...p.habits[i], rate:Math.round(1000*p.habits[i].n/p.count)/10
+      })
+      const diffs=b.styles.map(({name},i)=>{
+        const from=describe(a,i),to=describe(z,i)
+        const delta=Math.round((to.rate-from.rate)*10)/10
+        return {name,from,to,delta}
+      }).filter(d=>d.from.n+d.to.n>=3 && Math.abs(d.delta)>=1)
+      b.shift=diffs.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0]
+    }
+    const lines=[],privateLines=[]
+    const high=b.frames.reduce((a,x)=>x.total>a.total?x:a)
+    if(b.frames.length>1)lines.push(high.label+(b.year?' 月':' 年')+'发言最多'+(b.frames.filter(f=>f.total===high.total).length>1?'（并列）':'')+'，共 '+fmt(high.total)+' 条，活跃 '+fmt(high.days)+' 天。')
+    if(b.depths[0].chats<b.chats)lines.push('在 '+fmt(b.chats-b.depths[0].chats)+' 段对话里，你说了不止一句。')
+    if(b.chars)lines.push('共输入 '+fmt(b.chars)+' 个非空白字符，最长一条有 '+fmt(b.longText.len)+' 个字符。')
+    const f=b.phrases[0],r=b.recurring,s=b.shift
+    if(f){
+      lines.push('最常重复的短句出现在 '+fmt(f.chats)+' 段对话中，共发送 '+fmt(f.count)+' 次。')
+      privateLines.push('我的常用短句　'+b.phrases.map(x=>'「'+x.phrase+'」'+fmt(x.count)+' 次').join('、'))
+    }
+    if(r){
+      lines.push('有一个词在 '+r.months+' 个月的对话标题或开场中出现，共涉及 '+fmt(r.count)+' 段对话。')
+      privateLines.push('反复出现的词　「'+r.word+'」　从「'+r.first.title+'」到「'+r.last.title+'」')
+    }
+    if(s)lines.push('含「'+s.name+'」相关表达的消息占比从'+s.from.label+'的 '+s.from.rate+'% 变为'+s.to.label+'的 '+s.to.rate+'%。按关键词匹配，仅反映用词变化。')
+    if(b.returned) {
+      lines.push('在同一段对话中，两次相邻发言日期相隔最久达 '+fmt(b.returned.gap)+' 天。')
+      privateLines.push('再次打开的对话　'+b.returned.title+'\n'+b.returned.before.text+'\n'+b.returned.after.text)
+    }
+    b.notes={lines,privateLines}
+  }
+  return {message,thread,term,finish}
+}
+
+// Synthetic follow-ups gradually change from asking how things work to revising drafts.
+function sampleFollowup(day,i,n){
+  const starters=['为什么会这样？','能解释一下原理吗？','讲解一下这个例子。','从哪一步开始？']
+  const later=['帮我调整一下顺序。','再具体一点。','把这个版本精简一下。','再具体一点。']
+  const mixed=['再具体一点。','可以换一个例子吗？','我想再试一遍。','有什么其他选择？','列出下一步的计划。']
+  const pool=(day+i+n)%5<2?mixed:day<=90?starters:day>273?later:mixed
+  return pool[(day+3*i+n)%pool.length]
+}
+function addExtraExamples(report,message){
+  const input=(month,day,text)=>message(new Date(2026,month-1,day,18,42),text)
+  report.add({title:'巷口的老照相馆',messages:[
+    input(2,9,'老照相馆快关门了。我拍下了蓝色的招牌，能帮我想个照片标题吗？'),
+    input(10,18,'我又走到那条巷子，照相馆变成了花店。我想把这两张照片并排放在书里。你说，同一扇窗的两张照片，中间要不要加一页空白？'),
+    input(10,18,'再具体一点。')
+  ]})
+  report.add({title:'十二月的照片展',messages:[
+    input(12,17,'今年我拍了许多照片，最喜欢的却是那些没有人的画面。雨天没收的白衬衫，校门口并排放着的两把伞，放学之后空荡荡的篮球场，还有奶奶每天坐的那张椅子。我想给这次展览写一段开场白，让来看照片的人也能想起自己生活里的某个角落。你能帮我找一个合适的开头吗？')
+  ]})
+}
+
+// Shared by the web worker, the example generator and the tests.
+function makeReport() {
+  const rules = [
+    ['编程开发', /编程|代码|脚本|调试|报错|网页|小程序|前端|后端|数据库|服务器|部署|算法|软件开发|\b(python|javascript|html|css|react|vue|typescript|sql|debug|code|api|github|rust|java)\b/i],
+    ['写作表达', /写作|文章|写一|写个|文案|故事|小说|润色|措辞|改写|缩写|标题|剧本|作文|演讲稿|读后感|邮件|散文|撰写|\b(write|writing|rewrite|essay|poem|email|copywriting)\b/i],
+    ['学术研究', /研究|科研|论文|实验|文献|引用|期刊|综述|开题|数据分析|统计学|假设检验|学术|答辩|\b(research|thesis|experiment|citation|paper|literature)\b/i],
+    ['生活日常', /晚饭|早餐|午饭|晚餐|做饭|食谱|菜谱|烤箱|烘焙|做菜|健身|跑步|穿搭|宠物|养猫|日常|咖啡|买菜|家常|收纳|运动计划|\b(dinner|recipe|cooking|running|workout|breakfast)\b/i],
+    ['学习解惑', /考试|复习|备考|解题|学习|讲解|教我|课程|教学|推导|公式|原理|知识点|数学|物理|化学|生物学|定理|作业|教材|\b(exam|study|physics|math|homework|lesson|learn)\b/i],
+    ['语言翻译', /翻译|英语|英文|日语|法语|西班牙语|单词|口语|语法|雅思|托福|德语|双语|\b(translate|translation|english|ielts|toefl|grammar)\b/i],
+    ['设计创作', /设计|颜色|配色|画风|配图|海报|插画|绘画|构图|图片|生成图|画一|摄影|排版|字体|镜头|剪辑|视频|动画|分镜|音乐|曲谱|\b(logo|illustration|design|poster|image|video|photo|animation)\b/i],
+    ['工作规划', /工作|项目|会议|周报|简历|招聘|面试|实习|求职|产品经理|汇报|商业|运营|创业|职场|客户|策划|绩效|企划|\b(ppt|meeting|interview|career|resume|business|project)\b/i],
+    ['旅行探索', /旅行|旅游|攻略|徒步|爬山|景点|机票|行程|景区|自驾|酒店|民宿|出游|露营|高铁|签证|\b(travel|trip|itinerary|hotel|flight|hike)\b/i]
+  ]
+  const intents = [
+    ['追问原理', /为什么|为何|原理|原因|解释|怎么理解|怎么回事|推导|讲解|如何理解|\b(why|explain)\b/i, '追根究底的人', '你常常想弄清一个答案是怎么来的。'],
+    ['打磨细节', /再改|改一|调整|大一点|再给|再来|继续|重写|完善|优化|更好|修改|润色|换一个|详细一点|具体一点|精简|重新|\b(revise|improve|again|rewrite)\b/i, '细节打磨师', '拿到第一版后，你还会继续推敲细节。'],
+    ['动手创作', /做一|生成|写一|帮我写|设计|创作|制作|实现|画一|搭建|开发|\b(create|build|make|write|design)\b/i, '创意实践家', '你喜欢把一个想法变成能拿在手里的作品。'],
+    ['比较选择', /区别|比较|对比|选择|哪个好|哪一个|推荐|怎么样|合适|优缺点|\b(compare|recommend|choose|better)\b/i, '选择研究员', '你喜欢把几种可能摆在一起，慢慢找到适合自己的那一个。'],
+    ['梳理计划', /梳理|归纳|计划|列出|整理|分析|总结|规划|安排|步骤|清单|方案|\b(plan|summarize|organize|outline)\b/i, '计划整理师', '你常把复杂的事情拆成一件件可以动手的小事。']
+  ]
+  const buckets = new Map(), seen = new Set()
+  let observed = 0, noTime = 0, fallback = 0
+  function scope(key) {
+    if (!buckets.has(key)) buckets.set(key, {
+      year:key, total:0, chats:0, chars:0, replies:0, nights:0, days:0, streak:0,
+      first:null, last:null, longest:null, peak:null, matched:0, calendar:{}, periods:{},
+      hours:Array(24).fill(0), topics:rules.map(([name]) => ({name,count:0,chats:0})),
+      styles:intents.map(([name,,title,line]) => ({name,title,line,count:0})), terms:new Map()
+    })
+    return buckets.get(key)
+  }
+  const clean = (s, n) => String(s || '').replace(/[\s\u0000-\u001f\u202a-\u202e\u2066-\u2069]+/gu, ' ').trim().slice(0,n)
+  const extra = typeof makeKeepsakes==='function' ? makeKeepsakes(clean) : null
+  function stamp(value) {
+    if (value == null || value === '') return NaN
+    const num = Number(value)
+    return isFinite(num) ? num * (num < 1e11 ? 1000 : 1) : Date.parse(value)
+  }
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh',{granularity:'word'}) : null
+  const stop = new Set('帮我 可以 一个 一条 安排 两个 一张 这篇 这句 一次 一下 什么 怎么 如何 哪些 为什么 我们 需要 关于 自己 这个 一些 再给 那个 自己 帮助 聊天 新建 对话 直接 分别 问题 以及 还是 给我 这样 这段 能不能 然后 是否 现在 继续 还有 这些 进行 没有 更好 详细 根据 整理 方法 方案 建议 分析 生成 你好 具体 下面 基于 想要 比较 设计 思路 优化 写作 总结 介绍 解释 注意 修改 推荐 使用 制作 要求 真的 一份 知道 内容 图片 指南 选择 了解 最好 通过 示例 写一 这里 作为 如果 应该 回答 可能 时候 相关 比如 其中 提供 这张 帮忙 为什么 不要 让我 看看 你的 我的 请问 请你 怎样 想问 这是 这么 之后 帮你 出来 完成 解决 这种 因为 但是 方向 包括 方式 不是 文件 说明 简单 可以吗 进一步 解析 今天 例子 chat new gpt chatgpt the what how and that for please could would this can you help make with your about write give why from into'.split(' '))
+  function terms(text) {
+    const s = text.toLowerCase().replace(/https?:\/\/\S+|\S+@\S+/g, ' ')
+    const words = segmenter ? Array.from(segmenter.segment(s), x => x.segment) : s.match(/[\p{L}]{2,14}/gu) || []
+    return new Set(words.filter(w => /^(?:[\p{L}]{2,14})$/u.test(w) && !stop.has(w) && !/^(?:一下|帮我|一个|能否|可以)/.test(w)))
+  }
+  function add(chat) {
+    if (!chat || typeof chat !== 'object') return
+    const tree = chat.mapping
+    if ((!tree || typeof tree !== 'object') && !Array.isArray(chat.messages)) return
+    observed++
+    const id = chat.conversation_id || chat.id
+    if (id && seen.has(id)) return
+    if (id) seen.add(id)
+    let msgs
+    // A tree contains abandoned edits. Count the selected branch when available.
+    if (tree && chat.current_node && Object.hasOwn(tree, chat.current_node)) {
+      let key = chat.current_node
+      const visited = new Set()
+      msgs = []
+      while (key && Object.hasOwn(tree,key) && !visited.has(key)) {
+        visited.add(key)
+        const node = tree[key]
+        if (node?.message) msgs.push(node.message)
+        key = node?.parent
+      }
+      msgs.reverse()
+    } else {
+      if (tree) fallback++
+      msgs = tree ? Object.values(tree).map(node => node?.message) : chat.messages
+    }
+    const local = new Map(), title = clean(chat.title, 80)
+    for (const msg of msgs) {
+      const role = msg?.author?.role ?? msg?.role
+      if (!['user','assistant'].includes(role) || msg.metadata?.is_visually_hidden_from_conversation ||
+          ['user_editable_context','model_editable_context','thoughts','reasoning_recap'].includes(msg.content?.content_type) ||
+          (role === 'assistant' && msg.content?.content_type === 'code') || (role === 'assistant' && msg.recipient && msg.recipient !== 'all')) continue
+      const ts = stamp(msg.create_time ?? msg.timestamp ?? msg.created_at)
+      const d = new Date(ts), year = d.getFullYear()
+      if (!Number.isFinite(ts) || !(year >= 1970 && year <= 2100)) { noTime++; continue }
+      const raw = msg.content
+      const parts = Array.isArray(raw?.parts) ? raw.parts : Array.isArray(raw) ? raw : [raw]
+      const str = parts.map(p => typeof p === 'string' ? p : typeof p?.text === 'string' ? p.text : '').join(' ').trim()
+      const month = d.getMonth(), hour = d.getHours(), day = Date.UTC(year,month,d.getDate())/86400000
+      const hits = [], styles = []
+      let len=0
+      if (role === 'user') {
+        rules.forEach(([,pattern],i) => { if (pattern.test(str)) hits.push(i) })
+        intents.forEach(([,pattern],i) => { if (pattern.test(str)) styles.push(i) })
+        for (const ch of str) if (!/\s/u.test(ch)) len++
+      }
+      for (const key of [0,year]) {
+        const b = scope(key)
+        if (!local.has(key)) local.set(key,{count:0,from:Infinity,to:-Infinity,active:new Set(),tags:new Set(),opening:'',closing:'',reply:'',title})
+        const c = local.get(key)
+        if (role === 'assistant') {
+          b.replies++
+          if (str && c.count) c.reply = clean(str,160)
+          continue
+        }
+        if (ts < c.from || !c.opening) c.opening = clean(str,140)
+        if (ts >= c.to) c.closing = clean(str,140)
+        c.count++
+        c.active.add(day)
+        c.from = Math.min(c.from,ts)
+        c.to = Math.max(c.to,ts)
+        b.total++
+        b.chars+=len
+        b.calendar[day]=(b.calendar[day] || 0)+1
+        b.hours[hour]++
+        if (hour < 5) b.nights++
+        const label = key ? Math.floor(month/3)+1 : year
+        const p = b.periods[label] ||= {label, count:0, tags:rules.map(()=>0), sample:null}
+        p.count++
+        extra?.message(b,c,p,day,ts,str,len,styles,hits)
+        if (hits.length) b.matched++
+        for (const i of hits) { b.topics[i].count++; c.tags.add(i); p.tags[i]++ }
+        for (const i of styles) b.styles[i].count++
+        if (!b.first || ts < b.first.ts) b.first = {ts,text:clean(str,140)}
+        if (!b.last || ts >= b.last.ts) b.last = {ts,text:clean(str,140)}
+      }
+    }
+    for (const [key,c] of local) {
+      if (!c.count) continue
+      const b=scope(key)
+      b.chats++
+      extra?.thread(b,c)
+      for (const i of c.tags) {
+        const topic=b.topics[i]
+        topic.chats++
+        if (!topic.example || topic.example.count<c.count) topic.example={count:c.count,title:c.title,opening:c.opening,from:c.from}
+      }
+      for (const w of terms(c.title+' '+c.opening.slice(0,70))) {
+        if (!b.terms.has(w) && b.terms.size>=80000) continue
+        const prev=b.terms.get(w)||{n:0,from:c.from,to:c.from}
+        prev.n++
+        extra?.term(prev,c)
+        prev.from=Math.min(c.from,prev.from)
+        prev.to=Math.max(c.from,prev.to)
+        b.terms.set(w,prev)
+      }
+      const summary = {title:c.title,opening:c.opening,closing:c.closing,reply:c.reply,
+        count:c.count,from:c.from,to:c.to,days:c.active.size}
+      if (!b.longest || c.count > b.longest.count) b.longest = summary
+      const d = new Date(c.from)
+      const p = b.periods[key ? Math.floor(d.getMonth()/3)+1 : d.getFullYear()]
+      if (!p.sample || c.count > p.sample.count) p.sample = summary
+    }
+  }
+  function finish() {
+    if (!observed) throw Error('没有识别出对话。请选择 ChatGPT 的原始导出包或 conversations 开头的 JSON 文件。')
+    if (!buckets.get(0)?.total) throw Error('没有找到带日期的用户消息，请检查导出内容。')
+    const reports = {}
+    for (const [key,b] of buckets) {
+      if (!b.total) continue
+      let streak = 0, lastDay = null
+      for (const [index,count] of Object.entries(b.calendar)) {
+        const day=Number(index)
+        streak = day === lastDay+1 ? streak+1 : 1
+        b.streak=Math.max(b.streak,streak)
+        lastDay=day
+        b.days++
+        if (!b.peak || count > b.peak.count) b.peak={day,count}
+      }
+      extra?.finish(b)
+      b.periods = Object.values(b.periods).map(p => {
+        const top = Math.max(...p.tags), i = p.tags.indexOf(top)
+        return {label:key ? '第'+p.label+'季度' : p.label+' 年',count:p.count,topic:top ? rules[i][0] : '',hits:top,sample:p.sample}
+      })
+      b.topics=b.topics.filter(t=>t.count).sort((a,b)=>b.count-a.count)
+      b.styles=b.styles.filter(t=>t.count).sort((a,b)=>b.count-a.count)
+      b.terms=Array.from(b.terms).filter(([,v])=>v.n>=2).sort((a,b)=>b[1].n-a[1].n).slice(0,8).map(([w,v])=>[w,v.n,v.from,v.to])
+      reports[key]=b
+    }
+    return {reports, noTime, fallback}
+  }
+  return {add,finish}
+}
+function exampleReport(collector=null) {
+  // All messages and dates are synthetic. Count them using the normal importer.
+  const report = collector||makeReport()
+  const prompts = [
+    '怎么用手机拍出有电影感的旅行照片？', '帮我改一下这段展览文案。', '这张海报的字体再大一点。',
+    '想学习天文学，有哪些课程推荐？', '推荐两人份的周日晚餐食谱。', '把这句话翻译成英文。', '规划一条城市徒步路线。',
+    '帮我看看项目汇报的逻辑。', '帮我用 Python 整理照片。', '照片展的配色用什么好？'
+  ]
+  let seed = 7834
+  const rnd = () => ((seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296)
+  const message = (date, content) => ({role:'user', content, create_time:+date / 1000})
+  const past=[
+    ['我的第一堂摄影课','我想学习摄影，能从最简单的光圈原理讲起吗？','可以先把相机想象成一间有窗子的房间。'],
+    ['带上相机去旅行','帮我安排一条沿海旅行的徒步路线。','从第一座灯塔出发，沿海岸线一路向东。'],
+    ['写给远方的故事','帮我润色这篇关于渔村的文章。','试着从那艘清晨回港的渔船写起。']
+  ]
+  for (let y=0;y<3;y++) {
+    const [title,content,reply]=past[y]
+    for (let j=0;j<60+y*45;j++) {
+      const date=new Date(2023+y,0,8+Math.floor(j*350/(60+y*45)),9+(j%13),16)
+      report.add({title:j%5 ? content : title,messages:Array.from({length:2+j%6},(_,i)=>message(+date+180000*i,i%2?'再给我一个例子。':content)).concat({role:'assistant',create_time:(+date+1800000)/1000,content:reply})})
+    }
+  }
+  report.add({title:'第一卷胶片', messages:[message(new Date(2026,0,1,9,12), '我想每周拍一张照片，一年之后把它们做成一本书。第一张拍什么好？')]})
+  for (let day=2;day<=351;day++) {
+    if (rnd() < .29 && (day < 230 || day > 246)) continue
+    const chats = 1 + Math.floor(rnd() * (day > 243 && day < 274 ? 6 : 3))
+    for (let i=0;i<chats;i++) {
+      const hour = [0,8,10,11,14,16,18,20,21,22,22,22,23][Math.floor(rnd()*13)]
+      const p = prompts[Math.floor(rnd()*prompts.length)]
+      const messages = []
+      for (let n=0, len=1+Math.floor(rnd()*9);n<len;n++)
+        messages.push(message(new Date(2026,0,day,hour,Math.floor(rnd()*60)), n%3 ? (typeof sampleFollowup==='function'?sampleFollowup(day,i,n):'可以再给一个例子吗？') : p))
+      report.add({title:p,messages:messages.flatMap(m=>[m,{role:'assistant',content:'我们可以从一个小例子开始。',create_time:m.create_time+10}])})
+    }
+  }
+  const book=[]
+  for (let i=0;i<68;i++) {
+    const time = +new Date(2026,8,3+Math.floor(i/6),20,i%60)
+    book.push(message(time,i===0?'52 个星期，52 张照片。这本摄影集用什么顺序好？':i===67?'把那张空椅子的照片放在最后，你觉得呢？':'帮我调整摄影集的故事顺序。'))
+    book.push({role:'assistant',create_time:(time+20000)/1000,content:i===67?'那张椅子像是留给翻完这本书的人。最后一页可以不放文字。':'不妨试着按照片里的光线来排序。'})
+  }
+  report.add({title:'把 52 个星期装进一本摄影集',messages:book})
+  report.add({title:'最后一页',messages:[message(new Date(2026,11,18,19,38), '摄影集快印好了，帮我给明年的自己写一句扉页寄语吧。')]})
+  if(typeof addExtraExamples==='function')addExtraExamples(report,message)
+  if(!collector)return report.finish()
+}
+
+// Fictional conversations. Keep the same export -> importer -> report path as a real archive.
+function journeySample(){
+  const topics=['纸桥实验','课堂摄影','物理实验网页']
+  const chats=[
+    ['2024-01-12',0,'一张纸的跨度',
+      '我想让学生用一张 A4 纸搭一座桥。',
+      '桥墩可以用两本一样厚的书。你想先试多大的跨度？',
+      '讲台上刚好有两本物理书，我先把它们分开十五厘米。'],
+    ['2024-02-28',1,'手和影子',
+      '想给新学期拍一组照片，只拍做实验的手。',
+      '可以先在窗边取景，留一点桌面放工具的影子。',
+      '我试了侧光，照片里能看清手指压出的折痕。'],
+    ['2024-03-07',0,'第二枚硬币',
+      '第一枚硬币还在桥上。放到第二枚，纸桥就塌了。',
+      '是纸从书上滑下来，还是中间先凹下去？',
+      '中间先弯的。为什么同一张纸，卷起来就能托住一盒粉笔？'],
+    ['2024-03-21',1,'拍清下落的一瞬',
+      '硬币掉得太快，照片里看不清它的边。怎么拍？',
+      '先固定手机，试试窗边的连拍，再挑硬币刚离开纸面的那一帧。',
+      '我改用连拍又试了一次。照片里的硬币停在半空，手还没收回来。'],
+    ['2024-04-11',0,'换一个问法',
+      '备课卡住了。直接告诉学生怎么折，这节实验课还有什么意思？',
+      '可以只演示平铺的纸桥，把下一步留给他们。',
+      '我把教案改成一个问题。谁能让这张纸再多托住一枚硬币？'],
+    ['2024-05-14',1,'桌面的刻度',
+      '俯拍的照片里尺子有点歪，能解释一下透视是怎么回事吗？',
+      '镜头朝一侧倾斜时，尺子两端离镜头的距离会不同。',
+      '我用桌角对齐取景框，又拍了一张照片。两端的刻度终于一样宽了。'],
+    ['2024-06-20',0,'桥面能不能卷',
+      '学生把纸卷成了筒，硬币一直往下滚，该怎么算成绩？',
+      '先和学生商量桥面要满足什么条件，再确定计分方式。',
+      '听了学生的意见，我决定加一条规则。硬币要能自己停在桥上。'],
+    ['2024-07-18',1,'像一部默片',
+      '能不能把三张照片串成一个小故事？',
+      '可以试试先给结果，再让大家猜前一秒发生了什么。',
+      '我把照片倒过来排，先看空桌子，再看半空的硬币，最后是手。'],
+    ['2024-08-22',2,'会摆动的圆点',
+      '我想做一个物理实验网页，点一下就有一只小摆来回晃。',
+      '可以先画悬点和摆球，用一根线连起来。',
+      '我刚学 JavaScript，能用一个最简单的例子讲讲怎么画圆吗？'],
+    ['2024-09-10',0,'两道折痕',
+      '我把桥面两边各折起一厘米，这次纸桥托住了五枚硬币。',
+      '可以在折前折后各画一张截面图。',
+      '为什么只折了两道边，承重就差这么多？想从截面形状讲起。'],
+    ['2024-10-16',1,'挑哪一张',
+      '两张照片怎么选？一张能看出手势，另一张能看清刻度。',
+      '你希望学生看完能回答哪个问题？',
+      '这次要讲读数，我选能看清刻度的那张照片。'],
+    ['2024-11-08',0,'重来一次',
+      '今天又测了一次纸桥，同样的折法只撑住三枚。差别出在哪？',
+      '检查一下桥墩间距和纸有没有用过。',
+      '我翻了上次的照片，两本书离得更近。下次先量跨度再放硬币。'],
+    ['2024-11-27',1,'一年里的手',
+      '想把一学期的课堂照片做成一本小相册，封面用哪张好？',
+      '可以选动作还没结束的一张，让人想往下翻。',
+      '我用捏着硬币的手做封面，最后一页只放那张空桌子的照片。'],
+    ['2024-12-19',0,'留下第一座桥',
+      '今天完成了这学期的纸桥实验。最初塌掉的那座还夹在物理书里。',
+      '要给它留一张标签吗？',
+      '我在纸桥背面写了日期和那句老问题。一张纸能托住几枚硬币？'],
+
+    ['2025-01-09',0,'手风琴的启发',
+      '音乐教室里有架手风琴。我想把纸桥也折成那个样子。',
+      '可以顺着跨度的方向折，让每一道折痕都架在两本书上。',
+      '我把纸折成了手风琴。放到第十枚硬币，桥还站着。'],
+    ['2025-02-17',0,'一次只改一件事',
+      '这次想做对照实验，折痕数量和跨度都变了，根本比不出来。',
+      '这堂课更想研究哪个变量？',
+      '我先固定跨度，只改折痕数量。帮我检查还有哪些变量要控制。'],
+    ['2025-03-06',1,'折痕的阴影',
+      '我从正上方拍了照片，可是看不出折痕有多深。',
+      '让光线从侧边擦过，再从桥头拍一张。',
+      '我试着把两张照片并排放，俯视图数折痕，侧面图看高度。'],
+    ['2025-03-28',0,'别把硬币摞歪',
+      '实验出了个新问题，硬币还没压塌桥，自己先倒了。',
+      '试试用一个很轻的小纸托，把接触的位置固定下来。',
+      '我剪了个小纸托，复测时每次都对准桥的正中间。'],
+    ['2025-04-18',2,'让摆钟慢下来',
+      '物理实验网页上的摆球跑得太快，我想加一个慢放按钮。',
+      '可以把显示速度和模拟时间分开。',
+      '能举个例子吗？我想弄懂网页每次刷新是怎么计算时间的。'],
+    ['2025-05-09',0,'三次测量',
+      '我们重新做了三次实验，纸桥分别托住十一、十六、十二枚硬币。',
+      '这三座桥都用新纸折的吗？',
+      '都是新纸。先别删掉十六，帮我分析这次测量的误差可能来自哪里。'],
+    ['2025-05-23',0,'折纸也有误差',
+      '我把三座桥并排比较，发现承重最多的那座折得最整齐。',
+      '你打算怎样让折痕的间隔更接近？',
+      '我在纸边画了等距刻度，再测一次，看数据还会不会差那么远。'],
+    ['2025-06-13',1,'照片上的箭头',
+      '怎么在实验照片上标出纸托的位置，又不挡住折痕？',
+      '可以把注释放在画面外侧，只留一根细线指向纸托。',
+      '我给照片留了白边，学生可以直接在上面画受力图。'],
+    ['2025-07-25',2,'暂停之后',
+      '调试网页时卡住了。暂停再继续，摆球就跳了一大截。',
+      '看看重新开始时有没有把暂停的时间也算进去。',
+      '我修复了计时函数，关掉网页标签再回来也不会跳了。'],
+    ['2025-09-04',0,'谁来定规则',
+      '我想把实验课变成一场听证会，让每组替自己的测试方法辩护。',
+      '可以先给出两份条件不同的记录，让大家判断能不能比较。',
+      '我设计了两组对照实验，一组换了纸，一组只改折痕。'],
+    ['2025-09-29',1,'看一遍慢动作',
+      '我把纸桥弯下去的连拍照片做成了六秒的小动画。',
+      '可以在哪一帧停下来让学生猜下一步？',
+      '先停在桥面刚弯的那一帧，等大家画完预测图再继续播放。'],
+    ['2025-10-15',0,'同一把尺子',
+      '学生复测后说，硬币放得太快也会影响实验结果。',
+      '考虑把放硬币的间隔写进测试表。',
+      '根据他们的反馈，我把测试规则改成每隔三秒放一枚。'],
+    ['2025-11-13',2,'把纸桥搬上屏幕',
+      '我想把实验记录表做成一个网页，让每组自己填数据。',
+      '可以从组号、折痕数、承重和备注这四栏开始。',
+      '先做离线网页，教室里断网也能记。能帮我写个表格原型吗？'],
+    ['2025-12-18',0,'折痕地图',
+      '今天完成了全班的纸桥实验报告。我把数据画成散点图，同一种折法也有好几个点。',
+      '把差得最远的两个点圈出来，邀请两组分享操作过程。',
+      '复盘这节课，最有意思的是学生开始追问那两个点为什么离得这么远。'],
+
+    ['2026-01-08',0,'把尺子交给学生',
+      '今年我想让学生自己设计纸桥的承重测试。',
+      '试着只发材料，让每组写下他们认为公平的规则。',
+      '我收起了去年的实验单，给每组发了一张白纸。'],
+    ['2026-02-27',2,'一组一行',
+      '我写了一个实验记录网页，想让学生输完数据就看到散点图。',
+      '可以先用三组数据试画，检查横纵轴的单位。',
+      '我试了三组数据，网页把空白也画成零了，怎么修复？'],
+    ['2026-03-12',0,'桥塌了算哪一次',
+      '第一轮测试就有争议。压塌纸桥的那枚硬币，到底算不算？',
+      '能不能把两种计数法放在同一段录像上试一试？',
+      '我和学生对比了两种方案，决定只数桥塌之前稳定停留三秒的硬币。'],
+    ['2026-03-26',0,'换组复测',
+      '二组按一组的说明复测，纸桥少托住了四枚硬币。为什么？',
+      '把两组操作按顺序排开，看第一处不同在哪里。',
+      '我和学生一起回看录像，发现两组量跨度的起点不一样。'],
+    ['2026-04-09',2,'刷新以后',
+      '实验网页一刷新就丢数据，我能把记录存在这台电脑里吗？',
+      '可以试着按组号保存，再给老师一个手动导出的入口。',
+      '我给网页加了导出按钮，先用空表和满表各测试一次。'],
+    ['2026-04-23',0,'第二版说明书',
+      '学生把跨度的起点画在图上，我跟他们又做了一轮对照实验。',
+      '换一个没看过图的组试试，看看他们怎么量。',
+      '这次换组复测，两个组都从书的内沿开始量了。'],
+    ['2026-05-15',1,'照片里的盲点',
+      '想拍一张能看清整套测试装置的照片，怎么安排构图？',
+      '镜头可以稍微高过桌面，同时收进书的内沿和尺子。',
+      '我把照片打印出来请学生找问题。他们一眼就看出纸托偏了。'],
+    ['2026-06-11',0,'第三次改进',
+      '学生给纸托画了定位线，还设计了一个检查桥面的方法。',
+      '第三次试验里，他们会记录哪些信息？',
+      '我们决定保留最大承重，再加一栏，记录每次失败的原因。'],
+    ['2026-07-16',2,'让每个点都有故事',
+      '能不能把散点图变成展览地图？点一下，就看见那座桥。',
+      '给每个数据点配一个编号，按编号关联作品和记录。',
+      '我做了个网页原型，点击圆点会翻出学生手写的实验笔记。'],
+    ['2026-09-10',0,'一座桥的一生',
+      '我想把纸桥实验办成一场展览。第一件展品该放什么？',
+      '有没有一件东西，能让观众一眼看懂你们最初的问题？',
+      '我从物理书里取出第一座桥，背面还写着两年前的日期。'],
+    ['2026-10-09',2,'投影幕前的最后一排',
+      '展览网页投到教室幕布上，最后一排的学生看不清图例。',
+      '试着把图例移到图旁，直接标出每个符号的含义。',
+      '听了学生的反馈，我把网页上的小图例换成了大号文字。'],
+    ['2026-10-29',0,'给失败留个位置',
+      '有个学生问，没撑过第二枚硬币的纸桥，也可以参展吗？',
+      '如果展出它，你希望参观者知道什么？',
+      '我决定撤掉入口的承重排行榜，把那座失败的纸桥摆进展柜。'],
+    ['2026-11-19',2,'断网彩排',
+      '彩排时网页图片全没了。我想排查一下网页里哪些文件还在联网加载。',
+      '可以关掉网络，逐项检查图像和脚本的加载结果。',
+      '我修复了图片路径，又断网测试了一遍。展览网页可以离线打开了。'],
+    ['2026-12-11',0,'开幕那天',
+      '今天我们终于办成了纸桥展览。孩子们进门先看见那座塌掉的桥。',
+      '散场以后，你最想记住哪个画面？',
+      '我最难忘的，是那座失败的纸桥也被摆进了展柜。']
+  ]
+  return chats.map(([day,topic,subtitle,first,reply,last],i)=>{
+    const hour=[9,14,18,20,11,16,21][i%7]
+    const start=Date.parse(day+'T'+String(hour).padStart(2,'0')+':'+String((i*19+8)%60).padStart(2,'0')+':00+08:00')/1000
+    return {
+      id:'fiction-bridge-'+day,title:topics[topic]+' · '+subtitle,
+      messages:[
+        {role:'user',create_time:start,content:first},
+        {role:'assistant',create_time:start+12,content:reply},
+        {role:'user',create_time:start+96,content:last}
+      ]
+    }
+  })
+}
+
+// The desktop sampler has already screened these rows. Only match the speaker's
+// words, never a generated conversation title, quoted reply or pasted code.
+function journeyEvidence(rows){
+  const result=[]
+  for(const row of rows){
+    if(!row||typeof row.text!=='string'||(row.role&&row.role!=='user'))continue
+    const text=row.text.split(/~~~|```|(?:^|\n)\s*(?:>|system:|assistant:|user:)/i,1)[0]
+      .replace(/“[^”\n]*”|「[^」\n]*」|‘[^’\n]*’|"[^"\n]*"/g,' ').trim()
+    if(!text||/^(?:角色扮演|你现在是|请扮演|以下是.{0,8}(?:材料|文本|原文)|(?:学生|同事|朋友|老师|他|她)(?:说|问)[，,：:]|(?:助手|系统|用户)\s*[:：]|pretend\b|roleplay\b)/i.test(text))continue
+    result.push({row,text})
+  }
+  return result
+}
+
+function journeyPortrait(rows){
+  // Each label describes one observable conversational move. Counts, examples
+  // and copy must all describe the same move, even when several apply.
+  const dimensions=[
+    ['思维方式',[
+      ['追问原因','你问到了现象背后的原因，或一个结论是怎么推出来的。',/为什么|为何|怎么回事|原理|怎么理解|原因在哪|问题出在|差别出在|怎么推导|推导一下|如何解释|解释一下|\b(?:why|how does|what causes|derive|explain)\b/i],
+      ['做对照','你把不同条件放在一起比较，想看清差别。',/对照实验|控制变量|变量.{0,6}控制|只改.{1,12}(?:看|数量|大小|间距)|对比|差异|并排比较|区别在哪|有何区别|\b(?:controlled experiment|compare|difference between|side by side)\b/i],
+      ['拆开问题','提问里出现了分步骤、列提纲或把任务拆小的要求。',/拆解|拆分|分步|一步一步|列(?:出|个|一下).{0,6}(?:清单|提纲|步骤)|先.{1,12}再.{1,12}最后|\b(?:step by step|break (?:it|this) down|outline)\b/i]
+    ]],
+    ['学习习惯',[
+      ['动手再试','你提到了亲手试过的过程，或重新做了一遍的细节。',/我(?:们)?[^。！？\n]{0,14}(?:试了|试过|试着|又拍了|又测了|重新做了|重新跑了|再测了|重做了|第二次尝试)|(?:又|重新|换组)(?:做了.{0,5}实验|试了|复测|跑了|测了)|\b(?:i|we) (?:just |already |have )?(?:tried|tested|retested|reran|repeated)\b/i],
+      ['回看过程','你回看了先前的步骤，或提出了复盘的请求。',/复盘|回看|回顾|错题|我(?:翻|看)了上次|总结.{0,6}(?:教训|经验|错误)|\b(?:retrospective|look(?:ed)? back|review my|learn from my mistakes)\b/i],
+      ['从例子入手','你提出用例子、练习或演示来理解问题。',/举.{0,5}例|用.{0,7}例子|举个反例|示范|演示一下|出.{0,5}(?:练习|道题)|考考我|具体案例|\b(?:worked example|give me an example|show me how|quiz me|practice problems?)\b/i]
+    ]],
+    ['创造力',[
+      ['换一种表达','你尝试把手头的内容换成另一种形式来呈现。',/(?:把|将).{1,22}(?:变成|改成|改编|办成|折成|串成|画成|做成|写成|拍成|剪成|转成|设计成|转换成)|(?:用|拿).{1,9}(?:搭一|做封面|当作|比喻)|\b(?:turn|transform|adapt)\b.{1,48}\binto\b/i],
+      ['尝试不同版本','你提出了不同的版本、角度或风格。',/换(?:一种|个|一个)(?:风格|角度|写法|思路|形式|说法)|换个问法|(?:两|三|多|几|\d+)种(?:风格|方案|写法|构思|思路)|再.{0,4}(?:做|写|试|画)一版|脑暴|头脑风暴|\b(?:brainstorm|variations|different style|another version)\b/i],
+      ['构思作品','你说到了想做的作品，或准备怎样设计它。',/(?:我想|我打算|帮我|我要|我设计了|我准备|我做了|能不能|想拍).{0,20}(?:一张|一组|一个|一场|一座|一款|一部|一本|一幅|一段)?(?:展览|游戏|网页|视频|海报|照片|动画|故事|剧本|图标|角色|课程|小说|实验|应用|软件)|\b(?:create|design|make|build|develop)\b.{0,28}\b(?:game|app|poster|story|site|website|film|video)\b/i]
+    ]],
+    ['决策偏好',[
+      ['听取反馈','你在做选择或调整时，提到了其他人的意见。',/(?:听了|根据|参考|采纳).{0,10}(?:建议|反馈|意见|评价)|(?:问问|听听|征求).{0,10}(?:建议|意见|看法)|\b(?:based on|after|listen to|ask for)\b.{0,32}\b(?:feedback|suggestions?|advice)\b/i],
+      ['比较选项','你询问了方案的优缺点，或明确比较过几个选项。',/优缺点|利弊|权衡|怎么选|如何选|哪个更|哪[个张种]好|选哪|值不值得|更适合|(?:比较|对比).{0,10}(?:方案|版本|价格)|\b(?:pros and cons|trade[ -]?offs?|which (?:one|is better)|worth it|weigh the options)\b/i],
+      ['明确取舍','你在对话里写下了自己的选择，或明确了要优先保留什么。',/我(?:们)?(?:最后|还是|已经|更|最终)?(?:决定|选了|选用|选择|选能|选那|选这|倾向|优先|宁可|宁愿)|先别.{0,8}(?:删|改|动)|(?:必须|优先|决定)(?:保留|考虑|保证|满足)|\b(?:i|we) (?:decided|chose|prefer|prioriti[sz]e|would rather)\b/i]
+    ]]
+  ]
+  const evidence=journeyEvidence(rows).map(({row,text})=>({
+    row,text:text.split(/[。！？!?\n]|\.\s/)
+      .filter(part=>!/(?:没(?:有)?|不曾|未曾|从未)(?:尝试|试过|试着|做过|决定|选过)|^(?:学生|他们|她们|同事|朋友|老师|他|她)(?:们|说|想|要|问|试|把|决定|选择|设计)|\b(?:he|she|they) (?:tried|chose|asked|decided)\b/i.test(part))
+      .join('。')
+  }))
+  return dimensions.map(([name,rules])=>{
+    let best=[]
+    let winner
+    for(const rule of rules){
+      const hits=evidence.filter(item=>rule[2].test(item.text))
+      if(hits.length>best.length){
+        best=hits
+        winner=rule
+      }
+    }
+    if(!winner)return {name,label:'线索不足',detail:'这段记录里还没有找到足够明确的表达。',count:0,refs:[]}
+    const [label,description]=winner
+    const seen=new Set()
+    const unique=[]
+    for(const {text,row} of best){
+      if(seen.has(text))continue
+      seen.add(text)
+      unique.push(row)
+    }
+    const refs=unique.length<=3?unique:[unique[0],unique[Math.floor(unique.length/2)],unique.at(-1)]
+    const detail=unique.length===1?description+'仅见一个例子，暂不推断习惯。':description
+    return {name,label,detail,count:best.length,refs}
+  })
+}
+
+function journeyChanges(yearGroups){
+  // Skills require an action and an object in the same sentence. An interest
+  // only indicates a topic of conversation. Neither count measures proficiency.
+  const skills=[
+    ['实验分析',/实验|复测|测量|误差|变量|承重|假设|测试方法|\b(?:experiments?|hypothesis|measurements?|variables?)\b/i,
+      /测了|复测|对照|分析|检验|控制|比较|测一次|设计|固定|只改|验证|排除|\b(?:design|control|compare|measure|test|analy[sz]e|repeat|verify)(?:d|s)?\b/i],
+    ['画面构思',/摄影|照片|镜头|拍摄|相机|构图|取景|连拍|光圈|\b(?:lens|camera|composition|photos?|lighting)\b/i,
+      /怎么拍|对齐|侧光|曝光|对焦|怎么安排|角度|拍了|拍一|选|并排|俯拍|拍出|调色|试了|\b(?:shoot|compose|frame|capture|focus|adjust|take|took)\b/i],
+    ['数据分析',/数据|统计表|图表|散点图|柱状图|折线图|表格|\b(?:data|statistics|charts?|graphs?|spreadsheet)\b/i,
+      /画(?:成|出|图|了|散点图)|分析|拟合|统计|整理|生成|清洗|导出|排序|计算|汇总|可视化|比较|筛选|\b(?:plot|analy[sz]e|clean|aggregate|visuali[sz]e|sort|filter|export|calculate)\b/i],
+    ['编程实现',/网页|程序|脚本|前端|后端|函数|插件|接口|小程序|代码|数据库|\b(?:html|css|javascript|python|react|typescript|rust|code|sql|api|app|script|website)\b/i,
+      /做|制作|写|搭建|开发|实现|打包|部署|上线|添加|加了|加一个|接入|跑通|生成|原型|测试|修复|排查|调试|\b(?:build|built|create|develop|implement|write|wrote|test|debug|deploy|fix)(?:d|ed|ing)?\b/i],
+    ['教学设计',/教学|教案|学生|课堂|备课|实验课|课时|课程|讲义|练习题|\b(?:lesson|students?|curriculum|classroom)\b/i,
+      /设计|改成|改为|讲解(?!员)|安排|演示|布置|编写|准备|讲起|计划|提问|让.{0,5}(?:学生|每组|大家)|怎么教|\b(?:plan|teach|design|explain|prepare|structure|engage)\b/i],
+    ['玩法设计',/游戏|关卡|玩家|通关|跳跃手感|复活点|新手引导|玩法|\b(?:game|levels?|gameplay|players?|playtest)\b/i,
+      /设计|制作|调整|试玩|改成|改了|体验|实现|平衡|迭代|引导|反馈|优化|\b(?:design|create|balance|adjust|test|tweak|prototype|build|implement|feedback)\b/i],
+    ['原理推演',/原理|公式|方程|定理|物理|数学|几何|电路|结论|\b(?:formula|theorem|equation|geometry|physics|calculus)\b/i,
+      /推导|求证|证明|解释|为什么|怎么理解|验算|如何算|求解|\b(?:derive|prove|explain|why|solve)\b/i],
+    ['叙事编排',/相册|故事|视频|剧本|镜头|照片|情节|分镜|展品|展览|章节|展柜|\b(?:story|album|scene|script|plot|exhibit)\b/i,
+      /开头|结尾|串成|倒过来|第一件|顺序|第一张|最后一页|翻出|摆进|收尾|主线|转场|编排|铺垫|剪辑|改编|\b(?:order|sequence|arrange|structure|ending|edit)\b/i],
+    ['文字编辑',/论文|标题|文章|邮件|简历|摘要|稿子|文案|句子|小说|剧本|报告|措辞|段落|\b(?:article|essay|email|text|draft|paper|report|novel)\b/i,
+      /校对|润色|改写|写一|修改|改成|扩写|精简|起草|续写|写了|重写|压缩|\b(?:write|revise|proofread|rewrite|edit|shorten|polish)\b/i],
+    ['视觉设计',/界面|配色|网页|展板|版面|排版|字号|海报|封面|字体|图例|图标|幻灯片|\b(?:layout|poster|font|ui|graphics|colors?)\b/i,
+      /换成|设计|调整|留白|放大|缩小|对齐|大一点|加粗|布局|改成|制作|做一|\b(?:design|change|align|resize|adjust|create)\b/i],
+    ['资料核验',/出处|文献|论文|数据来源|引用|史料|原文|资料|\b(?:sources?|references?|papers?|citation)\b/i,
+      /查找|查证|核实|核对|验证|检索|查一下|查阅|搜索|考证|真伪|\b(?:check|search|verify|validate|confirm)\b/i],
+    ['跨语表达',/中文|英文|英语|法语|日语|西班牙语|汉语|德语|双语|译文|口语|\b(?:english|chinese|french|japanese|spanish|german)\b/i,
+      /翻译|怎么说|怎么写|译成|改成|译为|翻成|练习|对照|润色|校对|\b(?:translate|practice|polish|proofread|say)\b/i],
+    ['计划安排',/项目|工作|学习|出行|旅行|行程|活动|比赛|任务|复习|健身|训练|考试|\b(?:project|travel|trip|exam|study|training|workout)\b/i,
+      /计划|安排|日程|制定|规划|拆分|排期|时间表|优先级|路线|分工|分阶段|\b(?:schedule|plan|roadmap|itinerary|timeline|milestones?)\b/i],
+    ['餐食搭配',/晚餐|午餐|晚饭|早餐|食谱|菜谱|便当|食材|\b(?:dinner|breakfast|lunch|meals?|recipe)\b/i,
+      /安排|做一|搭配|替代|准备|怎么做|做了|计划|设计|\b(?:prepare|plan|cook|substitute|make)\b/i]
+  ]
+  const interests=[
+    ['物理实验',/纸桥|物理|承重|硬币|折痕|桥面|纸托|摆球|电路|力学|实验课|受力图|单摆|\b(?:physics|pendulum|mechanics|circuits?)\b/i],
+    ['摄影记录',/照片|摄影|镜头|相册|连拍|慢动作|相机|快门|俯拍|对焦|取景|拍照|构图|\b(?:photos?|photography|camera|lens|shutter)\b/i],
+    ['编程开发',/网页|网站|软件|小程序|代码|脚本|编程|调试|前端|后端|接口|报错|部署|数据库|程序员|\b(?:programming|website|python|javascript|typescript|react|html|sql|github|code|api|rust|coding|debug)\b/i],
+    ['课堂教学',/教学|教案|教师|学生|教室|实验课|老师|课堂|备课|讲台|课程|讲义|讲课|\b(?:teacher|teaching|students?|classroom|lesson)\b/i],
+    ['展览策划',/展览|展柜|参展|展品|策展|布展|博物馆|美术馆|展厅|展区|\b(?:exhibit|exhibition|museum|gallery)\b/i],
+    ['学术研究',/研究|论文|文献|期刊|科研|学术|综述|开题|答辩|对照实验|控制变量|统计学|假设检验|\b(?:research|thesis|dissertation|academic|literature)\b/i],
+    ['游戏设计',/游戏|关卡|通关|玩法|玩家|手柄|新手教程|像素风|战斗系统|\b(?:games?|gameplay|unity|godot|unreal|rpg|npc|gaming)\b/i],
+    ['写作阅读',/写作|小说|文学|作者|读书|读后感|诗歌|散文|书评|文案|剧本|文章|阅读|人物设定|\b(?:novel|literature|poetry|writing|book|reading|storytelling)\b/i],
+    ['视听创作',/电影|配乐|视频|剪辑|分镜|音乐|乐器|吉他|钢琴|作曲|短片|动画|绘画|插画|海报|设计图|\b(?:music|films?|movie|video|animation|piano|guitar|illustration|painting)\b/i],
+    ['语言学习',/翻译|英文|英语|日语|德语|法语|西班牙语|词汇|口语|单词|雅思|托福|\b(?:translate|english|french|japanese|spanish|grammar|vocabulary|ielts)\b/i],
+    ['求职职场',/工作规划|求职|简历|面试|实习|转岗|岗位|职场|招聘|创业|职业|薪资|团队管理|汇报|运营|\b(?:career|interview|jobs?|internship|resume|hiring|startup)\b/i],
+    ['旅行户外',/旅行|旅游|行程|景点|徒步|露营|自驾|机票|登山|酒店|民宿|签证|爬山|\b(?:travel|trip|itinerary|hiking|hotel|camping|flight)\b/i],
+    ['运动健身',/运动计划|健身|跑步|游泳|锻炼|力量训练|瑜伽|马拉松|篮球|足球|羽毛球|骑行|\b(?:workout|exercise|fitness|basketball|marathon|running|swimming|cycling)\b/i],
+    ['饮食烹饪',/做饭|做菜|菜谱|食谱|烹饪|早餐|午饭|晚餐|晚饭|烘焙|食材|烤箱|咖啡|美食|\b(?:food|dinner|recipes?|cooking|baking|coffee|breakfast)\b/i],
+    ['日常生活',/宠物|养猫|养狗|小猫|小狗|装修|家具|家居|收纳|种花|园艺|穿搭|育儿|亲子|\b(?:pets?|cats?|dogs?|parenting|gardening|furniture|outfit)\b/i]
+  ]
+  const years=yearGroups.map(({rows})=>({
+    size:rows.length,
+    items:journeyEvidence(rows).map(({row,text})=>({row,text,parts:text.split(/[。！？!?\n]|\.\s/)}))
+  }))
+  function compare(rules){
+    const results=[]
+    for(const [name,object,action] of rules){
+      const counts=[],refs=[],rates=[]
+      let total=0
+      for(const {size,items} of years){
+        let count=0,ref=null
+        for(const {row,text,parts} of items){
+          if(!object.test(text)||action&&!parts.some(part=>object.test(part)&&action.test(part)))continue
+          count++
+          // Prefer a compact, self-contained line over a long or fragmentary prompt.
+          if(!ref||Math.abs(32-text.length)<Math.abs(32-ref.text.length))ref=row
+        }
+        counts.push(count)
+        refs.push(ref)
+        total+=count
+        if(size)rates.push(count/size)
+      }
+      if(!total)continue
+      // Compare shares across observed years so a busier year alone does not
+      // imply growth. Preserve empty slots and discount one-off mentions.
+      const spread=Math.max(...rates)-Math.min(...rates)
+      results.push({name,counts,refs,score:spread*total/(total+3),total})
+    }
+    return results.sort((a,b)=>b.score-a.score||b.total-a.total)
+      .slice(0,6).map(({name,counts,refs})=>({name,counts,refs}))
+  }
+  return {skills:compare(skills),interests:compare(interests)}
+}
+
+// This view only sees short user excerpts collected by the existing import pass.
+function journeyStage(text){
+  const affirmative=text.split(/[。！？!?\n]/).some(s=>
+    !/未|没|无法|尚|还差|想|希望|准备|预计|计划|要是|打算|争取|假如|如果|能否|怎么|如何|请|之前|以后|之后|明天|下周|将|待|可能|应该|还要|只要|能不能|not |never |will |hope |plan /i.test(s)&&
+    /(?:已|终于|成功).{0,8}(?:完工|完成|交付|发布|上线|开幕|结项|验收|办成|出版)|(?:完工|交付|发布|上线|开幕|完成|结项|通过验收|办成|出版)了|(?:已|终于)?通过了验收|\b(?:published|shipped|launched|finished|released)\b/i.test(s))
+  if(affirmative&&!/[?？]/.test(text))return '成果'
+  if(/最难忘|回头看|回望|回想|复盘|感触|学到了|最值得|印象最深|记得当时|总结下来|looking back/i.test(text))return '回望'
+  if(/改成|这次换|我们决定|我决定|重新设计|修复了|调整了|换成|我改|不再|换了|我把.{0,8}(?:折成|换|改)|改进|我先固定|改用|修好了|优化了|fixed|changed|instead/i.test(text))return '改进'
+  if(/塌了|卡住|卡在|失败|出错|报错|没法|争议|没撑|没成功|有问题|不对|根本|难点|看不清|丢数据|全没了|做不到|困难|failed|stuck|bug\b|error\b/i.test(text))return '受阻'
+  if(/我想|想做|想把|打算|准备|希望|能不能|计划|设想|想让|what if|want to|plan to/i.test(text))return '构想'
+  if(/做了|拍了|测了|复测|试了|我试|对照实验|试用|反馈|画了|原型|试验|测试|验证|发现|测试|trial|tested|prototype/i.test(text))return '试验'
+  return '记录'
+}
+function journeyProjects(rows){
+  const grouped=new Map()
+  for(const r of rows){
+    const title=(r.topic||'').trim()
+    const name=(title.match(/[《「【]([^》」】]{2,20})[》」】]/)?.[1]||
+      title.split(/\s+[|｜—–·-]\s+|[｜|：:·【（(]/)[0]).trim()
+    if(name.length<2||/^(new chat|新对话|未命名|新建对话|chatgpt)$/i.test(name))continue
+    if(!grouped.has(name))grouped.set(name,[])
+    grouped.get(name).push(r)
+  }
+  // Link differently titled threads when a distinctive project name repeats.
+  // Retain the original groups so the reader can always narrow the selection.
+  const names=[...grouped.keys()]
+  const prefixes=new Map()
+  for(const name of names){
+    const candidates=name.match(/[\u3400-\u9fff]{3,}|[a-z][\w-]{3,}/gi)||[]
+    for(const word of candidates){
+      const parts=/^[a-z]/i.test(word)?[word]:Array.from({length:Math.min(word.length,12)-2},(_,i)=>word.slice(0,i+3))
+      for(const part of parts){
+        if(/^(?:怎么|请帮|帮我|能否|一个|如何|关于|制作|设计|修改|总结|分析|chatgpt|this|with|help|using)/i.test(part))continue
+        if(!prefixes.has(part))prefixes.set(part,new Set())
+        prefixes.get(part).add(name)
+      }
+    }
+  }
+  const covered=new Set()
+  let auto=0
+  for(const [part,set] of [...prefixes].filter(([,set])=>set.size>1).sort((a,b)=>b[1].size-a[1].size||b[0].length-a[0].length)){
+    if(grouped.has(part)||[...set].every(name=>covered.has(name)))continue
+    const list=[...set].flatMap(name=>grouped.get(name)).sort((a,b)=>a.date.localeCompare(b.date))
+    if(!list.some(r=>r.text.includes(part)))continue
+    grouped.set(part,list)
+    set.forEach(name=>covered.add(name))
+    if(++auto>=20)break
+  }
+  const projects=[...grouped].map(([name,list])=>({name,rows:list,dates:new Set(list.map(r=>r.date)).size}))
+  return projects.sort((a,b)=>b.dates-a.dates||b.rows.length-a.rows.length).slice(0,40)
+}
+function journeyMilestones(rows){
+  if(rows.length<=2)return rows
+  const selected=new Set([rows[0],rows.at(-1)])
+  const take=fn=>{const found=rows.find(fn);if(found)selected.add(found)}
+  const stages=rows.map(r=>journeyStage(r.text))
+  const at=stages.indexOf('受阻')
+  if(at>=0)selected.add(rows[at])
+  const pivot=rows.find((r,i)=>i>at&&stages[i]==='改进'&&/成功|终于|还站着|托住了|修复了|解决了|可以了|通过了|跑通了|实现了/.test(r.text))||
+    rows.find((r,i)=>i>at&&stages[i]==='改进')
+  if(pivot)selected.add(pivot)
+  take((r,i)=>r.date>(pivot||rows[0]).date&&stages[i]==='试验')
+  take((r,i)=>i>0&&/反馈|复盘|我决定/.test(r.text)&&r.date>(pivot||rows[0]).date)
+  take((r,i)=>i>0&&r.date.slice(0,4)===rows.at(-1).date.slice(0,4)&&stages[i]==='构想')
+  take((r,i)=>i>0&&/我们决定|我决定/.test(r.text)&&r.date>(pivot||rows[0]).date)
+  // Preserve a first delivery and a later one, even if they share a project title.
+  const delivered=rows.filter((r,i)=>stages[i]==='成果')
+  if(delivered.length){selected.add(delivered[0]);selected.add(delivered.at(-1))}
+  for(const year of new Set(rows.map(r=>r.date.slice(0,4)))){
+    if(![...selected].some(r=>r.date.startsWith(year)))take(r=>r.date.startsWith(year))
+  }
+  if(selected.size===2&&rows.length>2)selected.add(rows[Math.floor(rows.length/2)])
+  return rows.filter(r=>selected.has(r))
+}
+function journeyMovie(project,demo,partial=false){
+  const rows=project.rows, first=rows[0],last=rows.at(-1)
+  const draft=cinemaDraft({year:0},null,rows)
+  const bridge=rows.filter(r=>/纸桥/.test(r.text)).length>=2
+  const points=journeyMilestones(rows)
+  const middle=points.slice(1,-1)
+  const obstacle=middle.slice(0,Math.max(1,middle.length-1)).find(r=>journeyStage(r.text)==='受阻')||middle[0]
+  const after=middle.slice(middle.indexOf(obstacle)+1)
+  const turn=after.find(r=>journeyStage(r.text)==='改进')||after[Math.floor(after.length/2)]
+  // On sparse timelines prefer the original four-beat extractor to blank cuts.
+  const beats=rows.length>=4&&(!turn||!obstacle)&&draft.lines.length===4?draft.lines:
+    [first,obstacle,turn,rows.length>1?last:null]
+  const lines=beats.map(r=>{
+    if(!r)return {text:'',date:''}
+    const short=cinemaDraft({year:0},null,[r]).lines[0]
+    return short||{text:'',date:''}
+  })
+  const labels=[...new Set(rows.map(r=>r.date.slice(0,4)))]
+  const dates=new Set(rows.map(r=>r.date))
+  const span=labels.length===1?labels[0]+' 年':labels[0]+' — '+labels.at(-1)
+  const completed=points.some(r=>journeyStage(r.text)==='成果')
+  const motifs=rows.map(r=>r.text).join(' ')
+  const special=bridge&&/第二枚/.test(motifs)&&/手风琴/.test(motifs)&&/展[览柜]/.test(motifs)&&/塌了/.test(motifs)
+  const fragments=bridge?[
+    ['结构设计',/折痕|跨度|结构/],['承重测试',/承重|硬币/],['控制变量',/控制|变量|对照/],
+    ['数据分析',/数据|散点图/],['课堂设计',/备课|课堂|教案/],['策展',/展览|展品/]
+  ].filter(([,re])=>re.test(motifs)).map(([name])=>name):draft.skills
+  // Use additional excerpts to connect scenes. All three positions are optional.
+  const supporting=rows.filter(r=>r.text.length<=30&&!lines.some(l=>l.text===r.text)&&
+    !/^(?:#|~~~|```|>|(?:system|user|assistant|助手|系统|用户)\s*[:：])/i.test(r.text))
+  const safe=r=>r&&cinemaDraft({year:0},null,[r]).lines[0]?.text===r.text?r:null
+  const closing=safe(supporting.findLast(r=>journeyStage(r.text)==='成果'&&r.date>first.date))
+  const setup=supporting.find(r=>r!==closing&&r.date===first.date)
+  const later=supporting.filter(r=>r!==closing&&r!==setup&&r.date>(turn||obstacle||first).date)
+  const choice=later.find(r=>/我们决定|我决定|我选择|最终选择|我选了/.test(r.text))||
+    later.find(r=>/反馈|复盘|这次|发现|改进|调整|修复|改成/.test(r.text))
+  const context=[closing,safe(setup),safe(choice)].map(r=>r?.text||'')
+  const scenes=lines.map(line=>cinemaDraft({year:0},null,[line]).theme)
+  const seed=rows.reduce((n,r)=>(Math.imul(31,n)+r.text.length)>>>0,11)
+  return {...draft,context,theme:bridge?'bridge':draft.theme,lines,year:0,period:span,seed,project:true,
+    title:special?'那座没撑住的桥':Array.from(project.name).slice(0,17).join(''),
+    scenes,originalTheme:bridge?'bridge':draft.theme,
+    ending:special?'你会留下哪一座桥？':completed?'下一次，想试点什么？':'故事还在往前走。',
+    skills:fragments.slice(0,6),days:dates.size,chars:rows.reduce((n,r)=>n+r.text.length,0),
+    years:labels.length,total:rows.length,partial,demo:!!demo,deep:false,
+    labels,frames:labels.map(y=>rows.filter(r=>r.date.startsWith(y)).length),duration:60,tall:false,
+    score:draft.theme==='game'?'pixel':'piano'}
+}
+// Spoken text is always derived from the current editable cut. Turning off
+// quoted text cannot bring back an earlier excerpt in the audio.
+function journeyVoice(d){
+  if(d.aiShots)return d.aiShots.map(s=>s.voice)
+  const lines=d.lines.map(r=>r.text)
+  const trim=(text,n)=>{
+    if(Array.from(text).length<=n)return text
+    const first=text.match(/^[^。？！!?]+[。？！!?]/)?.[0]||''
+    return Array.from(first).length<=n?first:''
+  }
+  const [closing,setup,choice]=d.duration===60&&lines.some(Boolean)&&!d.lines.some(r=>r.edited)?(d.context||[]):[]
+  const hook=closing?.split('。').filter(Boolean).at(-1)
+  const when=d.lines[0].date?.slice(5,7)
+  const pivot=journeyStage(lines[1])
+  const turn=journeyStage(lines[2])
+  const topic=d.skills.slice(0,2).join('和')
+  const n=d.duration===60?27:d.duration===45?20:14
+  return [hook&&hook.length<=18?'后来，'+hook+'。':d.title+'。',trim(lines[0],n).replace('A4','A 四')||(when?'那是'+Number(when)+'月，我写下了这句话。':'这是故事的开始。'),
+    setup&&setup.length<=25?'最早，我这样写。'+setup:d.project?'在这件事上，留下了'+d.total+'条发言，分布在'+d.days+'天里。':'这一段时光，我留下了'+d.total+'条发言。',
+    trim(lines[1],n)||(pivot==='受阻'?'可事情没那么顺利。':'后来，又多了一个问题。'),
+    trim(lines[2],n)||(turn==='改进'?'于是，我换了一种做法。':'我又往前走了一小步。'),
+    choice&&choice.length<=27?'再后来，'+choice:topic?'这一路，我聊起过'+topic+'。':'再回头看，每一步都有迹可循。',
+    trim(lines[3],n)||(lines[3]?'这是我最近写下的一句话。':'还有一页，留给以后的自己。'),d.ending]
+}
+
+
+function showJourney(start='portrait',standalone=false,state=typeof deepJob!=='undefined'?deepJob:null){
+  // Reads only the finished report for this import. No page switch, evidence
+  // toggle or movie preview is allowed to start a new model request.
+  const ai=state?.result?.journey
+  const demo=!!(isDemo||state?.demo||state?.sample)
+  const aiYear=state?.result?.year||0
+  const aiScope=aiYear?aiYear+' 年':reading.partial?'全部所选片段':'全部年份'
+  const groups=Object.values(reading.reports).filter(b=>b.year&&b.total)
+    .sort((a,b)=>a.year-b.year).map(b=>({year:b.year,rows:b.cinemaRows||[],total:b.total}))
+  const rows=groups.flatMap(g=>g.rows)
+  const projects=journeyProjects(rows)
+  const changes=journeyChanges(groups)
+  let tab=start,year=ai?'ai':current().year||groups.at(-1)?.year
+  // A deep reading can cover a different period than the local year picker.
+  // Keep its result intact rather than relabeling it whenever a year changes.
+  const main=ai?{name:ai.project.title}:null
+  let project=main||projects[0]||{name:'全部发言',rows}
+  let draft=null
+  let expanded=false
+  const names={portrait:'年度人格画像',project:'人生项目时间轴',changes:'跨年度成长对比',film:'我的年度电影'}
+  const x=escapeHTML
+  const count=n=>n.toLocaleString('zh-CN')
+  const status=demo?'虚构示例':reading.partial?'所选片段':ai?'私人报告':'本机分析'
+  const span=groups.length>1?groups[0].year+' — '+groups.at(-1).year:groups.length?groups[0].year+' 年':'无日期'
+  const ref=r=>`<div class="jQuote"><time>${x(r.date)}　${x(r.topic||'本人发言')}</time>${x(r.text)}</div>`
+  const sources=item=>(item.refs||[]).filter(r=>r.role==='user'&&r.excerpt)
+  function evidence(item,open=false){
+    const refs=sources(item)
+    if(!refs.length)return '<small>暂无可核对的原话</small>'
+    return `<details class="jProof" ${open?'open':''}><summary>核对原话 · ${refs.length}</summary>${refs.map(r=>ref({
+      date:r.date||'日期未知',topic:r.chat?'第 '+r.chat+' 段对话':'本人发言',text:r.excerpt
+    })).join('')}</details>`
+  }
+  const heading=(small,title,intro)=>`<div class="jIntro"><small>${x(small)}</small><h3>${x(title)}</h3><p>${x(intro)}</p></div>`
+  const shared=`<div class="jIdentity"><span>${status}　/　${ai?
+    '<strong>GPT 深读</strong> · '+x(aiScope)+(ai.sampled?' · '+count(ai.sampled)+' 条节选':'')+(state.model?' · '+x(state.model):''):span+'　/　'+count(rows.length)+' 条发言节选'}</span>
+    ${ai&&!standalone&&state.result.reports?'<button id="jBook">回到深读报告</button>':''}
+    <details><summary>${ai?'来源与隐私':'怎么算的？'}</summary>
+    <div>${ai?'GPT 根据这次深读选取的本人发言归纳并编写剧本，可能误读原意。切换页面、查看原话和预览影片都复用已有结果。':''}
+    本机分析每年从筛选后的短消息中最多抽取 600 条本人发言，每条保留前 180 个字符。按文字线索归纳，可能漏掉记录或误判语境。跨年对比只列出有记录的年份。这里的画像不用于心理测评。原话、总结和影片可能含个人信息，请先核对再分享。</div></details></div>
+    <nav class="jTabs" aria-label="切换成长档案">${Object.entries(names).map(([key,label],i)=>`<button data-journey="${key}"><small>0${i+1}</small>${label}</button>`).join('')}</nav>
+    <section id="jSheet"></section>`
+  if(standalone)el('journey').innerHTML=shared
+  else showNote('成长档案',`<div id="journey">${shared}</div>`)
+  const root=el('journey'),sheet=el('jSheet')
+  if(el('jBook'))el('jBook').onclick=()=>showCollection(state)
+  function portrait(){
+    const picker=`<label>${ai?'查看范围':'查看年份'} <select id="jYear">${ai?`<option value="ai" ${year==='ai'?'selected':''}>GPT 深读 · ${x(aiScope)}</option>`:''}
+      ${groups.map(g=>`<option ${g.year===year?'selected':''} value="${g.year}">${ai?'本机 · ':''}${g.year} 年</option>`).join('')}</select></label>`
+    if(ai&&year==='ai'){
+      // Leave raw excerpts folded until the reader explicitly asks for them.
+      const anchor=demo&&ai.portrait.flatMap(sources).reverse().find(r=>r.excerpt.length<=45&&!/[<>]/.test(r.excerpt))
+      const line=anchor?'“'+anchor.excerpt+'”':'你是怎样一步步作出选择的？'
+      return `<div class="jByYear">
+        ${heading(anchor?'本人发言  /  '+anchor.date:'GPT 深读  /  '+aiScope,line,'GPT 从你的提问和行动中归纳了四个侧面。每一条都可以回到对话中核对。')}
+        ${picker}
+      </div><div class="jTraits jDeepTraits">${ai.portrait.map(item=>`<article>
+        <div class="jMeta"><b>${x(item.name)}</b></div>
+        <h4>${x(item.label)}</h4><p>${x(item.detail)}</p>${evidence(item)}
+      </article>`).join('')}</div>`
+    }
+    const scope=groups.find(g=>g.year===year)||groups.at(-1)
+    const traits=journeyPortrait(scope.rows)
+    const focus=traits.filter(t=>t.refs.length>1).sort((a,b)=>b.count-a.count).slice(0,2)
+    const headline=focus.length===2?'你常'+focus.map(t=>t.label).join('，也会')+'。':'这一年，你怎样寻找答案？'
+    const highlight=traits[3].refs.at(-1)||focus[0]?.refs.at(-1)
+    const summary=highlight&&highlight.text.length<53?Number(highlight.date.slice(5,7))+' 月，你写道“'+highlight.text+'”':'每个维度选出最常出现的一种表达。展开原话，看看你当时在做什么。'
+    return `<div class="jByYear">
+       ${heading((ai?'本机分析  /  ':'')+year+' 年  /  '+scope.rows.length+' 条节选，共 '+scope.total+' 条发言',headline,summary)}
+       ${picker}
+      </div><div class="jTraits">${traits.map((item,i)=>`<article>
+        <div class="jMeta"><b>${x(item.name)}</b><span>${item.count} 条线索</span></div>
+        <h4>${x(item.label)}</h4><p>${x(item.detail)}</p>
+        ${item.refs.length?`<details ${i===0?'open':''}><summary>核对原话 · ${item.refs.length}</summary>${item.refs.map(ref).join('')}</details>`:''}
+      </article>`).join('')}</div>`
+  }
+  function chart(kind,label){
+    const records=changes[kind]
+    if(!records.length)return `<p>暂未找到足够的${label}线索。</p>`
+    const cols=groups.map(g=>`<span>${g.year} 年 <small>${g.rows.length} 条</small></span>`).join('')
+    return `<h4>${label}</h4><div class="jScroll"><div class="jMatrix" style="--cols:${groups.length};min-width:${120+groups.length*127}px">
+      <div class="jBars"><b>提及占比</b>${cols}</div>
+      ${records.map(item=>`<details><summary class="jBars"><b>${x(item.name)}</b>${item.counts.map((n,i)=>{
+        const total=groups[i].rows.length,pct=total?100*n/total:0
+        return `<span title="${total?n+' / '+total:'无可用节选'}"><i style="width:${pct}%"></i><em>${total?n+' 条 · '+Number(pct.toFixed(1))+'%':'无样本'}</em></span>`
+      }).join('')}</summary><div class="jSources">${item.refs.filter(Boolean).map(ref).join('')}</div></details>`).join('')}
+      </div></div>`
+  }
+  function trends(){
+    const dated=item=>[...new Set(sources(item).map(r=>r.date?.match(/^\d{4}(?=-)/)?.[0]).filter(Boolean))].sort()
+    const comparisons=ai&&!aiYear?ai.changes.filter(item=>dated(item).length>1):[]
+    const insights=comparisons.length?`<section class="jChanges">
+      ${comparisons.map(item=>`<article>
+        <small>GPT 深读　/　${dated(item).join(' → ')}</small>
+        <h4>${x(item.title)}</h4><p>${x(item.body)}</p>${evidence(item)}
+      </article>`).join('')}</section>`:ai?
+      `<p class="jNotice">${aiYear?'GPT 只读了 '+aiYear+' 年的发言。':'深读选取的证据不足以比较不同年份。'}跨年分析需要至少两个年份的原话。</p>`:''
+    if(groups.filter(g=>g.rows.length).length<2)return insights+heading('本机统计','还需要另一年的记录','至少两个年份有可用的发言节选时，这里会显示各年的提及占比。')
+    const top=changes.interests[0]||changes.skills[0]
+    const known=groups.map((g,i)=>g.rows.length?i:null).filter(i=>i!==null)
+    const first=known[0],last=known.at(-1)
+    const pct=i=>Number((top.counts[i]*100/groups[i].rows.length).toFixed(1))+'%'
+    const title=top?'“'+top.name+'”的提及占比，从 '+pct(first)+' 到 '+pct(last):'你关注的事，发生了哪些变化？'
+    return insights+heading((ai?'本机统计  /  ':'')+span+'  /  '+groups.length+' 个有记录的年份',title,
+      '每条发言在同一项里只计一次。占比按该年节选总数计算，反映讨论重心，不代表熟练程度。点选任一行查看当年的原话。')+
+      chart('interests','兴趣与话题')+chart('skills','技能实践')
+  }
+  function projectTools(){
+    return `<div class="jFilter"><label>选择项目<select id="jPick">
+      ${main?`<option value="ai" ${project===main?'selected':''}>GPT 主线 · ${x(main.name)}</option>`:''}
+      ${project===main||projects.includes(project)?'':'<option value="-1" selected>本机 · '+x(project.name)+'</option>'}
+      ${projects.map((p,i)=>`<option value="${i}" ${p===project?'selected':''}>${ai?'本机 · ':''}${x(p.name)}（${p.rows.length}）</option>`).join('')}</select></label>
+      ${rows.length?'<form id="jSearch"><input id="jKey" aria-label="搜索本机项目" maxlength="36" placeholder="在本机按标题或原话搜索" required autocomplete="off"><button>查找</button></form>':''}
+      <span id="jMsg" role="status"></span></div>`
+  }
+  function story(){
+    if(project===main){
+      const steps=ai.project.steps
+      return heading('GPT 深读  /  '+aiScope+'  /  '+steps.length+' 个节点',main.name,
+        '时间取自引用的发言，实际经历可能发生在更早的时候。')+projectTools()+
+        `<div class="jActions"><button id="jAll" aria-expanded="false">展开全部依据</button>
+        <button class="jBlue" id="jToFilm">看 GPT 编写的电影 →</button></div>
+        <ol class="jThread">${steps.map(step=>{
+          const dates=[...new Set(sources(step).map(r=>r.date).filter(Boolean))].sort()
+          const range=dates.length>1?`<span>至 ${x(dates.at(-1))}</span>`:''
+          return `<li><time>${x(dates[0]||'日期未知')}${range}</time><div><h4>${x(step.label)}</h4><p>${x(step.body)}</p>${evidence(step)}</div></li>`
+        }).join('')}</ol>`
+    }
+    const subset=project.rows
+    const points=journeyMilestones(subset)
+    const done=points.some(r=>journeyStage(r.text)==='成果')
+    return heading((ai?'本机分析  /  ':'')+subset[0].date+'   /   '+subset.at(-1).date,project.name,
+      '按相近的对话标题归组，也能跨对话搜索。仅还原节选中有记录的节点。'+(done?'找到了提及成果的原话。':'尚未识别到明确的成果记录。'))+projectTools()+
+      `<div class="jActions"><button id="jAll">${expanded?'收起至 '+points.length+' 个节点':'展开全部 '+subset.length+' 条发言'}</button>
+       <button class="jBlue" id="jToFilm">把这段经历拍成电影 →</button></div>
+       <ol class="jTimeline">${(expanded?subset:points).map((r,i)=>{
+         const stage=journeyStage(r.text)
+         return `<li><time>${r.date}</time><b data-stage="${stage}">${stage}</b><div>${x(r.text)}<small>${x(r.topic||'本人发言')}</small></div></li>`
+       }).join('')}</ol>`
+  }
+  function film(){
+    const written=project===main
+    draft=written?journeyAIFilm(ai,demo,!!reading.partial):journeyMovie(project,demo,!!reading.partial)
+    const prerecorded=standalone&&project===(main||projects[0])&&el('jClip')?.textContent.trim()
+    const stamp=i=>'0:'+String(Math.floor(cinemaCuts[i]*draft.duration)).padStart(2,'0')
+    const script=written?`<div class="jShots">
+      <h4>八幕剧本</h4>
+      ${ai.film.shots.map((shot,i)=>`<article><button data-jump-shot="${i}" aria-pressed="${i===0}"
+        title="${prerecorded?'播放':'预览'}第 ${i+1} 幕">
+        <time>${stamp(i)}</time><span>${x(shot.caption)}</span></button>
+        <p>${x(shot.voice)}</p>${evidence(shot)}</article>`).join('')}
+    </div>`:`<div class="jScript"><h4>八幕旁白</h4>${journeyVoice(draft).map((text,i)=>`<p><b>0${i+1}</b>${x(text)}</p>`).join('')}</div>`
+    const info=written?'GPT 剧本  /  '+aiScope:(ai?'本机编排  /  ':'')+draft.period+'  /  '+draft.total+' 条素材'
+    return heading(info+'  /  '+draft.duration+' 秒',draft.title,written?
+      '点选幕名可跳到对应画面。字幕和旁白由 GPT 根据原话改写，画面与中文语音在本机制作。':
+      prerecorded?'这部示例电影从纸桥实验的发言中选材，配有本机合成的中文旁白。':'从当前项目选取有日期的原话，按时间编排镜头。旁白由本机规则起草，导出前可逐句修改。')+
+      projectTools()+`<div class="jMovie"><div class="jScreen">${prerecorded?
+        '<video controls playsinline preload="metadata" aria-label="示例年度电影"></video>':
+        '<canvas width="1280" height="720" id="jCover" aria-label="电影封面"></canvas>'}
+      ${standalone?(prerecorded?'':'<p>这条故事线可在桌面试用版中生成影片。</p>'):
+        '<button class="jBlue" id="jEdit">进入剪辑室 · 预览和导出</button>'}
+      ${written?'<small>旁白可能含个人信息，请在分享前逐句核对。</small>':''}
+      </div>${script}</div>`
+  }
+  function bindFilm(){
+    const video=sheet.querySelector('video')
+    const buttons=[...sheet.querySelectorAll('[data-jump-shot]')]
+    const mark=i=>buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+    if(el('jEdit'))el('jEdit').onclick=()=>project===main?
+      cinemaEditor(reading.reports[state.result.year]||current(),state,draft):cinemaEditor(current(),null,draft)
+    if(video){
+      video.src=el('jClip').textContent.trim()
+      if(el('jPoster')?.textContent.trim())video.poster=el('jPoster').textContent.trim()
+      video.ontimeupdate=()=>mark(cinemaCuts.slice(1,-1).filter(f=>video.currentTime>=draft.duration*f).length)
+    }else cinemaPaint(el('jCover'),draft,3.4)
+    buttons.forEach((btn,i)=>btn.onclick=()=>{
+      mark(i)
+      const start=cinemaCuts[i]*draft.duration
+      if(video){
+        video.currentTime=start
+        video.play().catch(()=>{})
+      }else cinemaPaint(el('jCover'),draft,(start+cinemaCuts[i+1]*draft.duration)/2)
+      const screen=sheet.querySelector('.jScreen')
+      if(screen.getBoundingClientRect().top<0)screen.scrollIntoView({block:'center'})
+    })
+  }
+  function render(){
+    sheet.querySelector('video')?.pause()
+    root.querySelectorAll('[data-journey]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.journey===tab))
+      btn.onclick=()=>{tab=btn.dataset.journey;render()}
+    })
+    sheet.innerHTML=!rows.length&&!ai?heading('暂无可用节选','这份记录里没有合适的素材','可尝试导入带日期的个人对话，或返回首页试读三年示例。'):
+      ({portrait,project:story,changes:trends,film})[tab]()
+    if(el('jYear'))el('jYear').onchange=e=>{year=e.target.value==='ai'?'ai':Number(e.target.value);render()}
+    if(el('jPick'))el('jPick').onchange=e=>{
+      project=e.target.value==='ai'?main:projects[Number(e.target.value)]||project
+      expanded=false;render()
+    }
+    if(el('jSearch'))el('jSearch').onsubmit=e=>{
+      e.preventDefault()
+      const key=el('jKey').value.trim().toLowerCase()
+      const matches=key?rows.filter(r=>((r.topic||'')+'\n'+r.text).toLowerCase().includes(key)):[]
+      if(!matches.length){el('jMsg').textContent='没有匹配的发言，请换一个关键词。';return}
+      project={name:key,rows:matches};expanded=false;render()
+    }
+    if(el('jAll')&&project===main){
+      const proofs=[...sheet.querySelectorAll('.jProof')]
+      const toggle=el('jAll')
+      const update=()=>{
+        const all=proofs.every(p=>p.open)
+        toggle.textContent=all?'收起全部依据':'展开全部依据'
+        toggle.setAttribute('aria-expanded',String(all))
+      }
+      toggle.onclick=()=>{
+        const open=proofs.some(p=>!p.open)
+        proofs.forEach(p=>p.open=open)
+        update()
+      }
+      proofs.forEach(p=>p.ontoggle=update)
+    }else if(el('jAll'))el('jAll').onclick=()=>{expanded=!expanded;render()}
+    if(el('jToFilm'))el('jToFilm').onclick=()=>{tab='film';render()}
+    if(tab==='film'&&draft)bindFilm()
+    if(!standalone)modal.scrollTop=0
+  }
+  render()
+}
+
+// A fold running along the span increases the section depth. All distances here
+// are illustrative. Playback is a function of shot time, including the replay
+// in the three photographs. No clock, downloads or captured user images.
+function drawPaperBridge(g, scene, seconds, seed=0) {
+  const pi=Math.PI, sin=Math.sin, cos=Math.cos
+  const time=Math.max(0,seconds), phase=(seed>>>0)%323/37
+  const accent=['#2259cb','#205ca0','#314bc4','#285fcf'][(seed>>>0)%4]
+  const cream='#fff8d9',sun='#ffe264',red='#fb6447',navy='#152958'
+  const noisy=i=>{const a=sin(i*32.875+3487.459)*98324.12;return a-Math.floor(a)}
+  const sat=u=>Math.max(0,Math.min(1,u))
+  function ease(t,a,b){const k=sat((t-a)/(b-a));return k*k*(3-2*k)}
+  function draw(x,y,r,z,fn,alpha=1){
+    if(alpha<=0)return
+    g.save()
+    g.translate(x,y);g.rotate(r);g.scale(z,z);g.globalAlpha*=sat(alpha)
+    fn()
+    g.restore()
+  }
+  function grad(x,y,X,Y,...palette){
+    const a=g.createLinearGradient(x,y,X,Y)
+    palette.forEach((c,i)=>a.addColorStop(i/(palette.length-1),c))
+    return a
+  }
+  function glow(x,y,r,...palette){
+    const a=g.createRadialGradient(x,y,0,x,y,r)
+    palette.forEach((c,i)=>a.addColorStop(i/(palette.length-1),c))
+    return a
+  }
+  function rect(x,y,w,h,c,r=0){
+    g.fillStyle=c
+    if(!r){g.fillRect(x,y,w,h);return}
+    g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+  }
+  function oval(x,y,a,b,c,angle=0){
+    g.beginPath();g.ellipse(x,y,a,b,angle,0,pi*2);g.fillStyle=c;g.fill()
+  }
+  function paint(path,color,width=0,dash){
+    const p=typeof path==='string'?new Path2D(path):path
+    if(width){
+      g.lineWidth=width;g.strokeStyle=color
+      if(dash)g.setLineDash(dash)
+      g.stroke(p)
+      if(dash)g.setLineDash([])
+    }else{g.fillStyle=color;g.fill(p)}
+  }
+  function poly(v,c,w,d){
+    const p=new Path2D()
+    v.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y))
+    if(!w)p.closePath()
+    paint(p,c,w,d)
+  }
+  function flash(x,y,r,c){
+    draw(x,y,.15,r,()=>paint('M0 -1Q.09 -.08 .76 0Q.08 .09 0 1Q-.06 .08 -.76 0Q-.09 -.08 0 -1',c))
+  }
+  function surface(w,h,fn){
+    const original=g, layer=document.createElement('canvas')
+    layer.width=w;layer.height=h
+    try{
+      g=layer.getContext('2d');g.lineJoin='round';g.lineCap='round'
+      fn()
+    }finally{g=original}
+    return layer
+  }
+  const stock=drawPaperBridge.stock??={}
+  function grain(power){
+    const pix=g.getImageData(0,0,g.canvas.width,g.canvas.height)
+    let v=17
+    for(let i=0;i<pix.data.length;i+=4){
+      v=(Math.imul(v,1664525)+1013904223)|0
+      const d=v/2147483648*power
+      pix.data[i]+=d;pix.data[i+1]+=d;pix.data[i+2]+=d
+    }
+    g.putImageData(pix,0,0)
+  }
+
+  // Windows open onto the school courtyard. Light moves from morning to sunset.
+  function patio(dusk){
+    rect(0,0,1920,1080,dusk?
+      grad(0,0,0,1050,'#37437c','#aa699a','#f89468','#ffd673','#c17850'):
+      grad(0,0,0,810,'#318dd8','#8dd4fc','#daf1fc','#fff9bd'))
+    const sx=dusk?1630:1800,sy=dusk?375:121
+    rect(0,0,1920,935,glow(sx,sy,620,'#fff2aba1','#ffe78950','#ffac5e00'))
+    oval(sx,sy,dusk?112:77,dusk?112:77,dusk?'#fff4ab':'#ffffde')
+    for(let i=0;i<8;i++){
+      const x=800+noisy(90+i)*1250,y=110+noisy(i*17)*235+(dusk?100:0)
+      draw(x,y,-.04,.23+.4*noisy(i),()=>{
+        paint('M-450 15Q-374 -4 -225 -9Q-184 -92 -104 -60C-8 -192 151 -138 197 -36Q263 -54 301 -10L408 -7L422 1Z',dusk?'#ffe7bcb1':'#fff9dce6')
+        paint('M-247 34l360 -5 75 5z',cream)
+      })
+    }
+    for(let k=0;k<2;k++){
+      const p=[[0,890]]
+      for(let i=0;i<34;i++)p.push([66*i,418+k*62-noisy(i+k)*68+38*sin(i*.7+k)])
+      p.push([1970,890]);poly(p,dusk?['#b86e6b','#9d5b65'][k]:['#94c3d6','#81b0c6'][k])
+    }
+    for(let k=0;k<7;k++){
+      const x=200+k*316, y=(dusk?608:490)+44*noisy(12+k)
+      rect(x-3,y,317,330,dusk?'#754857':'#f7ce90')
+      rect(x-19,y-9,343,16,dusk?'#663857':'#b4734e')
+      rect(x-21,y-13,344,5,dusk?'#ffa161':'#fff0ac')
+      for(let i=0;i<4;i++)for(let j=0;j<6;j++){
+        const a=x+15+49*j,b=y+25+71*i
+        rect(a-3,b-3,39,45,dusk?'#673948':'#fff3bd')
+        rect(a,b,33,40,dusk?(noisy(j+i*7)>.54?'#ffb257':'#5d3554'):'#76a5b6')
+        rect(a+15,b,3,41,dusk?'#704751':'#e7d4a8')
+        rect(a,b+10,33,3,dusk?'#704751':'#e7d4a8')
+      }
+    }
+    const towerX=dusk?1810:1660
+    draw(towerX,dusk?462:327,0,.83,()=>{
+      const wall=dusk?'#8c4d4e':'#f6c588',shade=dusk?'#693653':'#cc854c'
+      rect(-78,2,156,355,wall);rect(-78,2,32,355,shade)
+      paint('M-107 24L0 -91L108 24Z',shade)
+      paint('M0 -91L109 24L36 24Z',dusk?'#c36740':'#ed7943')
+      rect(-99,24,199,12,dusk?'#593456':'#f7ecd0')
+      rect(-3,-135,6,47,shade);oval(0,-133,9,9,sun)
+      oval(5,116,62,62,shade);oval(5,116,53,53,dusk?'#ffce79':'#ffefc9')
+      for(let i=0;i<12;i++)oval(5+44*cos(i*pi/6),116+44*sin(i*pi/6),3,3,'#79573d')
+      paint(dusk?'M5 81V116L21 139':'M-24 99L5 116L26 88','#78513e',6)
+      for(let j=0;j<3;j++)rect(-47+j*40,197,26,135,shade,11)
+    })
+    // Tree canopy, light catching the uppermost leaves.
+    for(let j=0;j<3;j++){
+      const cols=dusk?[['#d66f40','#fdab54'],['#963c40','#c55538'],['#4d3450','#81364a']]:
+        [['#76ae62','#c9db67'],['#398e6f','#89b854'],['#336873','#489679']]
+      for(let i=0;i<68;i++){
+        const x=i*31,y=(dusk?686:551)+j*100+69*sin(i*.23+j)+75*noisy(j*345+i)
+        const r=38+55*noisy(i+j*7)
+        oval(x,y,r,r,cols[j][1])
+        oval(x-10,y+24,r,r,cols[j][0])
+        for(let h=0;h<7;h++)oval(x+r*.85*(noisy(i*11+h)-.5),y-r+21*noisy(i*21+h),12,6,cols[j][h%2],h)
+      }
+    }
+    if(dusk){
+      const ink='#392743'
+      // Distant schoolyard silhouettes and the railing.
+      for(let i=0;i<3;i++)rect(0,809+94*i,1920,10,ink)
+      for(let j=0;j<15;j++)rect(j*151,800,11,230,ink)
+      for(let j=0;j<27;j++){
+        const x=50+j*72+noisy(j)*42
+        draw(x,952+noisy(j)*65,(noisy(j+31)-.5)*.12,.56+.28*noisy(j+72),()=>{
+          oval(0,-152,27,32,ink)
+          if(j%3===2)oval(-23,-167,15,19,ink)
+          paint('M-35 -2L-29 -110Q-12 -143 18 -119Q32 -110 35 -4Z',ink)
+          paint(j%4?'M-19 -99L-53 -34M16 -99L44 -31':'M-15 -97L-65 -152L-70 -209M17 -102L61 -170L77 -209',ink,16)
+          paint('M-19 0L-23 130M16 0L25 130',ink,22)
+        })
+      }
+      rect(0,1006,1920,74,ink)
+      rect(0,0,1920,1080,glow(1636,397,660,'#ffdf8144','#fc7d3019','#ff982000'))
+      return
+    }
+    // Framing and reflected sun.
+    for(const x of [1030,1458,1886]){
+      rect(x-11,-20,48,850,grad(x-11,0,x+37,0,'#6f727d','#f3d9a9','#fffae6','#d19450'))
+      rect(x-14,0,6,860,'#667788')
+    }
+    for(const y of [131,661]){
+      rect(1030,y,900,28,grad(0,y,0,y+28,'#9195a2','#fff3bf','#f7c886'))
+      rect(1030,y,900,4,'#ffffdd')
+    }
+    rect(990,664,930,90,grad(0,670,0,760,'#f4bc75','#9f6a49','#516072'))
+    poly([[1248,0],[1387,0],[1086,655],[1039,655],[1039,426]],'#fffef11c')
+    poly([[1835,0],[1881,0],[1497,655],[1489,548]],'#fffef129')
+    rect(900,0,1020,712,glow(1834,63,603,'#fffac38a','#ffe39916','#ffefcd00'))
+  }
+
+  function laboratory(){
+    patio(false)
+    // Dark blue classroom board and graphite sketches, no lettering.
+    rect(0,0,1050,778,grad(1020,0,1050,0,'#6f3b29','#d88a45','#ffe89a','#80452a'))
+    rect(0,0,1019,720,grad(0,727,1042,0,'#132b50','#164469','#156480','#4c9492'))
+    for(let j=0;j<164;j++){
+      const x=noisy(489+j)*987,y=noisy(j*91)*699
+      paint('M'+x+' '+y+'q-29 18 -161 21','#ddfff009',3+noisy(j*23)*17)
+    }
+    draw(695,248,-.065,1,()=>{
+      const chalk='#fff7ca73'
+      paint('M-281 60L-139 -21L-37 57L71 -26L183 53L285 -30M-281 60L183 53M-209 -35L-139 -21L285 -30',chalk,4)
+      paint('M-282 92H188M-265 81L-280 92L-265 104M170 82L186 91L171 101','#e8ffc64c',3)
+      for(let j=0;j<4;j++)paint('M'+(-135+123*j)+' -90v45m-7 -9l7 10 7 -10',chalk,3)
+    },.62)
+    rect(0,678,1049,36,grad(0,678,0,714,'#f8c37d','#b05c2e','#613531'))
+    for(let i=0;i<5;i++)draw(621+i*75,670,(noisy(i)-.5)*.13,1,()=>rect(-30,-8,60,16,[cream,sun,'#ffc490','#d1f1ff',cream][i],5))
+    // A drafting triangle and chalk circular arc.
+    draw(893,527,-.26,1,()=>{
+      paint('M-114 -134L32 37H-128Z','#ffde7e88',5)
+      paint('M-96 -70L-19 14H-104Z','#ffde7e55',3)
+      for(let i=1;i<14;i++)paint('M'+(-129+i*11)+' 36v-9','#ffdd8d86',2)
+    })
+    // Sunlit maple tabletop and long window shadows.
+    rect(0,715,1920,365,grad(950,724,966,1080,'#af764c','#df9e58','#f1bb73','#d58744'))
+    for(let j=0;j<322;j++){
+      const x=noisy(j*147)*1920,y=714+noisy(j*37)*367
+      paint('M'+x+' '+y+'q78 -3 250 '+(noisy(j+8)*14-7),j%3?'#ffefb339':'#82402521',1+noisy(j)*3)
+    }
+    for(const y of [747,835,972]){
+      rect(0,y,1920,3,'#9c553d88');rect(0,y+4,1920,2,'#ffd99977')
+    }
+    poly([[1182,715],[1477,715],[949,1080],[467,1080]],'#fff69657')
+    poly([[1513,715],[1842,715],[1449,1080],[1026,1080]],'#fffabb75')
+    poly([[1900,715],[1920,715],[1920,1080],[1530,1080]],'#ffec935c')
+    for(let j=0;j<21;j++)oval(403+noisy(52+j)*582,792+noisy(j+66)*238,31+noisy(j)*24,8,'#39405013',-.3)
+    // A bottle with stems, a curling notebook and a sharpened yellow pencil.
+    draw(727,752,0,1,()=>{
+      oval(-98,0,146,23,'#6536455c')
+      paint('M-31 -226V-160Q-38 -142 -71 -123L-69 -9Q1 15 68 -8L71 -117Q42 -141 30 -160L31 -226Z','#a8e1e368')
+      paint('M-68 -83L70 -82L67 -12Q4 14 -68 -10Z','#69a8cb96')
+      paint('M55 -19L57 -103M-47 -124L-26 -153M-32 -211H28','#fff5ca8b',7)
+      for(let j=0;j<6;j++){
+        const x=252*noisy(17+j)-120,y=-295-107*noisy(j+88)
+        paint('M-7 -27 Q'+(-x*.55)+' -231 '+x+' '+y,'#4a7942',3)
+        draw(x,y,(x<0?-1:1)*1.2*noisy(18+j),1,()=>{
+          paint('M0 0 Q-48 -46 1 -113 Q58 -38 0 0',grad(0,0,38,-90,'#36664a','#8aab42','#dbe052'))
+          paint('M0 -7Q2 -68 2 -88','#fffbb47d',2)
+        })
+      }
+      rect(-38,-226,76,19,'#bbe5dd8b',4)
+    })
+    draw(775,959,-.11,.88,()=>{
+      paint('M-243 -69L132 -85L341 34L-77 72Z','#9b612f')
+      paint('M-237 -85L149 -101L334 15L-69 63Z','#fff6d9')
+      for(let i=0;i<9;i++)paint('M'+(-176+i*18)+' '+(-65+12*i)+'l310 -28','#5086b765',1.4)
+      draw(-15,-7,-.14,1,()=>{
+        rect(-138,0,275,21,'#63381e50',7);rect(-152,-11,295,22,'#ce681b')
+        rect(-152,-10,295,10,'#ffda41');rect(-150,-1,291,5,'#f99426')
+        rect(-162,-11,27,22,'#f07b59',3);rect(-139,-12,24,24,'#b1bdc4',2)
+        paint('M142 -11L182 0L142 11Z','#f8c990');paint('M168 -4L182 0L168 4Z','#273048')
+      })
+    })
+    grain(7)
+  }
+  // Oblique projection of the two supports, folded sheet and test loads.
+  const P=(x,z,h=0)=>[1387+.86*x+.49*z,539+.18*x-.48*z-h]
+  function books(){
+    for(const side of [-1,1]){
+      const cx=350*side
+      const [X,Y]=P(cx,0,-269)
+      oval(X-77,Y+18,270,98,'#713f3257',.07)
+      oval(X-4,Y+9,196,74,'#562f355a',.06)
+      for(let i=4;i>=0;i--){
+        const n=(i*3+(side+1))%5
+        const [color,shade,trim]=[
+          ['#2161d0','#153074','#7eceff'],['#ffb41e','#a44d1d','#ffe66f'],
+          ['#126391','#193767','#8bd5d1'],['#d34a32','#772137','#ffa64b'],
+          ['#265b8e','#18224c','#64b3dd']
+        ][n]
+        const x=cx+(i?(noisy(i+side*4)-.5)*38:0),w=115+i*2
+        const z=-188-(i?noisy(44+i*side)*32:0),a=x-w,b=x+w,f=z+385
+        const h=-54*i,d=h-53
+        const quad=(A,B,C,D,col)=>poly([P(...A),P(...B),P(...C),P(...D)],col)
+        quad([a,z,h],[b,z,h],[b,f,h],[a,f,h],grad(X-139,Y-294,X+117,Y-242,color,trim))
+        quad([a,z,h],[b,z,h],[b,z,d],[a,z,d],shade)
+        quad([b,z,h],[b,f,h],[b,f,d],[b,z,d],color)
+        quad([b,z+9,h-5],[b,f-7,h-5],[b,f-7,d+5],[b,z+9,d+5],grad(X+7,Y,X+220,Y,'#d99e55','#fff3cb','#f9da8d'))
+        for(let j=0;j<7;j++)poly([P(b,z+10,h-6-j*6),P(b,f-9,h-6-j*6)],'#ab602c60',1)
+        quad([a,z,h-3],[b,z,h-3],[b,z,d+8],[a,z,d+8],color)
+        for(const l of [a+20,a+29,b-16])poly([P(l,z,h-6),P(l,z,d+10)],sun,3)
+        poly([P(a,z,h-2),P(b,z,h-2),P(b,f,h-2)],trim,3)
+        poly([P(a+48,z,h-15),P(a+100,z,h-15)],cream,5)
+        poly([P(a+48,z,h-24),P(a+150,z,h-24)],trim,3)
+        if(i===0){
+          const [u,v]=P(b,z+100,h-28)
+          draw(u,v,.12,1,()=>paint('M0 0L26 -13Q35 1 34 16V87L17 72L1 90V27Q3 4 0 0',side>0?red:sun))
+        }
+      }
+    }
+  }
+  function coin(x,y,r=36){
+    draw(x,y,0,r/36,()=>{
+      const brass=grad(-36,0,36,0,'#974008','#f79e10','#ffed67','#e87908','#91450d')
+      oval(0,-1,36,12,'#98531d')
+      rect(-36,-12,72,11,brass)
+      oval(0,-1,36,11,brass)
+      for(let j=1;j<20;j++){
+        const a=cos(j*pi/20)*36,b=sin(j*pi/20)*11
+        poly([[a,b-10],[a,b-3]],'#aa501185',1.25)
+      }
+      oval(0,-12,36,12,'#fff9a1')
+      oval(0,-13,34,10,grad(-34,-12,35,-12,'#ffc039','#ffec77','#ffad00'))
+      oval(0,-13,26,8,'#e4981e')
+      oval(0,-12,24,7,'#ffdb4f')
+      paint('M-15 -13H-5L0 -17L5 -13H15L7 -11L9 -8L0 -10L-9 -8L-7 -11Z','#d67e16')
+    })
+  }
+  function cup(x,y,t){
+    draw(x,y,0,1,()=>{
+      oval(0,-1,77,19,'#26446c77')
+      oval(0,-182,92,28,cream)
+      oval(0,-181,86,21,grad(-87,0,86,0,'#7e4e2c','#bf9054','#ffdc8a'))
+      for(let i=0;i<3;i++){
+        const f=sat((t-.15-i*.79)/.66)
+        draw(0,0,0,1,()=>coin((i-1)*33,-438+290*f*f,28),ease(f,0,.23))
+      }
+      const body='M-92 -182C-78 -149 78 -149 92 -182L67 -7C60 18 -60 18 -67 -7Z'
+      paint(body,grad(-89,0,89,0,navy,accent,'#267de9','#6dcaff'))
+      paint('M-89 -163C-58 -132 58 -132 89 -163L86 -145C51 -119 -51 -119 -86 -145Z',sun)
+      paint('M-69 -24Q-4 3 69 -24L67 -7C60 18 -60 18 -67 -7Z',cream)
+      paint('M-92 -182C-78 -149 78 -149 92 -182','#fff6cc',9)
+      oval(0,-79,37,39,cream)
+      paint('M0 -109L8 -88L30 -87L13 -71L18 -51L0 -63L-18 -51L-13 -71L-30 -87L-8 -88Z','#ffb81f')
+      paint('M-56 -116L-50 -56','#6ebbfd83',4)
+      paint('M66 -112L59 -54','#fffed66b',7)
+    })
+  }
+
+  function experiment(s,t){
+    books()
+    // Two short bends along the long edges keep the middle sheet flat.
+    // The subsequent accordion is a separate experiment.
+    if(s===6){
+      const theta=1.49*ease(t,.2,2.12)
+      const face=(z,h)=>[P(-324,z,h),P(324,z,h)]
+      function sheet(a,b,fill){
+        poly([...a,...b.slice().reverse()],fill)
+        poly(b,'#2c5fa6',2)
+      }
+      const dz=57*cos(theta),dh=57*sin(theta)
+      sheet(face(171+dz,dh),face(171,0),grad(1113,0,1665,0,'#76b9ef','#d8eeff'))
+      sheet(face(171,0),face(-171,0),grad(1095,0,1689,0,'#b6deff','#f8fffc','#fffde8','#fffaca'))
+      for(const z of [-171,171])draw(0,0,0,1,()=>poly(face(z,0),red,4,[11,9]),1-ease(t,1.3,2.5))
+      for(let j=0;j<5;j++){
+        const [x,y]=P((j-2)*91,0)
+        const f=sat((t-2.22-j*.54)/.5)
+        draw(0,0,0,1,()=>{
+          oval(x-7,y+3,47,14,'#203e6755')
+          coin(x,y-294*(1-f*f),36)
+        },ease(f,0,.2))
+      }
+      sheet(face(-171,0),face(-171-dz,dh),grad(1095,0,1689,0,'#2355af','#81b6f3','#c4ebfc'))
+      return
+    }
+    const folded=s===1||s===5?0:s===2?ease(t,.25,2.91):1
+    const angle=folded*.81
+    const dz=57*cos(angle),rise=57*sin(angle)
+    const sag=s===1?48*ease(t,.87,1.42)+103*ease(t,2.09,2.76):0
+    const bend=x=>-sag*Math.pow(sat(1-(x/235)**2),2)
+    // Allow both ends of the sheet to slip inwards as the span sags.
+    let halfSpan=324
+    if(sag>0)for(let i=0;i<235;i+=5)halfSpan+=5-Math.hypot(5,bend(i+5)-bend(i))
+    const face=(index,x,dh=0)=>P(x,(index-4)*dz,bend(x)+(index%2)*rise+dh)
+    for(const side of [-1,1]){
+      const a=side*235,b=side*halfSpan
+      poly([face(0,a),face(8,a),face(8,b-25,-5),face(0,b-25,-5)],'#1024598c')
+    }
+    const trace=j=>{
+      const p=[face(j,-halfSpan)]
+      if(sag>0)for(let x=-235;x<=235;x+=10)p.push(face(j,x))
+      p.push(face(j,halfSpan));return p
+    }
+    for(let j=7;j>=0;j--){
+      const a=trace(j),b=trace(j+1)
+      const shape=[...a,...b.slice().reverse()]
+      poly(shape,grad(1095,0,1689,0,'#b6deff','#f8fffc','#fffde8','#fffaca'))
+      if(j%2===0)draw(0,0,0,1,()=>{
+        poly(shape,grad(1150,0,1658,0,'#71a8df','#96c9ef','#c2e5ff','#e2f1ff'))
+        const [x,y]=a[0]
+        poly(shape,grad(x,y,x+15,y-63,'#1c4b90cc','#2258a644','#b7e5fc00','#fffbd13b'))
+      },folded)
+      if(sag>0)poly(shape,grad(1270,0,1480,0,'#2863ac00','#3560a445','#2863ac00'))
+      if(j===0||folded>0){
+        poly(a,j%2?'#ffffeb':'#4468a2',j%2?3:1.6)
+        poly([a[a.length-1],b[b.length-1]],'#fffdda',3)
+      }
+      if(s===2&&j>0)draw(0,0,0,1,()=>poly(a,j%2?accent:'#e57420',2.5,[12,10]),1-ease(t,1.3,2.6))
+    }
+    poly(trace(0),'#fffbd7',4)
+    if(s===1){
+      const [x,y]=P(0,0,-sag)
+      draw(0,0,0,1,()=>poly([P(-235,-228),P(235,-228)],'#ffd86c',3,[10,10]),ease(t,1.05,1.56))
+      draw(0,0,0,1,()=>oval(x-8,y+2,54,16,'#34397062'),ease(t,.23,.87))
+      for(let j=0;j<2;j++){
+        const start=.17+j*1.22,f=sat((t-start)/.7)
+        const drop=j?347:314
+        draw(0,0,0,1,()=>coin(x+7*j,y-13*j-drop*(1-f*f),43),ease(t,start,start+.21))
+      }
+    }
+    if(s===3){
+      for(const side of [-1,1]){
+        const [x,y]=P(166*side,side*20,rise)
+        oval(x-10,y+7,55,18,'#25458c66')
+        for(let j=0;j<(side>0?4:3);j++)coin(x+5*cos(j*4),y-12*j,42)
+      }
+      cup(...P(0,0,rise+3),t)
+    }
+  }
+  function plane(x,y,r,z){
+    draw(x,y,r,z,()=>{
+      paint('M-115 -72L146 -11L-59 -7Z',cream)
+      paint('M-59 -7L146 -11L-45 47Z','#2156ac')
+      paint('M-59 -7L146 -11L-80 24Z','#6aa8ef')
+      paint('M-45 47L-20 4L146 -11Z','#143d94')
+      paint('M-107 16L146 -11L-33 1Z','#fff')
+      paint('M-118 5L146 -11L-46 31Z',grad(-90,0,80,0,'#fef9ec','#ffdf6a','#ffb526'))
+      paint('M-115 -72L146 -11L-118 5','#fffef4',2)
+    })
+  }
+  function exhibition(){
+    stock.dusk??=surface(1920,1080,()=>{patio(true);grain(7)})
+    g.drawImage(stock.dusk,0,0)
+    const line=x=>289-((x-1350)/114)**2
+    const string=[]
+    for(let x=-70;x<2010;x+=20)string.push([x,line(x)])
+    poly(string,'#442338',5)
+    const banner=[]
+    for(let i=0;i<23;i++){
+      const x=i*96+14,y=179-.00021*(x-1230)**2
+      banner.push([x,y])
+      const flag=43+15*sin(time*3+i+phase)
+      draw(x,y,-.00042*(x-1230),1,()=>{
+        const ink=[red,sun,accent,cream,'#49bbb4'][i%5]
+        poly([[-40,0],[40,0],[flag-46,89+11*sin(i+time*2.9)]],ink)
+        poly([[-40,0],[flag-46,89+11*sin(i+time*2.9)],[-19,0]],'#49233730')
+      })
+    }
+    poly(banner,'#482943',4)
+    const key=accent+scene
+    if(stock.photoColor!==key){
+      stock.photos=(scene===8?[3,0,1]:[1,0,3]).map(s=>surface(560,406,()=>{
+        g.scale(.52,.52);g.translate(-850,-215)
+        g.drawImage(stock.room,0,0)
+        experiment(s,4)
+      }))
+      stock.photoColor=key
+    }
+    for(let i=0;i<3;i++){
+      const x=[993,1796,1390][i],y=line(x)
+      const scale=i===2?1:.71
+      draw(x,y,[.151,-.168,-.071][i]+.025*sin(time*1.9+i+phase),scale,()=>{
+        rect(-298,27,611,517,'#46233e50',4)
+        rect(-304,5,608,512,'#fff5d6',4)
+        rect(-281,29,562,408,'#cba071')
+        g.drawImage(stock.photos[i],-280,30)
+        rect(-280,30,560,406,grad(-305,10,107,450,'#fff6ca4a','#ffba2e03','#9a311326'))
+        draw(0,478,0,.62,()=>{
+          for(let j=-2;j<=2;j++)flash(j*68,0,25-6*Math.abs(j),i===2?'#db8418':accent)
+        })
+        draw(0,-4,.02,1,()=>{
+          rect(-14,-34,32,88,'#88412c',5)
+          rect(-17,-34,27,85,'#ffbc61',3)
+          rect(-11,-34,4,80,'#ffe29f')
+          oval(-4,0,7,7,'#744237')
+        })
+      })
+    }
+    const t=Math.min(1.21,time/6)
+    plane(1086+789*t,800-548*t*t-30*sin(t*4.6),-.19-.64*t,.83-.30*t)
+  }
+  g.save()
+  try{
+    g.lineJoin='round';g.lineCap='round'
+    stock.room??=surface(1920,1080,laboratory)
+    const zoom=1+.045*ease(time,0,8)
+    draw(1390*(1-zoom),547*(1-zoom),0,zoom,()=>{
+      if(scene===4||scene===8)exhibition()
+      else{
+        g.drawImage(stock.room,0,0)
+        if(scene===7){
+          experiment(1,4)
+          draw(1412,260+9*sin(time*1.6),-.052,1,easingBubble,ease(time,.6,1.05))
+          function easingBubble(){
+            paint('M-60 -92H70Q129 -92 129 -35V20Q129 76 70 76H21L-8 114L-12 76H-60Q-120 76 -120 15V-34Q-120 -92 -60 -92',cream)
+            paint('M-23 -33C-26 -75 62 -73 32 -28Q0 -8 0 6',navy,15)
+            oval(0,33,9,9,accent)
+          }
+        }else experiment(scene,time)
+        if(scene===0){
+          const t=sat(time/7)
+          draw(0,0,0,1,()=>{
+            paint('M716 454C1031 280 1175 393 1108 301C1054 231 1024 414 '+(1276+317*t)+' '+(303-91*t+28*sin(t*6)),cream,3,[9,15])
+          },.8)
+          plane(1367+315*t,284-91*t+28*sin(t*6),-.29+cos(t*7)*.13,1.07-.22*t)
+        }
+        if(scene===2){
+          draw(0,0,0,1,()=>{
+            for(const a of [-1,1]){
+              const [x,y]=P(0,a*(325-50*ease(time,.12,2.68)),95)
+              draw(x,y,-.5+(a>0?pi:0),1,()=>{
+                paint('M-71 0L-11 0L-25 -15M-11 0L-25 15',navy,12)
+                paint('M-71 0L-11 0L-25 -15M-11 0L-25 15',sun,7)
+              })
+            }
+          },1-ease(time,2,2.87))
+        }
+        if(scene!==1&&scene!==7){
+          for(let j=0;j<4;j++){
+            const r=18*Math.pow(.5+.5*cos(time*3+j+phase),4)
+            flash([1212,1565,1587,1140][j],[425,500,510,391][j]-(scene===3?84:0),r+1,cream)
+          }
+        }
+      }
+      for(let j=0;j<61;j++){
+        const x=780+1152*noisy(j*12)+18*sin(j+time*.7)
+        const y=998*noisy(j*14)+25*cos(j+time*.61+phase)
+        oval(x,y,1+2*noisy(j*44),1+3*noisy(j*44),'#fff1bf96',.35)
+      }
+    })
+  }finally{g.restore()}
+}
+
+// Turn one verified deep-read screenplay into an editable offline film. Evidence
+// determines the artwork but is never copied verbatim into subtitles or speech.
+const cinemaStoryScenes={
+  auto:'按内容配景',cover:'纸桥与飞机',plain:'架起平纸',fall:'硬币落下',
+  fold:'手风琴折痕',load:'承重测试',exhibit:'黄昏展览',letter:'片尾来信'
+}
+function journeyAIFilm(ai,demo=false,partial=false){
+  const {film}=ai
+  if(!Array.isArray(film?.shots)||film.shots.length!==8)throw Error('这份剧本缺少完整的八幕分镜。')
+  const aiShots=film.shots
+  const refs=new Map()
+  const lines=[],scenes=[]
+  for(const shot of aiShots){
+    const sources=shot.refs.filter(src=>src.role==='user'&&typeof src.excerpt==='string')
+    for(const r of sources)refs.set(JSON.stringify([r.date,r.chat,r.excerpt]),r)
+    lines.push({text:shot.caption,date:''})
+    const text=sources.map(r=>r.excerpt).join(' ')
+    scenes.push(/纸桥/.test(text)&&/塌|没撑|失败/.test(text)?'fallen':cinemaDraft({year:0},null,sources).theme)
+  }
+  const all=[...refs.values()]
+  const labels=[...new Set(all.map(r=>r.date?.match(/^\d{4}/)?.[0]).filter(Boolean))].sort()
+  const period=labels.length>1?labels[0]+' — '+labels.at(-1):labels.length?labels[0]+' 年':'所选片段'
+  const seed=Array.from(film.title).reduce((n,c)=>(Math.imul(31,n)+c.codePointAt(0))>>>0,17)
+  const dominant=cinemaDraft({year:0},null,all).theme
+  return {
+    aiShots,title:film.title,ending:film.ending,project:true,deep:true,period,
+    demo:!!demo,partial:!!partial,year:labels.length===1?Number(labels[0]):0,
+    total:all.length,seed,lines,scenes,skills:[],theme:'auto',duration:60,tall:false,
+    score:dominant==='game'?'pixel':'piano'
+  }
+}
+
+// A shot's caption and spoken line have separate authorship from its source.
+// There is deliberately no fallback that can substitute a person's own words.
+function cinemaStoryForm(draft,stages,localSpeech){
+  const fields=draft.aiShots.map((shot,i)=>{
+    const tag=stages[i]
+    const opts=Object.entries(cinemaStoryScenes).map(([scene,label])=>
+      '<option value="'+scene+'"'+(scene===shot.scene?' selected':'')+'>'+label+'</option>').join('')
+    const refs=shot.refs.filter(r=>r.role==='user')
+    const evidence=refs.length?'<details><summary>核对 '+refs.length+' 条发言</summary>'+refs.map(ref=>
+      '<p><time>'+txt(ref.date)+'</time>'+txt(ref.excerpt)+'</p>').join('')+'</details>':''
+    const title=i===0?'<label class="cinText">片名<input id="cinTitle" maxlength="24" autocomplete="off"></label>':
+      i===7?'<label class="cinText">片尾<input id="cinEnd" maxlength="24" autocomplete="off"></label>':''
+    return '<section class="cinStoryRow">'+
+      '<div><button type="button" data-jump="'+i+'" aria-label="预览'+tag+'">▶　0'+(i+1)+'　'+tag+'</button>'+
+      '<select id="cinScene'+i+'" aria-label="'+tag+'画面">'+opts+'</select></div>'+
+      title+'<label class="cinText">字幕<textarea id="cinText'+i+'" rows="2" maxlength="46" aria-label="'+tag+'字幕" spellcheck="false" autocomplete="off"></textarea></label>'+
+      '<label class="cinText">旁白<textarea id="cinSpeech'+i+'" rows="2" maxlength="64" aria-label="'+tag+'旁白" spellcheck="false" autocomplete="off"></textarea></label>'+
+      evidence+'</section>'
+  }).join('')
+  return '<div class="cinStoryChecks">'+
+    '<label class="cinSwitch"><input type="checkbox" id="cinQuotes" checked>使用 GPT 剧本</label>'+
+    '<label class="cinSwitch"><input type="checkbox" id="cinVoice">中文旁白</label></div>'+
+    '<small id="cinHelp">'+(localSpeech?'旁白用本机语音朗读。':'本机未启用离线中文语音，可阅读和编辑旁白。')+
+    '关掉剧本后仅保留通用画面和所选配乐。</small>'+
+    '<div id="cinScript">'+fields+'<button type="button" id="cinResetVoice">还原八幕原始旁白</button></div>'
+}
+
+// Precomputed GPT response for journeySample() only. No account or live request.
+function paperBridgeExample(){return {"model":"gpt-6.3-astra","demo":true,"angle":"combined","result":{"year":0,"counts":{"chats":42,"user":84,"assistant":0,"unknown":0,"alt":0,"empty":0,"unrecognized":0,"characters":2132},"total":2,"merged":0,"journal":[],"journey":{"sampled":28,"portrait":[{"name":"思维方式","refs":[{"date":"2024-03-07","role":"user","chat":3,"excerpt":"第一枚硬币还在桥上。放到第二枚，纸桥就塌了。"},{"date":"2024-04-11","role":"user","chat":5,"excerpt":"我把教案改成一个问题。谁能让这张纸再多托住一枚硬币？"},{"date":"2025-03-28","role":"user","chat":18,"excerpt":"我剪了个小纸托，复测时每次都对准桥的正中间。"}],"label":"把问题放进实验","detail":"纸桥在第二枚硬币落下时塌了，你把教案改成一个问题，问谁能让纸再多托住一枚。后来复测，你剪了个小纸托，让每次放硬币的位置都对准桥面正中。"},{"name":"学习习惯","refs":[{"date":"2025-04-18","role":"user","chat":19,"excerpt":"能举个例子吗？我想弄懂网页每次刷新是怎么计算时间的。"},{"date":"2026-02-27","role":"user","chat":30,"excerpt":"我写了一个实验记录网页，想让学生输完数据就看到散点图。"},{"date":"2026-04-09","role":"user","chat":33,"excerpt":"我给网页加了导出按钮，先用空表和满表各测试一次。"}],"label":"借例子弄懂原理","detail":"你想弄懂网页每次刷新时怎样计算时间，先请人举个例子。后来给实验记录网页加了导出按钮，你用空表和满表各测了一次。"},{"name":"创造力","refs":[{"date":"2025-01-09","role":"user","chat":15,"excerpt":"音乐教室里有架手风琴。我想把纸桥也折成那个样子。"},{"date":"2025-01-09","role":"user","chat":15,"excerpt":"我把纸折成了手风琴。放到第十枚硬币，桥还站着。"}],"label":"从手风琴想到纸桥","detail":"音乐教室里的手风琴让你想到一种折法。你把纸折成手风琴的样子，放到第十枚硬币，桥还站着。"},{"name":"决策偏好","refs":[{"date":"2026-06-11","role":"user","chat":36,"excerpt":"我们决定保留最大承重，再加一栏，记录每次失败的原因。"},{"date":"2026-10-29","role":"user","chat":40,"excerpt":"有个学生问，没撑过第二枚硬币的纸桥，也可以参展吗？"},{"date":"2026-10-29","role":"user","chat":40,"excerpt":"我决定撤掉入口的承重排行榜，把那座失败的纸桥摆进展柜。"}],"label":"给失败留位置","detail":"你们决定保留最大承重，另加一栏记下每次失败的原因。筹备展览时，有学生问塌掉的桥能否参展，你决定撤掉入口的承重排行榜，把那座桥摆进展柜。"}],"project":{"title":"从一张纸到一场纸桥展览","steps":[{"refs":[{"date":"2024-01-12","role":"user","chat":1,"excerpt":"我想让学生用一张 A4 纸搭一座桥。"},{"date":"2024-01-12","role":"user","chat":1,"excerpt":"讲台上刚好有两本物理书，我先把它们分开十五厘米。"},{"date":"2024-03-07","role":"user","chat":3,"excerpt":"第一枚硬币还在桥上。放到第二枚，纸桥就塌了。"}],"label":"搭起纸桥","body":"我把两本物理书分开十五厘米。放到第二枚硬币，纸桥就塌了。"},{"refs":[{"date":"2024-09-10","role":"user","chat":10,"excerpt":"我把桥面两边各折起一厘米，这次纸桥托住了五枚硬币。"}],"label":"折起两边","body":"我把桥面两边各折起一厘米，这次托住了五枚硬币。"},{"refs":[{"date":"2024-12-19","role":"user","chat":14,"excerpt":"今天完成了这学期的纸桥实验。最初塌掉的那座还夹在物理书里。"}],"label":"留下旧桥","body":"学期实验结束时，最初塌掉的纸桥还夹在物理书里。"},{"refs":[{"date":"2025-01-09","role":"user","chat":15,"excerpt":"音乐教室里有架手风琴。我想把纸桥也折成那个样子。"},{"date":"2025-01-09","role":"user","chat":15,"excerpt":"我把纸折成了手风琴。放到第十枚硬币，桥还站着。"}],"label":"试手风琴折法","body":"我把纸折成手风琴的样子，放到第十枚硬币，桥还站着。"},{"refs":[{"date":"2025-03-28","role":"user","chat":18,"excerpt":"我剪了个小纸托，复测时每次都对准桥的正中间。"},{"date":"2025-10-15","role":"user","chat":26,"excerpt":"根据他们的反馈，我把测试规则改成每隔三秒放一枚。"}],"label":"调整测法","body":"我用小纸托对准桥面正中，后来根据反馈改成每隔三秒放一枚。"},{"refs":[{"date":"2026-02-27","role":"user","chat":30,"excerpt":"我写了一个实验记录网页，想让学生输完数据就看到散点图。"},{"date":"2026-06-11","role":"user","chat":36,"excerpt":"我们决定保留最大承重，再加一栏，记录每次失败的原因。"}],"label":"记录失败","body":"我写了实验记录网页。后来我们决定保留最大承重，加一栏记失败原因。"},{"refs":[{"date":"2026-10-29","role":"user","chat":40,"excerpt":"我决定撤掉入口的承重排行榜，把那座失败的纸桥摆进展柜。"},{"date":"2026-12-11","role":"user","chat":42,"excerpt":"今天我们终于办成了纸桥展览。孩子们进门先看见那座塌掉的桥。"},{"date":"2026-12-11","role":"user","chat":42,"excerpt":"我最难忘的，是那座失败的纸桥也被摆进了展柜。"}],"label":"旧桥进展柜","body":"我决定撤掉入口的承重排行榜。展览办成那天，孩子们进门先看见塌掉的桥。"}]},"changes":[{"refs":[{"date":"2024-09-10","role":"user","chat":10,"excerpt":"我把桥面两边各折起一厘米，这次纸桥托住了五枚硬币。"},{"date":"2025-03-28","role":"user","chat":18,"excerpt":"我剪了个小纸托，复测时每次都对准桥的正中间。"},{"date":"2025-10-15","role":"user","chat":26,"excerpt":"根据他们的反馈，我把测试规则改成每隔三秒放一枚。"}],"title":"从改折法到改测法","body":"2024年，你折起桥面两边，试着让纸桥多托住几枚硬币。2025年，你也开始调整测试方法，用纸托固定放置位置，又规定每隔三秒放一枚。"},{"refs":[{"date":"2025-09-04","role":"user","chat":24,"excerpt":"我想把实验课变成一场听证会，让每组替自己的测试方法辩护。"},{"date":"2026-01-08","role":"user","chat":29,"excerpt":"今年我想让学生自己设计纸桥的承重测试。"}],"title":"从替测法辩护到自己设计测试","body":"2025年，你想把实验课办成听证会，让各组为自己的测法辩护。2026年，你想把承重测试的设计也交给学生。这两次设想后来如何实施，记录里没有说明。"},{"refs":[{"date":"2024-12-19","role":"user","chat":14,"excerpt":"今天完成了这学期的纸桥实验。最初塌掉的那座还夹在物理书里。"},{"date":"2026-10-29","role":"user","chat":40,"excerpt":"我决定撤掉入口的承重排行榜，把那座失败的纸桥摆进展柜。"},{"date":"2026-12-11","role":"user","chat":42,"excerpt":"今天我们终于办成了纸桥展览。孩子们进门先看见那座塌掉的桥。"}],"title":"从夹在书里到摆在入口","body":"2024年学期结束时，最初塌掉的纸桥还夹在物理书里。2026年，你决定撤掉入口的排行榜，展览开幕时，孩子们最先看到的是塌掉的桥。"}],"film":{"title":"夹在物理书里的桥","ending":"它也能参展吗？","shots":[{"scene":"cover","refs":[{"date":"2024-12-19","role":"user","chat":14,"excerpt":"今天完成了这学期的纸桥实验。最初塌掉的那座还夹在物理书里。"}],"voice":"我的物理书里，夹着一座塌掉的桥。","caption":"夹在物理书里的桥"},{"scene":"plain","refs":[{"date":"2024-01-12","role":"user","chat":1,"excerpt":"讲台上刚好有两本物理书，我先把它们分开十五厘米。"}],"voice":"起初，我把讲台上的两本物理书分开十五厘米。","caption":"两本书之间"},{"scene":"fall","refs":[{"date":"2024-03-07","role":"user","chat":3,"excerpt":"第一枚硬币还在桥上。放到第二枚，纸桥就塌了。"}],"voice":"第一枚硬币还在桥上。放到第二枚，桥就塌了。","caption":"没撑过第二枚"},{"scene":"fold","refs":[{"date":"2024-09-10","role":"user","chat":10,"excerpt":"我把桥面两边各折起一厘米，这次纸桥托住了五枚硬币。"}],"voice":"我把桥面两边各折起一厘米。这回，托住了五枚。","caption":"桥面两边的折痕"},{"scene":"load","refs":[{"date":"2025-01-09","role":"user","chat":15,"excerpt":"音乐教室里有架手风琴。我想把纸桥也折成那个样子。"},{"date":"2025-01-09","role":"user","chat":15,"excerpt":"我把纸折成了手风琴。放到第十枚硬币，桥还站着。"}],"voice":"后来我照着手风琴的样子折。放到第十枚，桥还站着。","caption":"手风琴给的主意"},{"scene":"auto","refs":[{"date":"2026-09-10","role":"user","chat":38,"excerpt":"我想把纸桥实验办成一场展览。第一件展品该放什么？"},{"date":"2026-10-29","role":"user","chat":40,"excerpt":"有个学生问，没撑过第二枚硬币的纸桥，也可以参展吗？"}],"voice":"筹备展览时，有个学生问我，那座塌掉的桥能不能参展。","caption":"学生惦记着那座桥"},{"scene":"exhibit","refs":[{"date":"2026-10-29","role":"user","chat":40,"excerpt":"我决定撤掉入口的承重排行榜，把那座失败的纸桥摆进展柜。"},{"date":"2026-12-11","role":"user","chat":42,"excerpt":"今天我们终于办成了纸桥展览。孩子们进门先看见那座塌掉的桥。"},{"date":"2026-12-11","role":"user","chat":42,"excerpt":"我最难忘的，是那座失败的纸桥也被摆进了展柜。"}],"voice":"我决定撤掉入口的排行榜。孩子们进门先看见它。","caption":"展柜里，塌掉的桥"},{"scene":"letter","refs":[{"date":"2026-10-29","role":"user","chat":40,"excerpt":"有个学生问，没撑过第二枚硬币的纸桥，也可以参展吗？"}],"voice":"它也能参展吗？","caption":"它也能参展吗？"}]}}}}}
+
+// Offline editor. Only the original message (never an AI-written summary) can
+// supply a line of dialogue. The whole draft is scoped to the open report.
+function cinemaDraft(b, result, rows=b.cinemaRows||[]) {
+  const year=Number(b.year)||0
+  if(result && Number(result.year)!==year)result=null
+  const story=result?.reports?.story||result?.report
+  const growth=result?.growth
+  // Conservative screening before excerpting. This cannot replace the owner's review.
+  const sensitive=/[@＠<>\u0000\u202a-\u202e\u2066-\u2069]|https?:|www\.|(?:[\d][\s().+-]*){7}|[\da-z_-]{24}|(?:sk|ghp|ghs|gho|xoxb)[_-][a-z0-9_-]+|\b(?:password|secret|bearer|api[ _-]?key|access[ _-]?token)\b|(?:token|key|pwd)\s*[:=：]|密码|口令|密钥|私钥|验证码|身份证|银行卡|家庭住址|地址[：:]|电话[：:]|手机号|联系方式|微信号|学号|病历|诊断书|住在|我叫|姓名[：:]|[路街巷]\d+号|\/(?:Users|home)\/|[a-z]:\\/i
+  const unsafe=text=>sensitive.test(text.normalize('NFKC'))
+  const dateOf=ts=>{
+    if(!Number.isFinite(ts))return ''
+    const d=new Date(ts)
+    return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
+  }
+  const entries=new Map()
+  function add(row,weight){
+    if(!row||row.role&&row.role!=='user')return
+    const raw=row.excerpt??row.text
+    if(typeof raw!=='string'||raw.length>12000||unsafe(raw))return
+    const text=raw.trim().slice(0,1200)
+    const date=row.date||dateOf(row.ts)
+    if(date&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||year&&Number(date.slice(0,4))!==year))return
+    if(!text||/^```|^\s*[\[{]["']|^#{1,6} |^(?:system|assistant|user|系统|用户|助手)\s*[:：]/i.test(text))return
+    const key=date+'\n'+text
+    const saved=entries.get(key)
+    if(saved)saved.weight=Math.max(weight,saved.weight)
+    else entries.set(key,{date,text,weight})
+  }
+  for(const row of rows)add(row,0)
+  // Opened demos or older reports may only retain the local statistics samples.
+  if(!rows.length){
+    add(b.first,0)
+    for(const f of b.frames||[]){add(f.first,0);add(f.last,0)}
+    add(b.last,0)
+  }
+  function evidence(source,weight){
+    if(source?.role==='user')add(source,weight)
+  }
+  for(const skill of b.practice||[])for(const ref of skill.refs||[])evidence(ref,1)
+  for(const entry of [...(growth?.skills||[]),...(growth?.notes||[])]){
+    for(const ref of entry.refs||[])evidence(ref,2)
+  }
+  for(const report of Object.values(result?.reports||{})){
+    for(const c of report.chapters||[])evidence(c.source,3)
+  }
+  for(const c of story?.chapters||[])evidence(c.source,4)
+  const journal=result?.journal||[]
+  const size=Math.min(journal.length,200)
+  for(let i=0;i<size;i++){
+    const index=Math.round(i*(journal.length-1)/Math.max(1,size-1))
+    evidence(journal[index].source,4)
+  }
+  const records=[...entries.values()].sort((x,y)=>x.date.localeCompare(y.date))
+  // Vote by distinct utterances, not by raw occurrences inside a large paste.
+  // Keep the scene category separate from topic labels shown to the viewer.
+  const themes={
+    game:['游戏里的那些尝试',/游戏|关卡|玩家|试玩|通关|复活点|过关|像素小人|手柄|摇杆|跳跃|起跳|金币|存档|\b(gaming|games?|gameplay|godot|unity|playtest)\b/i,[
+      ['玩法设计',/玩法|游戏|玩家/],['动作手感',/手感|起跳|跳跃|碰撞/],['关卡引导',/关卡|金币|教程|新手引导/],['试玩反馈',/试玩|通关|过关/],['像素美术',/像素/],['声音设计',/音效|声音|配乐/],['代码调试',/调试|脚本|代码/]]],
+    physics:['物理课上的问号',/物理课|力学|物理实验|物理老师|摆球|单摆|摆长|钢球|浮力|压强|电路|电流|电阻|加速度|折射|光学|磁场|重力|动能|势能|牛顿|\b(physics|pendulum|gravity|optics)\b/i,[
+      ['实验设计',/实验|测量|器材|装置/],['课堂追问',/学生问|追问|我问他|提问|课堂/],['变量控制',/变量|相同|不变|一样长/],['计时测量',/计时|秒表/],['图表分析',/图表|数据|柱状图/],['备课设计',/备课|教案|学案/],['物理探究',/物理|力学|摆球|浮力|电路/]]],
+    code:['把想法写进程序',/软件|应用程序|网页|程序员|程序开发|编程|代码|接口|调试|报错|数据库|小程序|桌面版|网页版|部署|前端|后端|打包|开源|\b(app|api|git|github|python|rust|javascript|typescript|react|css|html|sql|debug|coding|code|software)\b/i,[
+      ['功能设计',/功能|需求|实现/],['界面设计',/页面|界面|网页|布局/],['开发调试',/调试|报错|代码|运行/],['应用发布',/发布|部署|打包|下载|安装/],['数据处理',/导入|导出|数据|分析/],['接口接入',/接入|接口|\bapi\b/i],['开源协作',/开源|github|仓库/i]]],
+    photo:['镜头里的时光',/照片|拍照|摄影|照相|拍摄|光圈|曝光|取景|相机|影展|底片|相册|胶片|\b(camera|photos?|photography|aperture)\b/i,[
+      ['取景构图',/构图|取景|怎么拍/],['光影记录',/光影|光圈|光线|曝光/],['图像编辑',/调色|修图|照片处理/],['影像叙事',/相册|摄影集|影展|顺序/],['照片整理',/照片|胶片|整理/]]],
+    study:['我的求知手记',/学习|课程|论文|文献|复习|期末|考试|作业|上课|研究|学术|笔记|答案|讲解|课堂|推导|数学|物理|实验|学生|教案|\b(exam|study|class|research|lesson|lecture)\b/i,[
+      ['课程学习',/学习|课程|作业/],['复习备考',/复习|考试|备考/],['资料整理',/资料|文献|笔记/],['研究方法',/研究|实验|方法/],['论文写作',/论文|撰写/],['原理推演',/公式|推导|原理/],['课堂交流',/课堂|学生|上课/]]],
+    daily:['那些留在对话里的事',/日常|旅行|每天|生活|朋友|日记|工作|家人|家常|美食|跑步|锻炼|\b(life|family|travel|recipe|daily)\b/i,[
+      ['旅行探索',/旅行|景点|行程/],['饮食日常',/晚饭|做饭|菜谱|早餐/],['运动记录',/跑步|运动|锻炼/],['生活随记',/每天|生活|记录|日记/],['工作计划',/工作|计划|安排/]]]
+  }
+  const distinct=[...new Map(records.map(r=>[r.text,r])).values()]
+  let theme='daily',high=0
+  for(const [key,[,pattern]] of Object.entries(themes)){
+    const hits=distinct.reduce((n,r)=>n+(pattern.test(r.text)?1+r.weight/5:0),0)
+    // A narrow subject carries more meaning than a broad context like school.
+    const score=hits*({game:1.6,physics:2.6,photo:1.5,study:.75,daily:.65}[key]||1)
+    if(score>high){theme=key;high=score}
+  }
+  const [defaultTitle,relevant,labels]=themes[theme]
+  const seen=re=>distinct.some(r=>re.test(r.text))
+  const skills=new Set()
+  function label(name){
+    if(typeof name==='string'&&/^[\u3400-\u9fff]{2,6}$/.test(name)&&!unsafe(name))skills.add(name)
+  }
+  for(const s of growth?.skills||[])label(s.name)
+  for(const [name,re] of labels)if(seen(re))label(name)
+  for(const group of [b.practice,b.topics,b.styles])for(const s of group||[])label(s.name)
+  const topics=[...skills].slice(0,6)
+  for(const name of ['提问足迹','对话片段','时间记录'])if(topics.length<3&&!topics.includes(name))topics.push(name)
+  const heading=[story?.title,result?.reports?.project?.title,growth?.notes?.[0]?.title]
+    .find(t=>typeof t==='string'&&/^[\p{L}\d，。？！、·《》 ]{5,14}$/u.test(t)&&!unsafe(t))
+  let title=heading||defaultTitle
+  if(!heading&&theme==='physics'&&!seen(/课|学生|老师|教学/))title='我问过的物理问题'
+  if(!heading&&theme==='code'&&seen(/软件|应用程序|桌面版|网页版/))title='把想法做成软件'
+
+  // Recurring two-character phrases in the existing story title act as
+  // anchors for the middle scenes. Never infer new words for a quotation.
+  const anchors=new Set()
+  if(heading)for(let i=1;i<heading.length;i++){
+    const pair=heading.slice(i-1,i+1)
+    if(/^[\u3400-\u9fff]{2}$/.test(pair))anchors.add(pair)
+  }
+
+  // Select contiguous excerpts only. Never splice clauses or turn a plan into
+  // an outcome. Keep at most one line per original message.
+  function excerpt(raw){
+    if([...raw].length<=44&&!/[\n\r\t]/.test(raw))return raw
+    const sentences=raw.match(/[^\n\r。！？!?；;]+[。！？!?；;]?/gu)||[]
+    const usable=[]
+    for(const sentence of sentences){
+      const spans=sentence.match(/[^，,]+[，,]?/gu)||[]
+      for(let i=0;i<spans.length;i++){
+        let part=''
+        for(let j=i;j<spans.length;j++){
+          part+=spans[j]
+          if([...part].length>44)break
+          const phrase=part.trim().replace(/[，,]$/,'')
+          if(phrase.length>=6&&!phrase.includes('\t')&&raw.includes(phrase))usable.push(phrase)
+        }
+      }
+    }
+    // Favor an intact question over a dangling introductory clause.
+    const fit=s=>(s.length>=12&&s.length<=35?3:0)+(relevant.test(s)?3:0)+(/[。！？?!]$/.test(s)?3:0)+
+      (/我想|希望|能不能|想要|做成|做一|做个|实现|设计|生成/.test(s)?2:0)-
+      (/之后$|的话$|如果|^然后|^就是|^不过/.test(s)?3:0)
+    return usable.sort((a,b)=>fit(b)-fit(a))[0]
+  }
+  const selected=new Map()
+  for(const r of records){
+    const text=excerpt(r.text)
+    if(!text||!/[\p{L}]/u.test(text)||[...text].length<4)continue
+    const key=text.toLowerCase().replace(/[\p{P}\s]/gu,'')
+    if(!key||/^(?:好的|可以|继续|谢谢|辛苦了|ok|thanks|没问题|收到)+$/i.test(key))continue
+    if(!selected.has(key))selected.set(key,{...r,text})
+  }
+  const candidates=[...selected.values()]
+  const n=candidates.length, count=Math.min(4,n)
+  const beats=[
+    /我想|打算|计划|先做|最初|第一|问我|想要|准备|希望|\b(start|plan|want)\b/i,
+    /明明|怎么又|差点|居然|可是|反而|不愿|失败|困惑|卡住|报错|没想到|不明白|为什么|做不到|出错|\b(failed|stuck|problem|wrong)\b/i,
+    /换成|换了|改成|改了|想先把|试着把|我试|试过|这次|原来|我决定|终于|发现|删了|我把|\b(changed|realized|tried|instead)\b/i,
+    /后来|终于|第一次|最后|完成|以前|现在|以后|明年|下次|下一|再试|朋友|留下|\b(next|finally|finished|later)\b/i
+  ]
+  // A chronological subsequence with one slot per beat. Dynamic programming
+  // avoids greedy choices that would leave no room for the ending.
+  const best=[{score:0,lines:[]}]
+  candidates.forEach(({text,date,weight},i)=>{
+    const position=i/Math.max(n-1,1)
+    const len=[...text].length
+    const echo=Math.min(4,[...anchors].filter(pair=>text.includes(pair)).length)
+    for(let j=Math.min(count-1,i);j>=0;j--){
+      const beat=count<2?0:Math.round(j*3/(count-1))
+      const prev=best[j]
+      let score=prev.score+weight+echo+(relevant.test(text)?2:0)+(beats[beat].test(text)?5:0)
+      score-=Math.abs(position-beat/3)*15
+      if((i===0&&j===0)||(i===n-1&&j===count-1))score+=8
+      if(len<9||len>34)score-=3
+      if(/[?？]/.test(text)&&beat!==2)score+=1
+      if(beat===1&&/明明|差点|本来|没想到|反而|居然|竟然/.test(text))score+=3
+      if(beat===2&&/换成|改成|试着把|等.{1,6}自己|终于/.test(text))score+=2
+      if(date&&prev.lines.some(l=>l.date===date))score-=3
+      if(!best[j+1]||score>best[j+1].score)best[j+1]={score,lines:[...prev.lines,{date,text}]}
+    }
+  })
+  return {theme,title,skills:topics,lines:best[count].lines}
+}
+
+// Procedural backgrounds for the desktop annual movie.
+// The renderer has no access to account state or conversation content.
+// Its only inputs are the context, scene, time and normalized film position.
+function cinemaWorld(ctx,theme,seconds,progress){
+  // Allocate scene resources lazily, so importing a chat never starts a renderer.
+  if (!cinemaWorld.paint) cinemaWorld.paint = createCinemaWorldPainter()
+  cinemaWorld.paint(ctx,theme,seconds,progress)
+}
+
+function createCinemaWorldPainter(){
+let g
+const W=1920,H=1080,pi=Math.PI
+const red='#FA5636',cream='#FFF9E8',ink='#102458'
+const rootFont='"Avenir Next","PingFang SC","Microsoft YaHei",Arial,sans-serif'
+const clamp=n=>Math.max(0,Math.min(1,n)), lerp=(x,y,v)=>x+(y-x)*v, s=n=>n*n*(3-2*n)
+function ramp(t,a,b){return s(clamp((t-a)/(b-a)))}
+function out(t,d=.6){return 1-(1-clamp(t/d))**3}
+function pop(t,d=.65){if(t<=0)return 0;if(t>=d)return 1;const k=t/d-1;return 1+2.6*k*k*k+1.6*k*k}
+function bg(c){g.fillStyle=c;g.fillRect(0,0,W,H)}
+function layer(x,y,angle,scale,fn,opacity=1){
+ if(opacity<=0||scale<=0)return
+ g.save();g.globalAlpha*=Math.min(1,opacity);g.translate(x,y);g.rotate(angle*Math.PI/180);g.scale(scale,scale);fn();g.restore()
+}
+function line(d,c,w=3,dash=[]){g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash);g.stroke(new Path2D(d));g.setLineDash([])}
+function fill(d,c){g.fillStyle=c;g.fill(new Path2D(d))}
+function rect(x,y,w,h,r,c){g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function ellipse(x,y,rx,ry,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}
+function dot(x,y,r,c){ellipse(x,y,r,r,c)}
+function text(str,x,y,size,color=ink,weight=700,align='left',max=0,font=rootFont){
+ g.font=weight+' '+size+'px '+font;g.textAlign=align;g.textBaseline='alphabetic';g.fillStyle=color
+ if(max)g.fillText(str,x,y,max);else g.fillText(str,x,y)
+}
+// 云端邮差 • Original 480 × 270 game art drawn on a 4 px grid, with continuous camera movement.
+const gameCanvas=document.createElement('canvas')
+gameCanvas.width=480;gameCanvas.height=270
+let pg=gameCanvas.getContext('2d',{alpha:false})
+const TT='#15214e',milk='#fffce0',tang='#ff873b',amber='#ffda42'
+function pix(x,y,w,h,c){pg.fillStyle=c;pg.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function pd(x,y,r,c){
+  for(let i=-Math.floor(r);i<=Math.floor(r);i++){
+    const dx=Math.round(Math.sqrt(Math.max(0,r*r-i*i)))
+    pix(x-dx,y+i,2*dx+1,1,c)
+  }
+}
+function rnd(x){let n=Math.sin(x*421+162.513)*2584.97;return n-Math.floor(n)}
+function obj(x,y,z,draw){pg.save();pg.translate(Math.round(x),Math.round(y));pg.scale(z,z);draw();pg.restore()}
+function glitter(x,y,n,col=milk){
+ n=Math.max(1,Math.round(n));pix(x-n,y,2*n+1,1,col);pix(x,y-n,1,2*n+1,col)
+ if(n>2)pix(x-1,y-1,3,3,col)
+}
+// Rasterize the repeating shapes only once at native pixel resolution.
+const tiles=new Map()
+function tile(key,x,y,w,h,draw) {
+  let img=tiles.get(key)
+  if(!img){
+    img=document.createElement('canvas');img.width=w;img.height=h
+    const dest=pg
+    try{pg=img.getContext('2d');draw()}finally{pg=dest}
+    tiles.set(key,img)
+  }
+  pg.drawImage(img,Math.round(x),Math.round(y))
+}
+function cloud(x,y,sz,c,c2,flip){
+ tile(c+c2+sz+flip,x-140,y-95,280,123,()=>cloudShape(140,95,sz,c,c2,flip))
+}
+function cloudShape(x,y,sz,c,c2,flip){
+ obj(x,y,sz,()=>{
+   if(flip)pg.scale(-1,1)
+   const puffs=[[-36,-5,7],[-26,-8,10],[-12,-15,15],[3,-23,20],[20,-15,12],[31,-8,10],[41,-4,6]]
+   for(let i=0;i<2;i++){
+     const col=i?c:c2
+     for(const [a,b,r] of puffs)pd(a-(i?4:0),b-(i?4:0),r,col)
+     pix(-53,i?-7:-2,108,4,col)
+   }
+   pix(-64,3,42,2,c);pix(25,7,22,1,c);pix(-15,3,75,2,c2);pix(69,0,7,2,c2)
+ })
+}
+const themes=[
+ ['#123fc1','#479cf9','#95effb','#fff6cb','#d0f6ff','#95cff8','#7baeea','#4b7fc1','#468cc1'],
+ ['#412289','#9c51ca','#ff957d','#ffe192','#ffe0a5','#f39698','#bb78ae','#8258a4','#674390'],
+ ['#101854','#263eac','#7579e0','#ebb4f8','#979cfc','#787bdb','#5a57b3','#464696','#303675']
+]
+function windmill(x,y,s,t,theme){
+ obj(x,y,s,()=>{
+  pix(-6,-23,13,23,'#f0b285');pix(-4,-24,8,24,'#fff1cf')
+  for(let k=0;k<8;k++)pix(-k-1,-31+k,2*k+3,2,k<5?'#d7385c':'#a63256')
+  pix(-1,-6,4,6,'#583c63');pix(-2,-16,3,4,'#b36b6d')
+  for(let i=0;i<4;i++){
+    let a=i*pi/2+t*.69
+    for(let j=0;j<18;j++){
+     const x=Math.cos(a)*j,y=-23+Math.sin(a)*j
+     pix(x,y,2,2,'#834b63')
+     if(j>5)for(let k=1;k<5;k++)pix(x-k*Math.sin(a),y+k*Math.cos(a),2,2,j===15?'#ff924f':milk)
+    }
+  }
+  pd(0,-23,3,'#a83d4b');pd(0,-23,1,amber)
+ })
+}
+function sky(t,camera,theme=0){
+ const p=themes[theme]
+ const grad=pg.createLinearGradient(0,0,0,236)
+ ;[0,.45,.77,1].forEach((u,i)=>grad.addColorStop(u,p[i]))
+ pg.fillStyle=grad;pg.fillRect(0,0,480,270)
+ const mx=theme===2?383:391, my=theme===1?88:66
+ for(let i=4;i>=1;i--){
+   pg.globalAlpha=.075;pd(mx,my,28+i*12,milk)
+ }
+ pg.globalAlpha=1;pd(mx,my,30,theme===2?'#FFF8BD':'#FFF596')
+ if(theme===2){
+  for(const [x,y,r] of [[-15,-10,4],[-11,7,7],[-21,-3,2],[7,17,4],[17,7,3]])pd(mx+x,my+y,r,'#f8e9ae')
+ }else{
+  for(let i=0;i<3;i++)pix(mx-36,my+9+6*i,82,1+i,theme?'#ffbf81':'#fff0ba')
+ }
+ for(let i=0;i<(theme===2?150:42);i++){
+    let x=(rnd(i+3)*496-camera*.04+496*5)%496-8,y=8+rnd(i+393)*143
+    const w=Math.sin(i*1.34+t*3)
+    pg.globalAlpha=theme===2?.55+w*.44:.38+.21*w
+    if(i%10===0)glitter(x,y,2+w);else pix(x,y,1+i%2,1+i%2,milk)
+ }
+ pg.globalAlpha=1
+ for(let i=0;i<9;i++){
+   const x=((i*121-camera*.08-t*3.6+710+726*8)%726)-95
+   const y=114+Math.round(15*Math.sin(i*5))+i%3*28
+   cloud(x,y,i%2?1:.64,p[4],p[5],i%2)
+ }
+ // Three ridges of drifting mountains, high light on the left-hand slopes.
+ for(let j=0;j<3;j++){
+   for(let x=0;x<480;x+=2){
+     const a=x+camera*(.16+.08*j)+j*92
+     const height=154+j*34+21*Math.sin(.02*a)+13*Math.sin(a*.042)+5*Math.sin(a*.091)+rnd(a>>2)*2
+     pix(x,height,2,295,p[6+j])
+     if((Math.floor(a/6)+j)%8===0)pix(x,height+8,2,19,p[7+j%2])
+   }
+   if(j===0){
+     for(let i=0;i<15;i++){
+      const x=i*49-camera*.23%49-66,y=182+18*Math.sin(i*3.3)
+      if(x< -30||x>510)continue
+      for(let k=0;k<6;k++){
+        let u=x+k*6,v=y-rnd(i*10+k)*24,h=17+rnd(i*4+k)*18
+        pix(u,v,6,h,p[7]);pix(u+1,v-2,4,2,p[7]);pix(u+2,v-5,2,3,p[7])
+        if(theme)for(let q=0;q<4;q++)if(rnd(k+i*q)>.57)pix(u+2,v+2+q*4,1,2,'#ffc372')
+      }
+     }
+   }
+ }
+ const x=((166-camera*.35+630*9)%630)-40, y=209+Math.round(2*Math.sin(t))
+ pd(x,y,18,p[8]);pix(x-28,y-4,57,7,p[7]);pix(x-22,y-7,46,4,p[8])
+ windmill(x,y-6,1,t,theme)
+ for(let i=0;i<7;i++){
+   const u=(i*135-t*8-camera*.38+760+738*9)%738-127
+   cloud(u,253+Math.sin(i*14)*14,1.3,p[4],p[5],i%2)
+ }
+ // Distant moving flocks.
+ for(let i=0;i<5;i++){
+  const x=(305+i*14+15*t-.17*camera+520*5)%520-29,y=77+i%3*5-4*Math.sin(t*1.9+i)
+  const d=Math.sin(t*6+i)>.2?-1:1
+  pix(x,y,2,1,p[7]);pix(x-2,y+d,2,1,p[7]);pix(x+2,y+d,2,1,p[7])
+ }
+}
+function spruce(x,y,s,c,c2){
+ obj(x,y,s,()=>{pix(-2,-24,4,25,'#563b57')
+ for(let i=0;i<3;i++)for(let j=0;j<7;j++){
+    let w=1+Math.round(j*.9+i*1.5)
+    pix(-w,-39+i*9+j*2,2*w+1,3,c);pix(-w,-39+i*9+j*2,w-(j%3)+1,2,c2)
+ }})
+}
+function platform(x,y,width,k,theme){
+  tile('p'+k+':'+theme, x-12,y-16,width+24,105,()=>island(12,16,width,k,theme))
+}
+function island(x,y,width,k,theme){
+ const z=theme===2
+ const leaf=z?'#086776':'#228157',lime=z?'#38c394':'#8bd334',
+ grass=z?'#a4f462':'#d1f052',shade=z?'#322763':'#48366a',brown=z?'#533379':'#994e50'
+ obj(x,y,1,()=>{
+  for(let i=0;i<width;i+=4){
+    const h=Math.round(8+Math.sin(pi*i/width)*39+11*rnd(k+i)+6*Math.sin(i*.35))
+    pix(i,2,4,h,shade);pix(i,4,4,h*.69,brown)
+    if(rnd(i*6+k)>.5)pix(i,6,4,h*.25,z?'#86569c':'#d57850')
+    if(rnd(k+i+72)>.86)pix(i+1,h+12,3,3,shade)
+  }
+  for(let i=0;i<width-6;i+=6){
+    let dy=13+11*rnd(k*12+i)
+    pix(i+2,dy,4,2,shade)
+    if(i%2===0)pix(i+4,dy+2,3,2,shade)
+    if(rnd(k*23+i)>.6){
+      const h=16+Math.round(rnd(i+32)*34)
+      pix(i,3,2,h,'#163e4e')
+      for(let j=10;j<h;j+=6)pix(i+(j%4?-3:1),j,4,4,leaf)
+    }
+  }
+  for(let i=0;i<width;i+=4){
+    const h=4+6*rnd(k*7+i)
+    pix(i,0,4,h+4,'#13515b');pix(i,0,4,h+2,leaf);pix(i,-1,4,Math.round(h*.7),lime)
+    pix(i,-2,4,3,grass)
+    if(rnd(i+k)>.36){pix(i,-4,2,3,lime);pix(i+1,-5,1,2,grass)}
+    if(i>7&&i<width-6&&rnd(i+k+1)>.83){
+      let t=6+4*rnd(k+i)
+      pix(i,-t,1,t-1,leaf);pd(i,-t,2,i%3?'#fd7564':milk);pix(i,-t,1,1,amber)
+    }
+  }
+  for(let i=6;i<width-5;i+=10)if(rnd(i+k+371)>.67)pix(i,9,5,3,leaf)
+ })
+}
+function postbox(x,y,t,success){
+ obj(x,y,1,()=>{
+  pix(-9,-4,19,4,TT);pix(-5,-24,11,21,TT);pix(-3,-18,7,13,'#c72a47')
+  pix(-2,-18,2,13,'#ff6851');pix(2,-44,3,18,TT)
+
+  pix(-15,-36,31,25,TT);pix(-12,-40,25,7,TT);pix(-9,-42,19,5,TT)
+  pix(-13,-34,27,21,'#bb2646');pix(-10,-38,21,8,red)
+  pix(-6,-40,13,4,red);pix(-13,-34,24,18,red);pix(-11,-34,2,17,'#ff9660')
+  pix(-8,-30,18,4,TT);pix(-7,-30,16,1,'#642740')
+  parcel(1,-20,1)
+  if(success<=0){
+    const yy=-52+2*Math.sin(t*5)
+    for(let i=0;i<5;i++)pix(-6+i,yy+i,13-2*i,2,TT)
+    for(let i=0;i<4;i++)pix(-4+i,yy+i,9-2*i,1,amber)
+  }
+ })
+}
+function parcel(x,y,s){
+ obj(x,y,s,()=>{pix(-6,-4,13,8,milk)
+  for(let j=0;j<4;j++){pix(-6+2*j,-4+j,2,1,'#db8555');pix(5-2*j,-4+j,2,1,'#db8555')}
+  pix(-1,-1,3,2,'#ec4250')})
+}
+function coin(x,y,u,sz=1){
+ obj(x,y,sz,()=>{
+  const w=2+Math.round(4*Math.abs(Math.cos(4.8*u)))
+  pix(-w,-5,w*2+1,11,'#933e2a');pix(-w+2,-7,2*w-3,15,'#933e2a')
+  pix(-w+1,-4,2*w-1,9,'#ff981d');pix(-w+2,-6,2*w-3,12,'#ffc837')
+  if(w>=3){pix(-w+2,-4,2,7,milk);pix(-w+3,-5,w,2,'#fffa91');pix(0,-3,2,7,'#d3691c')}
+  pix(1,4,1,1,'#fffaaa')
+ })
+}
+
+// A bespoke sprite built from articulated pixel runs. Pivot is at the shoe soles.
+function courier(x,y,z,t,mode='idle',mail=true){
+ const move=mode==='run', flying=mode==='leap'||mode==='drop', stride=Math.sin(t*19)
+ const bounce=flying?0:move?-Math.round(Math.abs(stride)*2):Math.round(.56*Math.cos(t*4))
+ const lift=mode==='leap'?-1:mode==='drop'?2:0
+ obj(x,y,z,()=>{
+    for(const side of [-1,1]){
+      const off=move?Math.round(side*stride*5):flying?side*5:3*side
+      const h=(move&&stride*side>0||flying&&side<0)?-2:flying?-1:0
+      pix(off-2,-6+bounce,5,5-bounce+h,TT);pix(off-2,-3+h,7,3,TT)
+      pix(off-1,-3+h,4,1,side<0?'#7d3855':'#B85037');pix(off-1,-5+h,3,1,'#4175D4')
+    }
+    obj(0,-6+bounce,1,()=>{
+      for(let i=0;i<12;i++){
+        let u= -10-(flying?3:0)+Math.round(Math.sin(t*10.6-i*.6)*1.4)+(move||flying?0:Math.floor(i*.4))
+        pix(-7-i,u,1,4,'#b32f5e');pix(-7-i,u,1,2,'#ff5840')
+      }
+      pix(-6,-11,12,13,TT);pix(-5,-9,10,9,'#3164c2');pix(-5,-4,10,4,'#264299')
+      pix(-4,-7,9,3,'#749DF5');pix(-5,-2,10,1,tang);pix(2,-5,2,2,amber)
+      pix(-4,-11,10,4,TT);pix(-5,-10,11,3,red);pix(-5,-10,10,1,'#ffac44')
+      // Outer hand, extending into the jump
+      const right=flying?-6:-2+Math.round(stride*1.7)*(move?1:0)
+      pix(4,right-4,5,5,TT);pix(5,right-3,3,3,'#376ddb')
+      pix(7,right-4,4,5,TT);pix(8,right-3,2,3,milk)
+      // Scarlet mail bag with clasp, a cream letter and a dark leather base.
+      pix(-11,-9,10,11,TT);pix(-10,-8,8,9,'#b42638')
+      pix(-11,-7,10,5,TT);pix(-10,-7,8,4,'#F13D36')
+      if(mail){pix(-9,-9,6,3,cream);pix(-9,-8,6,1,'#efba86')}
+      pix(-7,-4,2,2,amber);pix(-10,-1,6,1,'#fc5749')
+      pix(-3,-7,5,5,TT);pix(-2,-6,3,3,'#659FF4');pix(-1,-4,3,4,TT);pix(0,-3,2,2,milk)
+      // Hat, wisps of hair, cheek highlights and blinking eyes.
+      obj(move||flying?1:0,lift,1,()=>{
+       pix(-8,-21,17,10,TT);pix(-6,-17,15,8,TT)
+       pix(-7,-18,14,7,'#753143');pix(-8,-16,4,6,'#753143')
+       pix(-3,-18,11,7,'#ffb477');pix(-1,-17,9,6,'#ffdf98')
+       pix(7,-14,3,3,TT);pix(8,-14,1,2,'#ffd58e')
+       pix(-5,-15,3,3,'#ffb276')
+       pix(1,-16,2,(t%2.6>2.47)?1:3,TT);pix(6,-16,1,(t%2.6>2.47)?1:3,TT)
+       pix(-1,-13,2,1,'#ff7c62');pix(4,-12,2,1,'#9f4354')
+       pix(-10,-23,18,5,TT);pix(-8,-26,16,6,TT);pix(-5,-27,11,5,TT)
+       pix(-9,-22,17,3,'#253784');pix(-7,-25,14,5,'#204bc1');pix(-4,-26,9,3,'#3478EA')
+       pix(-6,-24,8,1,'#6bbafa');pix(-9,-21,17,2,'#f79b2d')
+       pix(-6,-21,14,1,amber);pix(0,-20,13,3,TT);pix(1,-20,10,1,'#5997ee')
+       pix(1,-25,5,5,TT);pix(2,-24,3,3,amber);pix(3,-23,1,1,milk)
+      })
+    })
+ })
+}
+function starburst(x,y,u,colors,n=24){
+ if(u<0||u>1.2)return
+ for(let i=0;i<n;i++){
+  const a=2*pi*i/n,dist=(13+42*rnd(i+3))*(1-(1-u)**3)
+  const dx=Math.cos(a)*dist, dy=Math.sin(a)*dist+20*u*u
+  pg.globalAlpha=clamp((1.2-u)*1.7)
+  if(i%5===0)glitter(x+dx,y+dy,2,colors[i%colors.length])
+  else pix(x+dx,y+dy,2+Math.round(rnd(i+5)),2,colors[i%colors.length])
+ }
+ pg.globalAlpha=1
+}
+function dust(x,y,u){
+ if(u<0||u>.5)return
+ for(let i=0;i<10;i++){
+   const h=1+rnd(i)*3
+   pg.globalAlpha=1-u*2
+   pd(x-3+(i-5)*u*11,y-22*u*(1.35-u)*h*.47,h*(1-u),milk)
+ }
+ pg.globalAlpha=1
+}
+function footerSky(t,camera,theme){
+ for(let k=0;k<6;k++){
+   const x=k*155-174-((camera*.56+t*6)%155)
+   cloud(x,304+12*Math.sin(k*61+t*.29),1.65,theme===0?'#efffff':theme===1?'#efb0c6':'#5f78d2',theme===0?'#bbdff7':theme===1?'#d391bc':'#293d98',false)
+ }
+}
+// Classroom artwork. Drawing coordinates are in 1920×1080 output pixels.
+const chalkFont='"Hannotate SC","HanziPen SC","Kaiti SC","PingFang SC",sans-serif'
+const warm='#FFF7DD'
+const stock={}
+function noise(k){const n=Math.sin(k*127.1+21.951)*43758.5453;return n-Math.floor(n)}
+function grad(x,y,X,Y,...colors){const grd=g.createLinearGradient(x,y,X,Y);colors.forEach((c,i)=>grd.addColorStop(i/(colors.length-1),c));return grd}
+function radial(x,y,r,...colors){const q=g.createRadialGradient(x,y,0,x,y,r);colors.forEach((c,i)=>q.addColorStop(i/(colors.length-1),c));return q}
+function cached(name,draw,w=W,h=H){
+ if(!stock[name]){
+  const c=document.createElement('canvas');c.width=w;c.height=h;const prev=g
+  try{g=c.getContext('2d');g.lineCap=g.lineJoin='round';draw();stock[name]=c}finally{g=prev}
+ }
+ return stock[name]
+}
+function grain(a){
+ const pixels=g.getImageData(0,0,g.canvas.width,g.canvas.height),p=pixels.data
+ let u=513
+ for(let j=0;j<p.length;j+=4){
+    u=Math.imul(1664525,u)+1013904223|0
+    const v=(u/2147483648)*a
+    p[j]+=v;p[j+1]+=v;p[j+2]+=v
+ }
+ g.putImageData(pixels,0,0)
+}
+function clouds(x,y,k){
+ layer(x,y,0,k,()=>{
+  fill('M-320 19Q-276 1-200 2Q-167 -64-114 -42C-74 -139 -14 -128 28 -98Q66 -145 120 -65Q194 -88 202 -19Q271 -23 306 23Z','#fffbdf')
+  fill('M-267 28Q-207 -4-174 -5Q-141 -28-114 1Q-75 -44-48 -25 Q7 -112 83 -59Q125 -66 164 2Q193 -21 254 26Z','#ffffff97')
+ })
+}
+function plant(x,y,k){
+ layer(x,y,0,k,()=>{
+  for(let j=0;j<10;j++){
+   const px=-48+(j*83)%100,end=-62-82*noise(j+100),dx=180*(noise(j+32)-.54)
+   line('M0 0 Q'+px+' -62 '+dx+' '+end,'#295335',4)
+   layer(dx,end,53*(noise(j+99)-.5)+(dx<0?-49:49),.72+noise(j+50)*.68,()=>{
+    fill('M0 11 Q-43 -40 0 -92Q40 -31 0 11',grad(0,0,20,-85,'#194830','#509442','#A4BE52'))
+    line('M0 0Q1 -33 -1 -77','#BDD477AA',1.9)
+   })
+  }
+  fill('M-78 -4H78L61 99H-60Z',grad(-78,0,78,0,'#7D3426','#C5603A','#E27F43','#FFC171'))
+  rect(-86,-25,172,31,5,grad(-86,0,86,0,'#904127','#EE9352','#FFDE8D'))
+  line('M-76 7H74','#6A201B75',6)
+ })
+}
+function classroomSky(e){
+ bg(grad(0,0,0,875,...(e?['#5F6297','#F99668','#FFE792','#FFCC83']:['#4C9CD9','#ACE4FA','#D7F2F7','#FFF7BF'])))
+ clouds(1643,e?353:207,.96);clouds(1967,e?217:371,.8)
+ if(e)dot(1814,422,107,'#FFF8B2')
+ for(let j=0;j<15;j++){
+   let x=1410+noise(j+71)*560,y=550+60*noise(j),w=30+noise(j+16)*60
+   rect(x,y-110,w,260,0,e?'#B76E62':'#99C4CF')
+   for(let k=0;k<5;k++)rect(x+7,y-103+24*k,w-16,11,1,e?'#FFDA8C':'#F5F4D4')
+ }
+ for(let j=0;j<3;j++)for(let i=0;i<53;i++){
+   const X=1365+noise(i+94*j)*629,Y=574+j*93+68*noise(i+133)+49*Math.sin(X*.02)
+   const cs=e?[['#EFAC61','#EC8552'],['#A25034','#CD7045'],['#743C36','#A0533A']]:[['#CCE777','#87AD51'],['#99C04B','#58A263'],['#549055','#347151']]
+   dot(X,Y,22+55*noise(i*5+j),cs[j][i%2])
+ }
+ for(let i=0;i<146;i++)ellipse(1435+noise(i+8)*520,531+noise(i+38)*281,9,5,e?'#FFD36965':'#DAF48870')
+ for(const x of [1488,1753]){rect(x,-20,32,861,0,'#956137');rect(x+8,-20,28,857,0,'#FFF6D0');rect(x+36,-20,7,870,0,'#D9B381')}
+ for(const y of [73,493,792]){rect(1457,y,490,26,0,'#A56D3D');rect(1457,y+5,490,24,0,'#FFF8D7');rect(1457,y+29,490,5,0,'#DBAD70')}
+ rect(1450,823,500,93,0,grad(0,818,0,903,'#FCDF99','#B37135','#E2A359'))
+ plant(1880,733,1.14)
+}
+function board(e){
+ classroomSky(e)
+ rect(-12,-12,1516,915,12,grad(1484,0,1504,0,'#663A29','#D88C47','#FFDA7A'))
+ rect(-12,-12,1492,898,0,grad(15,748,1427,49,...(e?['#0D3032','#154441','#315746','#728557']:['#0C3739','#0E4A43','#17584F','#367863'])))
+ for(let i=0;i<480;i++){
+   let x=-90+noise(i+68)*1330,y=20+815*noise(i+562)
+   line('M'+x+' '+y+'q79 '+(noise(i+2)*55-19)+' 211 '+(noise(i+11)*91-46),i%3?'#E5F7D904':'#05202509',1+noise(i+6)*41)
+ }
+ for(let i=0;i<2488;i++)dot(noise(i+70)*1460,noise(i+2811)*879,.55+1.12*noise(i+1210),'#CCFDE136')
+ fill('M817 891L1429 0H1519L1028 891Z','#ffecaa0A')
+ fill('M1221 889L1482 331V891Z','#ffdd7413')
+ rect(-20,861,1520,36,3,grad(0,860,0,897,'#FCDA83','#B86D33','#75391E'))
+ rect(0,856,1494,7,1,'#835027')
+ for(let i=0;i<4;i++)layer(560+i*84,849,noise(i)*5-1,1,()=>{
+  rect(-33,-11,66,19,4,['#F6EEDA','#FFDE76','#F9A693','#FEFDF6'][i]);rect(-32,1,63,6,3,'#6C4E3F3D')
+ })
+ layer(889,311,-22,.76,()=>{
+   for(let j=0;j<3;j++)layer(0,0,60*j,1,()=>{
+     g.beginPath();g.ellipse(0,0,83,28,0,0,2*pi);g.strokeStyle='#DBF2D78A';g.lineWidth=3;g.stroke()
+   })
+   dot(0,0,10,'#fcdd789d');dot(80,6,6,'#f9f0d599')
+ },.72)
+ layer(604,237,-5,.485,()=>{
+   line('M0 50H540M0 -43V119M520 40l20 10-20 10M-11 -21L0 -43 12 -21','#fffabe88',3)
+   line('M0 50C58 -36 77 -36 130 50S206 136 260 50S338 -36 390 50S467 136 520 50','#ffd9809a',5)
+   for(let j=0;j<4;j++)line('M'+(65+j*130)+' 52v'+(j%2?1:-1)*61,'#F7EFBB70',3,[5,7])
+   text('t',546,75,42,'#F7EFBBAD',500,'left',0,chalkFont)
+ })
+ desk(e)
+ grain(6)
+}
+function bookCover(x,y,w,h,c,t){
+ layer(x,y,0,1,()=>{
+  const r=12
+  rect(-w/2,0,w,h,r,'#4F2C21');rect(-w/2,0,w-2,h-4,r,c)
+  rect(17-w/2,9,w-19,h-21,7,grad(0,9,0,h-8,'#BA8E59','#FFEFBB','#E4BB80'))
+  for(let i=0;i<7;i++)rect(27-w/2,11+(h-26)*noise(i+34),w-38,1,1,'#AD773350')
+  rect(-w/2,4,77,h-11,8,c)
+  rect(-w/2+41,4,6,h-10,2,'#FFEB94');rect(-w/2+55,4,3,h-10,1,'#FFF5A5')
+  rect(w/2-165,3,114,h-6,3,c);text(t,w/2-109,h*.69,h*.49,'#ffefbf',650,'center',100,chalkFont)
+  fill('M-5 '+(h-14)+'l-3 69 27 -14 14 16 4 -71','#B83C29')
+ })
+}
+function desk(e){
+ rect(0,891,1920,202,0,grad(0,886,0,1100,'#D09250','#F8C07B','#E5A457','#C8823D'))
+ for(let j=0;j<128;j++){
+  let x=1930*noise(j+21),y=892+188*noise(j+105)
+  line('M'+x+' '+y+'q122 -4 395 0',j%4?'#FBDE9B36':'#84502229',noise(j+57)*4)
+ }
+ fill('M1427 891H1764L1533 1080H1049Z','#FFFCBA60')
+ fill('M1803 891H1920V954L1735 1080H1547Z','#FFDEA24D')
+ ellipse(215,1042,406,38,'#753A2459')
+ bookCover(180,953,588,86,'#173F65','物理')
+ bookCover(204,880,522,76,'#AC4725','实验')
+ bookCover(224,826,439,57,'#126454','备课本')
+ // A tipped pencil and paper notes on the teacher's desk.
+ layer(685,1020,-6,1,()=>{
+   fill('M-252 -28L143 -43 310 27 -151 53Z','#BB7D47')
+   fill('M-250 -33L145 -49 310 21 -151 47Z','#FFF4D1')
+   for(let j=0;j<5;j++)line('M'+(-181+13*j)+' '+(-16+11*j)+'l308 -12','#7BA0AB70',1.6)
+   layer(-44,2,-9,1,()=>{
+     line('M-115 14H188','#99572F55',23)
+     rect(-111,-10,254,22,1,'#D88112');rect(-111,-10,254,8,2,'#FFE178')
+     fill('M143 -10L186 1 143 12Z','#ECB871');fill('M168 -4L186 1 168 6Z','#271E16')
+     rect(-139,-10,29,22,3,'#E47A65');rect(-119,-11,27,24,2,'#9BA8AA')
+   })
+ })
+}
+function rail(){
+ ellipse(1327,966,545,48,'#42261B70')
+ fill('M940 899H1796L1841 954H901Z',grad(940,899,1788,964,'#142337','#395762','#547C85','#374952'))
+ rect(899,951,945,35,10,grad(0,948,0,990,'#426179','#20344A','#122637'))
+ rect(910,954,923,6,2,'#8BA7A2')
+ for(const x of [976,1766]){
+  rect(x-35,984,71,13,4,'#2E1C18')
+  rect(x-16,154,32,765,7,grad(x-16,0,x+16,0,'#182A3C','#657C82','#BFDEDB','#F7FFF7','#A0B7AE','#314952'))
+  rect(x-7,178,6,695,3,'#EDFFFB7D')
+  rect(x-35,876,70,58,9,grad(x-35,0,x+35,0,'#142832','#314960','#537181','#192734'))
+  rect(x-36,878,72,8,5,'#85A8AA')
+  for(let j=0;j<7;j++)rect(x-32+10*j,895,4,30,2,'#00000043')
+  rect(x-30,137,60,87,9,grad(x-30,0,x+30,0,'#081926','#2A4761','#344F5F','#102941'))
+  rect(x-28,138,56,7,3,'#81ABB1')
+ }
+ rect(906,162,928,37,16,grad(0,162,0,201,'#43596D','#ECFFF8','#A5C5C1','#455B60','#203B4A'))
+ for(const x of [976,1766,1177,1565]){
+   rect(x-34,150,68,62,8,grad(x-30,0,x+28,0,'#5B351D','#D68831','#FFE28A','#D98A2B','#6E3112'))
+   rect(x-31,157,62,5,1,'#FFE69B')
+   dot(x,181,17,'#89502F');dot(x+1,180,14,'#EEBE76')
+   line('M'+(x-8)+' 185l16 -10','#6F4028',4.6)
+ }
+ for(let j=0;j<73;j++)rect(1021+j*9.74,170,1.4,j%5?8:14,0,'#05142D70')
+}
+function bob(x,y,r,gold,angle){
+ const a=gold?['#FFFCE5','#FFDF7B','#F5A32E','#D76922','#8C361B','#FF9D38']:['#FFFFFA','#DCF8FF','#88CCED','#4996BD','#224675','#5B9CBC']
+ layer(x,y,angle*180/pi,r/54,()=>{
+  rect(-7,-63,14,16,3,'#242F39')
+  rect(-11,-57,22,9,2,gold?'#F9C67A':'#CADCE6')
+  dot(0,0,54,radial(18,-20,82,...a))
+  dot(19,-21,15,gold?'#fffcbe90':'#eeffff9a')
+  ellipse(19,-26,10,6,'#FFFFFFC4')
+  layer(35,-17,8,1,()=>rect(-2,-5,5,11,1,'#FFFFFF98'))
+  line('M-44 -10Q-40 -31 -20 -41',gold?'#FFF6BF9E':'#F1FFFFBB',3)
+  line('M-30 34Q-9 51 19 43',gold?'#FFAA4B99':'#A5EFFF90',2)
+ })
+}
+const toRad=5*pi/180
+function swing(t,L=1){
+ // Small-angle solution including period and first anharmonic correction at a 5° release.
+ const w=Math.sqrt(9.81/L)*(1-toRad*toRad/16+toRad**4/3072),p=w*Math.max(t,0)
+ return toRad*(Math.cos(p)+(toRad**2/192)*(Math.cos(p)-Math.cos(3*p)))
+}
+function stand(t,which='question',change=0,labT=0){
+ const second=which==='short',trial=which==='test'
+
+ for(const [i,x] of [1177,1565].entries()){
+  const L=second&&i?1-.36*change:1
+  const y=226,l=502*L,a=swing(t,L),dx=l*Math.sin(a),dy=l*Math.cos(a)
+  const gold=!!i&&!second
+  const col=gold?'#FFCF54':'#AAF1FF'
+  rect(x-14,207,28,24,5,'#142538')
+  // A plumb line and a chalk arc give a fixed reference for the 5° swing.
+  line('M'+x+' 235V'+(y+502+92),'#ffffff97',2.5,[8,12])
+  const rr=100
+  line('M'+(x-rr)+' '+(y+l-9)+'Q'+x+' '+(y+l+10)+' '+(x+rr)+' '+(y+l-9),col,2.5,[8,11])
+  if(trial||second){
+    const z=out(labT,.56)
+    layer(x-107,y,0,1,()=>{
+      line('M-11 0H10 M0 0V'+l+'m-11 0h22',warm,2.8)
+      line('M11 0H78 M11 '+l+'H78','#FCF8D883',2,[5,10])
+      rect(-64,l*.46-30,126,56,12,'#0D3838EE')
+      text(Math.round(L*100)+' cm',0,l*.46+10,30,cream,690,'center',112)
+    },z)
+  }
+  const bx=x+dx,by=y+dy
+  line('M'+x+' '+y+'L'+bx+' '+by,'#0C27369A',6)
+  line('M'+x+' '+y+'L'+bx+' '+by,'#F9E9BD',3.1)
+  dot(x,y,12,'#153843');dot(x,y,7,'#F7C872')
+  ellipse(x+dx*.91-13,921,second&&i?91:69,10,'#070C1E57')
+  bob(bx,by,48,gold,-a)
+  let tag=second?'铝球':i?'钢球 · 重':'铝球 · 轻'
+  layer(x,849,-1,1,()=>{
+   rect(-119,-38,240,81,13,'#10232F')
+   rect(-120,-42,239,80,13,col)
+   text(tag,0,13,41,'#0E3335',760,'center',209)
+  })
+ }
+}
+function daylight(evening){
+ if(evening){
+   fill('M775 1060L1777 228L1920 227V390L1071 1057Z','#FFCC6312')
+   rect(0,0,W,H,0,radial(1818,407,619,'#FFE58C8E','#FFAD450D','#FFF1A500'))
+   rect(0,0,W,H,0,grad(0,700,1560,100,'#8E1B1A13','#CB4F160C','#FFC9480E'))
+ }else{
+   fill('M698 1080L1833 0H1920V37L852 1080Z','#FFFFDD0B')
+   rect(0,0,W,H,0,radial(1900,66,724,'#FFFDCD7E','#FFFDC710','#FFFFDC00'))
+ }
+}
+function motes(t){
+ g.save()
+ for(let j=0;j<55;j++){
+    const a=noise(j+101)
+    let x=566+a*1405-13*t+14*Math.sin(j*.51+t*.8),y=985*noise(j+214)+t*(5+4*a)+12*Math.sin(j*.15+t*.93)
+    g.globalAlpha=(.18+.36*a)*(.5+.5*Math.cos(j+t*.9));dot(x,y,1.7+a*2.6,'#FFF9BD')
+ }
+ g.restore()
+}
+// Continuous passage over the islands. Progress determines the light and
+// the last delivery, while time controls running, flight and particle speeds.
+// Camera look-ahead leaves room for the chapter text on the left.
+function track(t,p,duration){
+ const scene=p<.30?0:p<.74?1:2
+ const last=scene===2
+ const step=232, width=136, take=56/step, land=1-take
+ const period=last?Math.min(2.8,duration*.096):2.83
+ const finalApex=duration*.836
+ const phase=last?Math.min(1,.5+(t-finalApex)/period):t/period+.04
+ const i=Math.floor(phase), frac=phase-i
+ const flight=clamp((frac-take)/(land-take))
+ const jumpAge=(frac-take)*period,landingAge=(frac-land)*period
+ const pattern=[215,194,208,188,211,196,219,198]
+ const floor=j=>pattern[(j%8+8)%8]
+ const x0=j=>Math.round(303+step*j)
+ const ground=floor(i),rise=floor(i+1)-ground
+ const trajectory=(j,q)=>lerp(floor(j),floor(j+1),q)-4*(56-8*Math.sin(j*2))*q*(1-q)
+ const X=x0(i)+frac*step,Y=trajectory(i,flight)
+ const target=x0(1)+49,done=t-finalApex-.5*period
+ const focus=last?307+72*ramp(phase,.08,1):312+19*Math.sin(phase*2.42)-9*Math.cos(frac*2*pi)
+ const camera=Math.round(X-focus)
+ sky(t,camera+(last?820:0),scene)
+ pg.save()
+ pg.translate(-camera,0)
+ for(let j=i-2;j<=i+1;j++){
+    if(last&&j>1)break
+    const x=x0(j),y=floor(j)
+    if(x+80<camera||x-80>camera+480)continue
+    const id=((j%7+7)%7)*9+17
+    platform(x-68,y,width,id,scene)
+    // Only the final postbox occupies the foreground path.
+    if(last&&j===1)postbox(target,y,t,done-.35)
+    else{
+      spruce(x-51,y,.89,scene===1?'#593673':'#11526c',scene===1?'#c85e7e':'#16b58d')
+      spruce(x-36,y,.6,scene===1?'#643778':'#13465c',scene===1?'#ff9670':'#279a79')
+      if(j%2===0){
+       pix(x+33,y-23,3,23,'#834950');pix(x+21,y-27,26,13,'#492958')
+       pix(x+22,y-26,24,11,'#c67948');pix(x+26,y-21,15,2,milk)
+       for(let k=0;k<4;k++)for(const d of [-1,1])pix(x+40-k,y-21+d*k,2,2,milk)
+      }
+    }
+ }
+ for(let j=i;j<=i+1;j++){
+   if(last&&j>=1)break
+   for(let n=0;n<3;n++){
+     const v=.23+.27*n,at=take+v*(land-take)
+     const xx=x0(j)+at*step
+     if(xx>camera+492)continue
+     const yy=trajectory(j,v)-31
+     const age=(phase-j-at)*period
+     if(age<0)coin(xx,yy+Math.sin(t*5+n)*1.7,t+n*.66,1.35)
+     else if(age<.54)starburst(xx,yy,age*2.1,[amber,milk,'#ffa629'],12)
+   }
+ }
+ const onLand=frac<=take||frac>=land
+ if(onLand){
+  pg.globalAlpha=.35
+  pix(X-17,Y-2,35,4,TT)
+  pg.globalAlpha=1
+ }
+ const standing=last&&done>=0
+ if(!standing&&onLand){
+   for(let k=0;k<5;k++){
+     const a=(k*.2+(t*2.9)%1)%1
+     pg.globalAlpha=1-a
+     pd(X-14-19*a,Y-3-4*a,2.8-2.3*a,milk)
+   }
+   pg.globalAlpha=1
+ }
+ dust(x0(i)+step*take,ground,jumpAge)
+ dust(x0(i)+step*land,ground+rise,landingAge)
+ const bounce=standing?ramp(done,.38,.66)-ramp(done,.66,.94):0
+ courier(X,Y-13*bounce,2,t,bounce>0||!onLand?'leap':standing?'idle':'run',!standing||done<.03)
+ if(standing){
+   const m=clamp(done/.35)
+   if(m<1)parcel(lerp(X+9,target,m),Y-32-22*Math.sin(pi*m),1.12)
+   const q=done-.35
+   if(q>0){
+     const flag=pop(q,.32)
+     pix(target+5,Y-(50+22*flag),2,28,milk)
+     pix(target+7,Y-50-22*flag,18,12,red)
+     pix(target+7,Y-50-22*flag,16,3,'#ffab65')
+     starburst(target,Y-32,q*1.9,[milk,amber,'#9bf3f6'],22)
+     for(let j=0;j<5;j++){
+       starburst(camera+[320,421,375,273,448][j],[74,55,101,122,93][j],(q-j*.42)%2.8,[milk,amber,'#67fee4','#fe98e8'],32)
+     }
+     for(let k=0;k<66;k++){
+       const dt=q-.9*rnd(11+k)
+       if(dt<=0)continue
+       const xx=target-13+Math.sin(k)*(dt*47+rnd(k+32)*60)
+       const yy=Y-52-(130+45*rnd(k+43))*dt+82*dt*dt
+       if(yy<Y)pix(xx,yy,2,3,[milk,'#47efef',amber,'#ff8886'][k%4])
+     }
+   }
+ }
+ pg.restore()
+ footerSky(t,camera,scene)
+ g.imageSmoothingEnabled=false
+ g.drawImage(gameCanvas,0,0,W,H)
+}
+function classroom(t,p,duration){
+ // At an outer turning point both bobs are stationary. We hold them,
+ // use identical light bobs and shorten one string before releasing again.
+ const T=2*pi/(Math.sqrt(9.81)*(1-toRad*toRad/16+toRad**4/3072))
+ const switchAt=Math.max(1,Math.round(.71*duration/T))*T
+ const dt=t-switchAt,change=clamp(duration*.072)*1.4
+ const evening=dt>=0,trial=p>=.29
+ const zoom=1+.017*Math.sin(p*pi*1.5)**2
+ layer(960,540,0,zoom,()=>{
+   g.translate(-960,-540)
+   g.drawImage(cached('room'+Number(evening),()=>{
+      board(evening)
+      rail()
+      daylight(evening)
+   }),0,0)
+   stand(evening?Math.max(0,dt-change):t,evening?'short':trial?'test':'question',ramp(dt,0,change),trial?t-.29*duration:0)
+   motes(t)
+ })
+}
+return function paint(ctx,theme,seconds,progress){
+  if(theme!=='game'&&theme!=='physics')return
+  const t=Math.max(0,seconds),p=clamp(progress)
+  const duration=p>0&&t>0?t/p:45
+  g=ctx
+  g.save()
+  try{
+    g.lineCap=g.lineJoin='round'
+    if(theme==='game')track(t,p,duration)
+    else classroom(t,p,duration)
+  }finally{ctx.restore();g=null}
+}
+}
+
+// A deterministic timeline for the editor, live recording and still previews.
+// Only the edited draft is passed here; there is no reader or history access.
+const cinemaCuts=[0,.105,.23,.365,.50,.65,.80,.92,1]
+const cinemaThemes={bridge:'纸桥工坊',game:'像素冒险',physics:'物理教室',code:'创作桌面',photo:'胶片相册',study:'书桌灯火',daily:'山海来信'}
+function cinemaPaint(canvas,d,seconds){
+  const g=canvas.getContext('2d',{alpha:false})
+  const tall=d.tall, W=tall?1080:1920,H=tall?1920:1080
+  const pi=Math.PI, cream='#fff9e6',saffron='#ffdc4d',navy='#132757',green='#0f453b'
+  const t=Math.max(0,Math.min(seconds,d.duration)),p=t/d.duration
+  const k=cinemaCuts.slice(1,-1).filter(v=>p>=v).length
+  const u=t-cinemaCuts[k]*d.duration, left=cinemaCuts[k+1]*d.duration-t
+  const sceneIndex=[1,3,4,6].indexOf(k)
+  const alt=d.scenes?.[sceneIndex]
+  const shot=d.aiShots?.[k],scene=shot&&d.theme==='auto'?shot.scene:null
+  const words=shot?shot.caption+' '+shot.voice:''
+  const bridgeIndex=scene==='fold'&&/两边|两侧|折边/.test(words)?6:
+    scene==='auto'&&d.scenes?.[k]==='fallen'?7:
+    scene==='exhibit'&&/塌|没撑|失败/.test(words)?8:
+    ({cover:0,plain:5,fall:1,fold:2,load:3,exhibit:4})[scene]
+  const topic=scene?(Number.isInteger(bridgeIndex)?'bridge':scene==='letter'?'letter':d.scenes?.[k]||'daily'):
+    d.theme===d.originalTheme&&d.theme!=='bridge'&&alt&&alt!=='daily'&&d.lines[sceneIndex]?.text?alt:d.theme
+  const chalk=topic==='physics',game=topic==='game'
+  const phase=u/(u+left)
+  const font='"Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif'
+  const pen='"Hannotate SC","Kaiti SC","KaiTi","PingFang SC","Microsoft YaHei",sans-serif'
+  const clip=x=>Math.max(0,Math.min(1,x))
+  const ease=x=>1-(1-clip(x))**3
+  const pop=x=>{const a=clip(x)-1;return 1+2.4*a**3+1.4*a*a}
+  const paint=(x,y,r,z,fn,a=1)=>{
+    if(a<=0||z<=0)return
+    g.save();g.globalAlpha*=clip(a);g.translate(x,y);g.rotate(r);g.scale(z,z);fn();g.restore()
+  }
+  const rect=(x,y,w,h,c,r=0)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+  const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,pi*2);g.fill()}
+  const line=(path,c,width=4,fill=false)=>{
+    if(fill){g.fillStyle=c;g.fill(new Path2D(path))}
+    else {g.strokeStyle=c;g.lineWidth=width;g.stroke(new Path2D(path))}
+  }
+  const gradient=(x,y,x2,y2,...colors)=>{
+    const gr=g.createLinearGradient(x,y,x2,y2)
+    colors.forEach((col,i)=>gr.addColorStop(i/(colors.length-1),col));return gr
+  }
+  const setFont=(px,weight=730,f=font)=>{g.font=weight+' '+px+'px '+f}
+  const type=(str,x,y,px,c=cream,align='left',max=W,weight=730,f=font)=>{
+    setFont(px,weight,f);g.textAlign=align;g.textBaseline='alphabetic'
+    g.fillStyle=c;g.fillText(String(str),x,y,max)
+  }
+  const star=(x,y,r,c)=>paint(x,y,.13*Math.sin(t*2+x),r*(1+.13*Math.sin(x+t*3)),()=>line('M0 -1Q.08 -.08 1 0Q.08 .08 0 1Q-.08 .08 -1 0Q-.08 -.08 0 -1',c,1,true))
+  function plane(x,y,z,a){
+    paint(x,y,a,z,()=>{
+      line('M-121 -35L133 -61L-18 66L-32 13Z',cream,0,true)
+      line('M-32 13L133 -61L4 21L-18 66Z','#aac9ff',0,true)
+      line('M-10 30L-18 66L19 37Z','#3459ac',0,true)
+      line('M-5 24L133 -61L65 62Z','#fffcf0',0,true)
+    })
+  }
+  function letter(x,y,z,rot){
+    paint(x,y,rot,z,()=>{
+      line('M-185 0V-64L0 -181L185 -64V0Z','#eb5b2a',0,true)
+      rect(-165,-150,330,227,'#fff9df',14)
+      type(d.year||'回声录',0,-59,78,'#2349b4','center',288,810)
+      rect(-185,-42,370,161,'#f86838',13)
+      line('M-185 -54L0 33L185 -54V32H-185Z','#bc3522',0,true)
+      line('M-185 -54L0 42L185 -54V116H-185Z','#fa5833',0,true)
+      dot(0,32,42,saffron)
+      line('M-13 30L-4 40 14 22',navy,7)
+    })
+  }
+  function brand(color){
+    const x=tall?64:94,y=tall?97:92
+    paint(x,y-13,0,1,()=>{
+      line('M0 24L4 10C-10 -26 40 -41 49 -6C56 17 28 31 14 21Z M13 7Q20 -19 35 -4Q43 6 31 12Q22 16 20 7Q19 1 26 1Q30 1 29 5',color,4.3)
+      type('回声录',70,16,40,color)
+      rect(217,-19,2,34,color);type(d.partial?'我的对话片段':'我的年度电影',247,13,31,color,'left',320,550)
+    })
+  }
+  function ribbon(x,y,ww,cc){
+    const z=ease((u-.47)/.55)
+    paint(x,y,0,z,()=>line('M0 3Q'+ww*.43+' -22 '+ww+' -7Q'+ww*.56+' -2 0 11Z',cc,1,true))
+  }
+  // Studio, film camera and reading desk in layered vector shapes.
+  function studio(){
+    const a=topic==='code',book=topic==='study',photo=topic==='photo'
+    const late=p>.74
+    const deep=late?'#151648':a?'#132a6a':book?'#442044':'#123761'
+    const base=late?'#784785':a?'#3b58bf':book?'#ba5554':'#27768f'
+    rect(0,0,1920,1080,gradient(0,120,1910,750,deep,deep,base))
+    const panel=gradient(0,90,0,875,...(late?['#382c85','#a464a9','#ffb462']:['#558cef','#8dd6ec','#fff0af']))
+    g.save()
+    g.beginPath();g.roundRect(1020,82,804,810,[356,356,25,25]);g.clip()
+    rect(1000,0,880,990,panel)
+    dot(1550+40*Math.cos(p*3),250+210*p,99,cream)
+    for(let j=0;j<36;j++){
+      const x=1050+j*23,y=154+(j*167)%561
+      if(j%5===0)star(x,y,7,cream)
+      else dot(x,y,1.4+(j%3),cream+'a4')
+    }
+    for(let j=0;j<3;j++){
+      const path=['M920 692']
+      for(let x=900;x<1900;x+=8)path.push('L'+x+' '+(581+j*97+79*Math.sin(x*.009+4*j+t*.064)+28*Math.cos(x*.023+j)))
+      line(path.join(' ')+'L1910 960H920Z',['#7065bb','#364b94','#20315f'][j],0,true)
+    }
+    g.restore()
+    if(topic==='daily'){
+      for(let j=0;j<4;j++)line('M980 '+(830+56*j)+'q130 -66 260 0t260 0t260 0t260 0','#77ccdb8a',6)
+      letter(1380,646+26*Math.sin(t*1.9),1.63,-.16)
+      plane(1180+500*(.5+.5*Math.sin(t*.47)),235+53*Math.cos(t*.97),.72,-.24)
+      return
+    }
+    rect(900,852,1120,270,gradient(0,852,0,1120,'#eead69','#c86b45'))
+    line('M900 943H1920 M900 1037H1920','#51214355',3)
+    g.beginPath();g.ellipse(1424,913,441,57,0,0,2*pi);g.fillStyle='#401d615b';g.fill()
+    if(a){
+      paint(1398,610,-.032,1,()=>{
+        rect(-408,-298,816,551,'#09183d',36)
+        rect(-392,-281,784,516,'#c4d7fd',24)
+        rect(-385,-275,770,506,'#0f2353',21)
+        rect(-380,-265,760,54,'#1d3970',16)
+        for(let i=0;i<3;i++)dot(-341+i*28,-237,8,['#ff734e',saffron,'#4ed3ad'][i])
+        type('⌘',-342,-138,48,'#94b6fc')
+        const cols=['#79cbc8','#f6b77c','#a597fd','#f9e8cd','#84aef9']
+        for(let i=0;i<8;i++){
+          const n=Math.floor((t*2)%8),y=-77+i*37,x=-340+(i%3)*15
+          const span=104+i*53%123
+          rect(x,y,span*(n===i?.31+.69*((t*2)%1):1),13,cols[i%5],5)
+          if(n!==i)rect(x+span+10,y,41,13,'#d5e5ff72',5)
+          else rect(x+span*(.31+.69*((t*2)%1))+8,y-4,6,21,cream)
+        }
+        paint(159,0,.04*Math.sin(t),.9+.055*Math.sin(t*1.8),()=>{
+          rect(-186,-185,372,372,'#2451e5',29)
+          for(let i=0;i<4;i++)star(i%2?139:-148,i%3?106:-112,15,saffron)
+          letter(0,20+10*Math.sin(t),.77,-.1)
+        })
+        line('M-405 241H405L468 283H-468Z','#e3edff',0,true)
+        rect(-469,281,938,23,'#8da6de',11)
+        rect(-76,251,152,17,'#96aadb',8)
+      })
+      plane(1618+111*Math.sin(t*.66),211+42*Math.sin(t*1.1),.78,-.15)
+      if(k===3||k===4||k===6){
+        const n=ease((u+.06)/.7)
+        paint(1460+446*(1-n),493+24*Math.cos(t*1.6),-.07+.02*Math.sin(t),.95,()=>{
+          rect(-310,-253,647,474,'#0d24533a',28)
+          rect(-327,-278,647,474,cream,28)
+          rect(-327,-278,647,91,'#cfe3ff',28)
+          rect(-327,-231,647,44,'#cfe3ff')
+          for(let i=0;i<3;i++)dot(-277+i*36,-230,10,['#fb6c44','#ffbe3d','#19ae87'][i])
+          if(k===6){
+            letter(-4,-3+8*Math.sin(t*2),.91,-.09)
+            star(-219,-78,35,'#eda62c');star(197,52,32,'#2867cf')
+          }else{
+            for(let j=0;j<3;j++){
+              const pos=-98+j*99,v=ease((u-.15*j)/.89)
+              rect(-269,pos-38,525,73,'#dee6ff',21)
+              rect(-246,pos-11,(213+j*82)*v,21,['#2150cc','#078661','#fc704a'][j],10)
+              if(v>.85){
+                dot(211,pos-1,23,'#1b805b')
+                line('M200 '+(pos-1)+'l8 9 14 -17',cream,5)
+              }
+            }
+          }
+        },n)
+        if(k===6)plane(1495+198*Math.sin(t*2),291+79*Math.cos(t*2.4),1.13,-.2)
+      }
+    }else if(photo){
+      paint(1398,634,.04*Math.cos(t),1.2,()=>{
+        rect(-282,-166,564,358,'#15254a',44)
+        rect(-171,-230,227,92,'#162950',35)
+        rect(-279,-146,558,86,cream,21)
+        rect(134,-194,99,32,navy,8)
+        dot(-212,-8,16,'#fc613e')
+        for(const [r,c]of [[187,'#0c1a36'],[176,cream],[162,'#092047'],[135,'#305991'],[122,'#13204b'],[88,'#274e87'],[65,'#0d1640']])dot(20,19,r,c)
+        dot(57+22*Math.sin(t),-24,39,'#9af4e59c')
+        dot(3,58,19,'#ffc2e08c')
+        rect(-117,-221,122,63,'#5876b0',15)
+        rect(-100,-212,88,44,'#121543',8)
+      })
+      star(1724,437,24+45*Math.max(0,Math.cos(t*3))**11,cream)
+      for(let i=0;i<3;i++)paint(1126+i*240,263+26*Math.sin(i+t),.23*(i-1),1,()=>{
+        rect(-96,-106,192,220,cream,6);rect(-82,-93,164,161,[navy,'#498add','#f88162'][i],4)
+        dot(27,-48,24,saffron)
+        line('M-82 48L-26 -31L30 34L60 -9L82 29V68H-82Z','#254074',1,true)
+      })
+    }else{
+      for(let i=0;i<3;i++)paint(1370+15*Math.cos(i*3),871-i*77,0,1,()=>{
+        rect(-360,-51,720,77,[navy,'#1c775e','#ca4642'][i],14)
+        rect(-310,-41,660,55,cream,8)
+      })
+      paint(1376,552,-.12+.04*Math.sin(t),1,()=>{
+        for(const s of [-1,1]){
+          g.save();g.scale(s,1)
+          line('M0 -141 Q132 -245 335 -170L367 148Q161 69 0 164Z',cream,1,true)
+          for(let i=0;i<6;i++)line('M44 '+(-126+41*i)+'q115 -49 244 -10',i===4?saffron:'#6491bf',i===4?14:6)
+          g.restore()
+        }
+        rect(-6,-146,12,308,'#cba979')
+        line('M35 113l1 137 27 -24 27 24V96Z','#f24f30',1,true)
+      })
+      plane(1610+100*Math.sin(t),268+50*Math.sin(t*1.5),.86,-.41)
+    }
+  }
+  function storyLetter(){
+    rect(0,0,1920,1080,gradient(420,0,1600,1080,'#091f48','#253f84','#856195','#ea996d'))
+    for(let j=0;j<45;j++){
+      const x=886+1045*(.5+.5*Math.sin(j*6.67))
+      const y=(j*321+t*9)%1090
+      if(j%8===0)star(x,y,14,cream)
+      else dot(x,y,1+j%4,'#ffefb780')
+    }
+    for(let j=0;j<4;j++){
+      const start=925+j*43
+      line('M0 '+start+' Q1130 '+(start-308)+' 1920 '+(start-113)+'V1080H0Z',['#98668c','#63508b','#403b71','#162952'][j],0,true)
+    }
+    paint(1390,575+10*Math.cos(t),-.11+.03*Math.sin(t*2),pop((u+.2)/.9),()=>letter(0,0,2.02,0))
+    plane(1190+420*phase,235-67*Math.sin(pi*phase),1.05,-.45+.5*phase)
+    star(1725,316,41,saffron);star(1031,752,37,cream)
+  }
+  function world(){
+    const zoom=tall?1.078:1
+    paint(tall?-924:0,tall?756:0,0,zoom,()=>{
+      if(topic==='bridge'){
+        const id=bridgeIndex??({0:0,1:5,3:1,4:2,6:4})[k]??3
+        // Hold the coin near the optical centre during its fall. Each return
+        // to the desk uses a new focal length, with a slower move on the fold.
+        const near=[.05,.31,.015,.22,.11,.02,.06,.11,.015],far=[0,.55,.24,0,0,.12,.18,0,.185]
+        const travel=phase*phase*(3-2*phase)
+        const dz=shot?near[id]+(far[id]-near[id])*travel:0
+        const y=id===1?555+94*travel:id===3?458:547
+        const speed=shot?([1,.66,.63,.69,1,1,.85,1,1][id]):1
+        paint(-1390*dz,-y*dz,0,1+dz,()=>drawPaperBridge(g,id,u*speed,d.seed))
+      }else if(topic==='letter')storyLetter()
+      else if(game||chalk)cinemaWorld(g,topic,t,p)
+      else studio()
+    })
+    const base=chalk?'#0b3734':game?'#101d4d':'#101848'
+    if(shot){
+      const deep=scene==='exhibit'?'#301e43':chalk?'#082f32':'#0a2048'
+      if(tall){
+        rect(0,0,W,757,gradient(0,0,W,720,deep,'#142949'))
+        rect(0,755,W,340,gradient(0,755,0,1095,'#142949','#14294900'))
+      }else{
+        rect(0,0,1260,H,gradient(0,0,1260,0,deep+'ff',deep+'f6',deep+'e6',deep+'a4',deep+'00'))
+      }
+      return
+    }
+    if(tall){
+      rect(0,0,W,757,base)
+      rect(0,755,W,290,gradient(0,755,0,1045,base,base+'00'))
+    }else{
+      const c=topic==='bridge'?['#0e2149ff','#112953ef','#10274edb','#14214a00']:game?['#121f54ef','#131e51db','#12235bac','#11225000']:[base+'58',base+'44',base+'33',base+'00']
+      rect(0,0,1140,H,gradient(0,0,1140,0,...c))
+    }
+  }
+  // The same caption may appear in hundreds of frames. Balance lines once,
+  // rewarding punctuation and word boundaries while avoiding orphan marks.
+  function linesFor(str,w,base,maxLines,f){
+    const cache=cinemaPaint.wrap??=new WeakMap()
+    if(!cache.has(d))cache.set(d,new Map())
+    const layouts=cache.get(d)
+    const key=[str,w,base,maxLines,f].join('|')
+    if(layouts.has(key))return layouts.get(key)
+    const chars=Array.from(str),n=chars.length
+    const words=new Set()
+    let mark=0
+    if(typeof Intl.Segmenter==='function'){
+      for(const item of new Intl.Segmenter('zh',{granularity:'word'}).segment(str)){
+        mark+=Array.from(item.segment).length
+        words.add(mark)
+      }
+    }
+    setFont(100,780,f)
+    const cum=[0]
+    for(const ch of chars)cum.push(cum[cum.length-1]+g.measureText(ch).width/100)
+    let layout=null,score=Infinity
+    for(let count=1;count<=Math.min(n,maxLines);count++){
+      const ideal=cum[n]/count
+      const size=Math.min(base,Math.floor(w/ideal),Math.floor((tall?415:478)/count/1.24))
+      if(size<39)continue
+      const dp=Array.from({length:count+1},()=>[])
+      dp[0][0]={cost:0,lines:[]}
+      for(let row=1;row<=count;row++){
+        for(let end=row;end<=n;end++){
+          if(row===count&&end!==n)continue
+          for(let start=end-1;start>=row-1;start--){
+            const width=cum[end]-cum[start]
+            if(width*size>w*1.12)break
+            const prev=dp[row-1][start]
+            if(!prev)continue
+            if(/[？！。，、；…：！,.?!》”」）]/.test(chars[start])||/[“「（《]/.test(chars[end-1]))continue
+            const text=chars.slice(start,end).join('').trim()
+            if(!text)continue
+            let cost=prev.cost+(width-ideal)**2
+            if(end<n){
+              if(/[，,。！？；、：]/.test(chars[end-1]))cost-=8
+              else if(words.size&&!words.has(end))cost+=4
+              if(/[a-zA-Z0-9]/.test(chars[end-1])&&/[a-zA-Z0-9]/.test(chars[end]))cost+=12
+            }
+            if(!dp[row][end]||dp[row][end].cost>cost)dp[row][end]={cost,lines:prev.lines.concat(text)}
+          }
+        }
+      }
+      const choice=dp[count][n]
+      if(choice&&choice.cost+(base-size)*.66+count*4<score){
+        score=choice.cost+(base-size)*.66+count*4
+        layout={lines:choice.lines,size}
+      }
+    }
+    if(!layout){
+      const span=Math.ceil(n/maxLines)||1,lines=[]
+      for(let i=0;i<n;i+=span)lines.push(chars.slice(i,i+span).join(''))
+      layout={lines,size:Math.min(base,Math.floor(w/span),84)}
+    }
+    layouts.set(key,layout)
+    return layout
+  }
+  function caption(){
+    const i=[1,3,4,6].indexOf(k), row=d.lines[i]
+    const y=d.period||(d.year?d.year+' 年':'这些年')
+    const info=d.partial?'所选对话':y
+    const fallback=[
+      [info,'我和 ChatGPT 的对话'],
+      ['对话足迹',d.days+' 个活跃日'],
+      ['写下的文字',d.chars.toLocaleString('zh-CN')+' 个字符'],
+      ['留给自己','下一次，我想问什么？']
+    ][i]
+    const title=k===0
+    const words=title?d.title:row?.text||fallback[1]
+    const tag=title?(d.partial?'对话片段':y+'的回顾'):row?.text?
+      (row.date&&!row.edited&&!d.partial?row.date.replace(/^(\d+)-(\d+)-(\d+)$/,(_,a,b,c)=>a+' 年 '+Number(b)+' 月 '+Number(c)+' 日'):row.edited?'我的旁白':'当时我说'):fallback[0]
+    const x=tall?70:104,w=tall?936:785
+    const f=chalk?pen:font
+    const base=title?(chalk?142:123):(chalk?106:94)
+    const {lines,size}=linesFor(words,w,base,4,f)
+    const lead=size*1.26
+    const start=(tall?522:550)-(lines.length-1)*lead/2+size*.34
+    const tagY=tall?221:Math.max(209,Math.min(303,start-size-69))
+    const color=topic==='code'?'#86f4cf':saffron
+    paint(x,tagY,-.018,1,()=>{
+      setFont(34)
+      const bw=g.measureText(tag).width+49
+      rect(0,-45,bw,67,color,10)
+      type(tag,22,2,34,navy)
+    },ease((u+.15)/.45))
+    lines.forEach((str,j)=>{
+      const v=ease((u-j*.115+(title?.22:.035))/.46)
+      paint(x,start+j*lead+40*(1-v),0,1,()=>{
+        if(game){g.shadowColor='#061538b8';g.shadowBlur=13;g.shadowOffsetY=6}
+        type(str,0,0,size,j===lines.length-1?color:cream,'left',w,780,f)
+      },v)
+    })
+    if(title)ribbon(x,start+(lines.length-1)*lead+56,w*.56,color)
+  }
+  function screenplay(){
+    world()
+    const first=k===0,last=k===7
+    const title=first?d.title:last?d.ending:''
+    const words=title||shot.caption||''
+    const subtitle=title&&shot.caption!==title?shot.caption:''
+    const x=tall?72:100,w=tall?936:808
+    const accent=topic==='code'?'#93ffdd':saffron
+    const headline=title&&Array.from(words).length<=8
+    const head=linesFor(words,w,title?125:97,headline?1:title?3:4,font)
+    const sub=linesFor(subtitle,w,tall?48:44,3,font)
+    const step=head.size*1.22,secondary=sub.size*1.3
+    const spread=head.lines.length*step+(subtitle?sub.lines.length*secondary+43:0)
+    const top=(tall?487:531)-spread*.5
+    // The folio number labels a shot, never a date or a claimed event.
+    if(words){
+      paint(x,top-45,0,1,()=>{
+        type('0'+(k+1),0,0,34,accent)
+        rect(62,-16,145,2,'#fffcde63')
+        rect(62,-17,145*phase,4,accent)
+        type('08',225,0,31,'#ece8d7')
+      },ease((u+.08)/.35))
+      head.lines.forEach((text,i)=>{
+        const v=ease((u-i*.1+.04)/.54)
+        paint(x,top+i*step+head.size+37*(1-v),0,1,()=>{
+          g.shadowColor='#06153888';g.shadowBlur=13;g.shadowOffsetY=5
+          type(text,0,0,head.size,i===head.lines.length-1?accent:cream,'left',w,780,font)
+        },v)
+      })
+      const bottom=top+head.lines.length*step
+      if(title)ribbon(x,bottom+13,Math.min(466,w*.53),accent)
+      sub.lines.forEach((text,i)=>{
+        const v=ease((u-.44-i*.08)/.55)
+        paint(x,bottom+43+sub.size+i*secondary+18*(1-v),0,1,()=>{
+          type(text,0,0,sub.size,cream,'left',w,620)
+        },v)
+      })
+    }
+    // A local transcription keeps the narration accessible on muted playback.
+    // Never consult a raw source, and omit any line disabled in the editor.
+    const narration=d.voice?d.voice[k]:shot.voice
+    const comparable=str=>str.replace(/[\s\p{P}]/gu,'')
+    if(narration&&comparable(narration)!==comparable(shot.caption)&&comparable(narration)!==comparable(words)){
+      const span=tall?945:1650
+      const px=tall?52:46
+      setFont(px,620)
+      const count=Math.min(tall?4:3,Math.max(1,Math.ceil(g.measureText(narration).width/span)))
+      const foot=linesFor(narration,span,px,count,font)
+      const height=foot.size*1.35
+      const y=H-(tall?110:71)-(foot.lines.length-1)*height
+      paint(0,0,0,1,()=>{
+        rect(0,y-180,W,H-y+180,gradient(0,y-180,0,H,'#04132600','#04132694','#041326e8'))
+        g.shadowColor='#06152b';g.shadowBlur=8;g.shadowOffsetY=2
+        foot.lines.forEach((text,i)=>type(text,W/2,y+height*i,foot.size,cream,'center',span,620))
+      },ease((u-.12)/.26)*ease((left-.06)/.26))
+    }
+  }
+  function countScene(){
+    rect(0,0,W,H,topic==='physics'?green:'#204bd7')
+    const color=topic==='code'?'#86f4cf':saffron
+    const sum=d.project?'这个项目，留在对话里的足迹':d.partial?'这些话，是我写的。':d.year?'这一年，我和 ChatGPT':'这些年，我和 ChatGPT'
+    type(sum,tall?65:104,tall?317:297,tall?73:88,cream,'left',W-150)
+    const sets=d.project?[[d.years,'个有记录的年份'],[d.days,'个提及日'],[d.total,'条发言节选']]:d.partial?[[d.chats,'段对话'],[d.total,'条本人发言'],[d.chars,'个输入字符']]:[[d.days,'个活跃日'],[d.chats,'段对话'],[d.total,'条本人发言']]
+    sets.forEach(([n,label],j)=>{
+      const v=ease((u-.105*j)/.97)
+      const x=tall?104:352+600*j
+      paint(x,(tall?608+j*352:601)+48*(1-v),0,1,()=>{
+        type(Math.round(n*v).toLocaleString('zh-CN'),0,0,tall?214:215,j===2?color:cream,tall?'left':'center',tall?869:510,830)
+        type(label,0,tall?84:102,53,cream,tall?'left':'center',605,600)
+      },v)
+    })
+    const data=d.frames,high=Math.max(1,...data)
+    if(!d.partial&&data.length>1){
+      const cell=(W-(tall?114:184))/data.length,base=tall?1720:929
+      data.forEach((n,i)=>{
+        const v=ease((u-.47-.052*i)/.58),x=(tall?57:92)+cell*i
+        const h=n?(tall?181:137)*n/high*v:0
+        rect(x+5,base-5,cell-12,5,'#ffffff47',2)
+        if(h>0)rect(x+5,base-h,cell-12,h,n===high?color:'#ffffffab',5)
+        type(d.labels[i],x+cell/2,base+51,tall?26:31,cream,'center',cell-8,600)
+      })
+    }else{plane(W*.76,H*.84+13*Math.sin(t),1.47,-.16);star(W*.58,H*.82,22,color)}
+    star(W-185,tall?466:246,42,color);star(W-118,tall?538:301,21,cream)
+  }
+  function skills(){
+    rect(0,0,W,H,'#e2f7be')
+    const center=tall?540:1391,origin=tall?1612:864,z=tall?1:1.02
+    const items=d.skills.slice(0,6)
+    const title=d.deep?'我的技能树':'话题与技能'
+    const textX=tall?75:105
+    type(title,textX,tall?339:409,tall?112:109,green,'left',818)
+    ribbon(textX,tall?397:458,545,'#f5b918')
+    const featured=items[0]||'提问足迹'
+    paint(textX,tall?589:646,-.035,pop((u-.36)/.74),()=>{
+      rect(1,-111,466,145,green,20);rect(-6,-121,466,145,saffron,20)
+      type(featured,226,-15,79,green,'center',420)
+    })
+    if(items.length>1)type(items.slice(1,3).join('   /   '),textX,tall?736:791,46,green,'left',800)
+    paint(center,origin,0,z,()=>{
+      const growth=ease(u/.9)
+      paint(0,0,0,growth,()=>{
+        g.beginPath();g.ellipse(0,0,404,55,0,0,pi*2);g.fillStyle='#67c87e';g.fill()
+        g.beginPath();g.ellipse(0,9,326,36,0,0,pi*2);g.fillStyle='#1c6044';g.fill()
+        line('M-48 -2Q-1 -228 -47 -473Q47 -369 34 -14L101 7H-105Z','#143f38',0,true)
+      })
+      const points=[[-92,-560],[230,-453],[-277,-372],[301,-253],[-213,-152],[155,-133]]
+      points.forEach(([x,y],j)=>{
+        const h=pop((u-.22-.063*(5-j))/.58)
+        paint(0,Math.min(y+161,-30),0,h,()=>{
+          const end=y-Math.min(y+161,-30)
+          line('M0 0Q'+x*.54+' -16 '+x+' '+end,'#114739',16)
+          for(let l=0;l<4;l++){
+            paint(x*(.24+l*.21),end*(.17+l*.22),(x>0?1:-1)*(.22+l*.4)+.09*Math.sin(t*2+j),.92+.075*Math.cos(t*2+j+l),()=>{
+              line('M0 0Q-90 -103 0 -140Q79 -71 0 0Z',['#64c446','#25a465','#b4d22d','#188050'][(l+j)%4],0,true)
+              line('M0 -5V-90','#176c4266',3)
+            })
+          }
+        })
+        if(items[j])paint(x,y+4*Math.sin(t*2+j),j%2?.064:-.069,pop((u-.62-.138*j)/.53),()=>{
+          rect(-135,-48,270,106,green,17);rect(-131,-50,262,98,j===0?saffron:cream,15)
+          dot(-104,0,7,j===0?'#ff592b':'#088b5d')
+          type(items[j],11,15,41,green,'center',201)
+        })
+      })
+      star(328,-595,45,'#f9931b');star(-380,-555,31,'#f95533')
+      letter(0,0,.48,-.07)
+    })
+  }
+  g.save();g.scale(canvas.width/W,canvas.height/H)
+  g.lineJoin='round';g.lineCap='round';g.imageSmoothingQuality='high'
+  if(shot)screenplay()
+  else if(k===5&&topic==='bridge'&&d.project){
+    world()
+    const x=tall?70:104,y=tall?320:367
+    type('沿着折痕，继续追问',x,y,tall?78:70,cream)
+    ribbon(x,y+40,500,saffron)
+    d.skills.slice(0,6).forEach((str,i)=>{
+      const v=ease((u-.22-i*.25)/.58)
+      paint(x+((tall?450:385)*(i%2)),y+157+Math.floor(i/2)*109+28*(1-v),0,1,()=>{
+        type('0'+(i+1),0,0,34,saffron)
+        type(str,72,0,tall?56:49,cream,'left',tall?350:293)
+      },v)
+    })
+  }
+  else if(k===2)countScene()
+  else if(k===5)skills()
+  else if(k===7){
+    rect(0,0,W,H,topic==='physics'?green:'#183faf')
+    const cx=tall?540:1395,cy=tall?1192:581
+    paint(cx,cy,-.085+.025*Math.sin(t*2),pop((u+.16)/.66),()=>letter(0,0,2.05,0))
+    plane(cx+135*Math.sin(1+u*.96),cy-402+27*Math.cos(t*1.7),1.05,-.14)
+    star(cx-313,cy-357,44,saffron);star(cx+352,cy-220,29,cream)
+    const x=tall?72:104,y=tall?427:537
+    const {lines,size}=linesFor(d.ending||'下一次，我还想问……',tall?915:848,119,3,font)
+    const lead=size*1.28,top=y-(lines.length-1)*lead/2
+    type('留给下一个故事',x,top-size-70,44,cream)
+    lines.forEach((row,i)=>type(row,x,top+i*lead,size,i===lines.length-1?saffron:cream,'left',tall?915:848))
+    ribbon(x,top+(lines.length-1)*lead+62,578,cream)
+  }else{
+    world()
+    paint(0,0,0,1,caption,k===4?ease(u/.27):k===3?ease(left/.23):1)
+  }
+  brand(!shot&&k===5&&!(topic==='bridge'&&d.project)?green:cream)
+  const chip=d.demo?'虚构示例':d.partial?'对话片段':d.year?d.year+' 年':'历年回顾'
+  const chipColor=!shot&&k===5?green:'#0a1d43ca'
+  const endX=W-(tall?70:98)
+  rect(endX-210,51,210,67,chipColor,34);type(chip,endX-105,97,32,cream,'center',180,650)
+  const boundary=Math.min(u,left)
+  if(shot){
+    const dt=k===0?left:k===7?u:boundary
+    if(dt<.23)paint(0,0,0,1,()=>rect(0,0,W,H,'#0a1835'),1-dt/.23)
+  }else if(boundary<.22&&!(k===0&&u<.22)&&!(k===7&&left<.22)&&!(k===3&&left<.22)&&!(k===4&&u<.22)){
+    const f=clip(boundary/.22)
+    const x=(left<u?1:-1)*f*W*1.4
+    paint(W/2+x,H/2,-.09,1,()=>rect(-W*.61,-H*.68,W*1.22,H*1.36,k%2?(left<u?saffron:cream):(left<u?cream:saffron)))
+  }
+  g.restore()
+}
+
+const stat=makeReport()
+journeySample().forEach(stat.add)
+const reading=stat.finish(),isDemo=true,current=()=>reading.reports[2026]
+drawPaperBridge(el('hero').getContext('2d'),0,3.1,42)
+const chapter=()=>['portrait','project','changes','film'].includes(location.hash.slice(1))?location.hash.slice(1):'portrait'
+showJourney(chapter(),true,paperBridgeExample())
+if(location.protocol.startsWith('http')){
+  const jump=()=>document.querySelector('[data-journey="'+chapter()+'"]')?.click()
+  addEventListener('hashchange',jump)
+  el('journey').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-journey],#jToFilm')
+    if(btn)history.replaceState(null,'','#'+(btn.dataset.journey||'film'))
+  })
+}
+</script></body></html>

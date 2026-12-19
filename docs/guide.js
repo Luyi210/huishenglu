@@ -22,10 +22,20 @@ function choose(key){
   all('[data-key]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.key === key)))
   highlight()
 }
-find('.options').hidden = false
+find('#install .options').hidden = false
 all('[data-key]').forEach(el => el.addEventListener('click',() => choose(el.dataset.key)))
 const platform = navigator.userAgentData?.platform || navigator.platform
 choose(/Mac/.test(platform) && navigator.maxTouchPoints < 2 ? 'macos' : 'pc')
+// Without JS all four examples remain readable, each linking to its report page.
+const samples=all('#journey [data-page]')
+const selectors=all('#journey [data-part]')
+function previewSample(part){
+  samples.forEach(el=>{el.hidden=el.dataset.page!==part})
+  selectors.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.part===part)))
+}
+find('#journey .options').hidden=false
+selectors.forEach(button=>button.addEventListener('click',()=>previewSample(button.dataset.part)))
+previewSample('portrait')
 function reveal(){
   const item = document.getElementById(location.hash.slice(1))
   if(item?.tagName === 'DETAILS') item.open = true
@@ -57,7 +67,7 @@ if(window.crypto?.subtle && typeof Blob.prototype.arrayBuffer==='function') {
     if(!file)return
     const candidate=all('#checksums code').find(el=>Number(el.dataset.bytes)===file.size)
     if(!candidate){
-      checkMessage('mismatch','文件大小与 v1.1.0 的两个安装包都不符。请停止安装，核对版本和下载来源。')
+      checkMessage('mismatch','文件大小与 v1.2.0 的两个安装包都不符。请停止安装，核对版本和下载来源。')
       return
     }
     packageButton.disabled=true
@@ -66,7 +76,7 @@ if(window.crypto?.subtle && typeof Blob.prototype.arrayBuffer==='function') {
       const bytes=await window.crypto.subtle.digest('SHA-256',await file.arrayBuffer())
       const digest=Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('')
       if(digest===candidate.textContent.trim()){
-        checkMessage('match','校验值一致。文件与回声录 v1.1.0 的 '+candidate.dataset.platform+' 安装包相符。')
+        checkMessage('match','校验值一致。文件与回声录 v1.2.0 的 '+candidate.dataset.platform+' 安装包相符。')
       }else{
         checkMessage('mismatch','SHA-256 不一致。请停止安装，从上方项目发布页重新下载。')
       }
@@ -126,6 +136,10 @@ if(navigator.clipboard?.writeText){
 
 // The covers remain ordinary MP4 links on clients without native dialogs.
 const stories = {
+  'bridge-gpt': {
+    title:'物理老师《夹在物理书里的桥》',
+    chapters:[[0,'物理书'],[6.3,'两本书'],[13.8,'第二枚'],[21.9,'折痕'],[30,'手风琴'],[39,'学生提问'],[48,'展柜'],[55.2,'片尾信']]
+  },
   game: {
     title:'游戏开发者《云端邮差》',
     chapters:[[0,'做个游戏'],[8,'导入年报'],[16,'调试跳跃'],[20,'技能树'],[30,'朋友试玩']]
@@ -144,7 +158,7 @@ const stories = {
   }
 }
 const subject=key=>key.replace(/-auto$/,'')
-const otherFilm=key=>(subject(key)==='game'?'teacher':'game')+(key.endsWith('-auto')?'-auto':'')
+const otherFilm=key=>key==='bridge-gpt'?'teacher-auto':(subject(key)==='game'?'teacher':'game')+(key.endsWith('-auto')?'-auto':'')
 const studio = find('#screen')
 const film = studio.querySelector('video')
 const chapterBar = find('#chapters')
@@ -291,6 +305,7 @@ function openExample(key,mode,options={}){
   const opening=!studio.open
   const skills=mode==='skills'
   const next=subject(otherFilm(key))
+  const bridge=key==='bridge-gpt'
   const id=++renderId
   stopFilm()
   currentKey=key
@@ -299,8 +314,11 @@ function openExample(key,mode,options={}){
   resetShare()
   find('#screen-title').textContent=stories[key].title
   find('#screen-read').href='stories/'+subject(key)+'.html'+(skills?'#tree':'')
+  find('#screen-read span').textContent=bridge?'读成长档案':'读完整年报'
+  find('#change-mode').hidden=bridge
+  find('#screen-script').hidden=!bridge
   find('#change-mode').textContent=skills?(key.endsWith('-auto')?'播放电影':'播放短片'):'体验技能树'
-  find('#other-story').textContent=next==='teacher'?'切换到物理老师':'切换到游戏开发者'
+  find('#other-story').textContent=bridge?'看单摆故事':next==='teacher'?'切换到物理老师':'切换到游戏开发者'
   find('#watch').hidden=skills
   find('#explore').hidden=!skills
   if(opening)studio.showModal()
@@ -318,21 +336,24 @@ function closeExample(sync=true){
   else {
     history.replaceState(null,'','#stories')
     find('#stories').scrollIntoView()
-    find('[data-story="'+subject(currentKey)+'"] '+(currentKey.endsWith('-auto')?'.cover':'.promo')).focus({preventScroll:true})
+    const target=currentKey==='bridge-gpt'||currentKey.endsWith('-auto')?'.cover':'.promo'
+    find('#stories [data-story="'+subject(currentKey)+'"] '+target).focus({preventScroll:true})
   }
 }
 function syncStory(){
   const match=location.hash.match(/^#((?:game|teacher)(?:-auto)?)(?:-skills-([1-6]))?$/)
-  if(match)openExample(match[1],match[2]?'skills':'watch',{fromHash:true,leaf:Number(match[2]||1)-1})
+  if(location.hash==='#bridge-gpt')openExample('bridge-gpt','watch',{fromHash:true})
+  else if(match)openExample(match[1],match[2]?'skills':'watch',{fromHash:true,leaf:Number(match[2]||1)-1})
   else if(studio.open)closeExample(false)
 }
 if(studio.showModal){
-  all('.cover,.promo,.show-skills').forEach(link=>link.addEventListener('click',event=>{
+  all('.cover,.promo,.show-skills,.letter-film').forEach(link=>link.addEventListener('click',event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
     const skills=link.classList.contains('show-skills')
     if(skills&&location.protocol==='file:')return
     event.preventDefault()
-    const key=link.closest('[data-story]').dataset.story+(link.classList.contains('promo')?'':'-auto')
+    const role=link.closest('[data-story]').dataset.story
+    const key=role==='bridge-gpt'||link.classList.contains('promo')?role:role+'-auto'
     openExample(key,skills?'skills':'watch',{play:!skills})
   }))
   find('#change-mode').onclick=()=>openExample(currentKey,currentMode==='skills'?'watch':'skills',{play:true})

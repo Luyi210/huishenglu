@@ -1,6 +1,6 @@
 // CHROME_PATH=/path/to/Edge node test/guide.cjs
 // GUIDE_URL can target the deployed Pages site instead of the loopback fixture.
-// VERIFY_INSTALLERS=1 also exercises the two public v1.1.0 installers from the project root.
+// VERIFY_INSTALLERS=1 also exercises the two public v1.2.0 installers from the project root.
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -65,7 +65,7 @@ async function main(){
       await checkFit()
     }
     for(const link of await $('.downloads a').all()){
-      assert.match(await link.getAttribute('href'),/^https:\/\/github\.com\/Luyi210\/huishenglu\/releases\/download\/v1\.1\.0\//)
+      assert.match(await link.getAttribute('href'),/^https:\/\/github\.com\/Luyi210\/huishenglu\/releases\/download\/v1\.2\.0\//)
     }
     await page.waitForLoadState('networkidle')
     const reads=[]
@@ -83,10 +83,70 @@ async function main(){
       await verify(path.resolve(root,'../回声录-Mac-Apple芯片.zip'),'match',/Mac Apple/)
     }
     await verify({name:'wrong.zip',mimeType:'application/zip',buffer:Buffer.from('test')},'mismatch',/大小/)
-    await verify({name:'same-size.exe',mimeType:'application/octet-stream',buffer:Buffer.alloc(26358699)},'mismatch',/SHA-256 不一致/)
+    await verify({name:'same-size.exe',mimeType:'application/octet-stream',buffer:Buffer.alloc(Number(await $('#checksums code[data-platform="Windows x64"]').getAttribute('data-bytes')))},'mismatch',/SHA-256 不一致/)
     page.off('request',monitor)
     assert.deepEqual(reads,[],'Choosing an installer must not initiate requests')
     console.log('OK: poster, release links, offline checks, incorrect size and checksum')
+    for(const part of ['portrait','project','changes','film']){
+      await page.click('#journey [data-part='+part+']')
+      const panel=$('#journey [data-page='+part+']')
+      assert(await panel.isVisible())
+      assert.equal(await panel.locator('figcaption a').getAttribute('href'),'stories/bridge-gpt.html#'+part)
+      await panel.locator('.shot').click()
+      await page.waitForFunction(()=>document.querySelector('#viewer img').naturalWidth===1340)
+      await page.click('#dismiss')
+    }
+    const bridge='.feature[data-story=bridge-gpt]'
+    await page.click('.hero [data-story=bridge-gpt]')
+    await page.waitForURL(base+'#bridge-gpt')
+    const film=$('#watch video')
+    await page.waitForFunction(()=>document.querySelector('video').currentTime>.05)
+    assert.equal(await film.evaluate(v=>Math.round(v.duration)),60)
+    assert.equal(await $('#chapters button').count(),8)
+    assert.equal(await $('#screen-read').getAttribute('href'),'stories/bridge-gpt.html')
+    assert.equal(await $('#screen-script').getAttribute('href'),'stories/bridge-gpt.md')
+    assert(!(await $('#change-mode').isVisible()))
+    await film.evaluate(v=>{v.textTracks[0].mode='showing'})
+    await page.waitForFunction(()=>document.querySelector('video').textTracks[0].cues?.length===8)
+    for(const width of [320,390,768,1366]){
+      await page.setViewportSize({width,height:772})
+      await checkFit()
+    }
+    await $('#chapters button').nth(5).click()
+    await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.seeking&&v.currentTime>=39&&v.currentTime<45})
+    await page.click('#share-story')
+    assert.equal(await page.evaluate(()=>window.copied),'https://luyi210.github.io/huishenglu/#bridge-gpt')
+    const [script]=await Promise.all([page.waitForEvent('download'),page.click('#screen-script')])
+    assert.deepEqual(fs.readFileSync(await script.path()),fs.readFileSync(path.join(root,'stories/bridge-gpt.md')))
+    await page.click('#other-story')
+    assert.equal(await film.getAttribute('src'),'stories/teacher-auto.mp4')
+    assert(!(await $('#screen-script').isVisible()))
+    await page.keyboard.press('Escape')
+    await page.waitForSelector('#screen',{state:'hidden'})
+    await page.click('.watch-nav')
+    await page.click(bridge+' .cover')
+    await page.waitForURL(base+'#bridge-gpt')
+    await page.click('#close-story')
+    await page.waitForURL(base+'#stories')
+    const [demo]=await Promise.all([page.waitForEvent('download'),page.click(bridge+' a[href$=".zip"]')])
+    assert.deepEqual(fs.readFileSync(await demo.path()),fs.readFileSync(path.join(root,'stories/bridge-gpt.zip')))
+    const [story]=await Promise.all([page.waitForEvent('popup'),page.click(bridge+' .read-sample')])
+    story.on('pageerror',e=>errors.push(e.message))
+    for(const width of [1366,360]){
+      await story.setViewportSize({width,height:804})
+      for(const [part,items,count] of [['portrait','.jDeepTraits article',4],['project','.jThread li',7],['changes','.jChanges article',3],['film','[data-jump-shot]',8]]){
+        await story.click('[data-journey='+part+']')
+        await story.waitForSelector(items)
+        assert.equal(await story.locator(items).count(),count)
+        assert(await story.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow on '+part+' '+width)
+        assert.equal(new URL(story.url()).hash,'#'+part)
+      }
+      await story.waitForFunction(()=>document.querySelector('video').readyState>=1)
+      await story.click('[data-jump-shot="5"]')
+      await story.waitForFunction(()=>{const v=document.querySelector('video');return !v.paused&&!v.seeking&&v.currentTime>=39&&v.currentTime<45})
+    }
+    await story.close()
+    console.log('OK: bridge movie, 8 captions, seek, share, script, sample ZIP, 4 interactive chapters and 8 scenes')
     await page.click('.watch-nav')
     for(const [key,duration,at,width] of [['game-auto',45,16.45,1366],['teacher-auto',45,16.45,320],['game',40,16,1366],['teacher',45,15,320]]){
       await page.setViewportSize({width,height:742})
@@ -163,7 +223,7 @@ async function main(){
     assert(await $('#web').isVisible())
     await page.click('#web-faq summary')
     assert(await $('#web-faq p').first().isVisible())
-    for(const key of ['game','game-auto','teacher-auto']){
+    for(const key of ['game','game-auto','teacher-auto','bridge-gpt']){
       await page.goto(base+'#'+key)
       await page.reload()
       assert(await $('#screen').isVisible())
