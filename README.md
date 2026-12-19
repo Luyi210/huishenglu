@@ -2,13 +2,15 @@
 
 从你主动选择的 ChatGPT 导出文件中，整理出年度故事、个人技能树和成长手记。还没有拿到导出文件时，可以先用内置的虚构摄影故事试读。
 
-[下载 Mac 试用版](https://github.com/Luyi210/huishenglu/releases/latest) · [打开网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [阅读深读说明](AI深读说明.md)
+**[直接下载 Mac 版（Apple 芯片）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip)** · [打开网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [阅读深读说明](AI深读说明.md)
 
 ![用虚构摄影记录生成的年报目录](desktop/preview.png)
 
 ## Mac 桌面版
 
-适用于 Apple 芯片、macOS 14 及以上。从 [Releases](https://github.com/Luyi210/huishenglu/releases/latest) 下载 `Huishenglu-Mac-arm64.zip`，解压后双击 `回声录.app`。应用已自带运行环境。当前为本机试用构建，已做本机签名，未做 Apple Developer ID 签名和公证。其他设备有可能阻止打开。
+适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。点击上方下载链接，解压 `Huishenglu-Mac-arm64.zip`，双击 `回声录.app` 即可启动。应用自带运行环境，无需下载源码或登录 GitHub。
+
+当前试用版仅做了本机签名，尚未完成 Apple Developer ID 签名和公证，macOS 可能会阻止打开。[查看版本说明](https://github.com/Luyi210/huishenglu/releases/latest) · [下载 SHA-256 校验文件](https://github.com/Luyi210/huishenglu/releases/latest/download/SHA256SUMS.txt)
 
 1. 想先看效果，点「试读完整年报」。摄影故事使用虚构记录和预写手记，浏览示例无需登录，也不消耗模型用量。
 2. 点「导入 ZIP / JSON」或按 ⌘O，选择官方导出文件。也能拖入压缩包或多份 JSON。首页提供官方导出指引和粘贴对话入口。
