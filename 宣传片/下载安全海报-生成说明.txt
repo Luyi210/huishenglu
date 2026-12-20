@@ -1,0 +1,10 @@
+图像生成工具为内置 image_gen。海报文件为 docs/images/check-download.png。
+Use case: ads-marketing. Create a polished finished Chinese portrait poster for the annual-report app 回声录 about checking a download. Portrait 4:5 or 3:4. This is a genuine design for the project's own download page, to read even at phone sizes. Contemporary Chinese editorial illustration with beautifully cut, dimensional paper shapes and crisp Swiss editorial typography. Full bleed vibrant cobalt blue #214CDC background. Very controlled warm cream #FFF9E9, egg yolk gold #FFE05B, deep ink navy #132658, small tangerine highlights. Delightful but legible. Match an annual recap app that uses envelopes and paper planes.
+Top left small but readable cream brand name “回声录” beside a minimal hand-drawn white speech spiral, top right a tiny cream folded paper plane with an elegant dotted loop. Main title very large bold modern geometric sans Chinese, editorial near-left alignment. In the center a bespoke detailed, tactile paper-cut orange envelope, a cream annual report sticking out, a large slanted gold-handled magnifying glass hovering over the report with a blue download arrow inside the lens. Give it striking depth, blue shadows, tiny four-point stars, coherent light. A navy film strip peeks subtly from behind the envelope. In the lower third use one broad warm ivory paper sheet with a subtle curved torn edge, three short high contrast navy lines of Chinese type of equal weight with bright blue numbers. Bold, broad, clean, generous margins. Bottom margin text clearly visible. Avoid fake seals, shields, badges, certificates and security guarantees. No photos or device mockups, no QR, no watermarks, no extra typography or punctuation. Render ONLY this exact Simplified Chinese text, faithfully and beautifully, each line once, without quote marks:
+回声录
+下载前，先核对
+01  从项目发布页下载
+02  核对安装包的 SHA-256
+03  文件不一致，停止安装
+luyi210.github.io/huishenglu/
+The first text line is brand, second is headline, next three are on the cream paper list, last is the small but readable web address in a sans typeface. The digits after luyi are 210.
