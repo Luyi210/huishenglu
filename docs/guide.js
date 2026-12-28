@@ -67,7 +67,7 @@ if(window.crypto?.subtle && typeof Blob.prototype.arrayBuffer==='function') {
     if(!file)return
     const candidate=all('#checksums code').find(el=>Number(el.dataset.bytes)===file.size)
     if(!candidate){
-      checkMessage('mismatch','文件大小与 v1.2.0 的两个安装包都不符。请停止安装，核对版本和下载来源。')
+      checkMessage('mismatch','文件大小与 v1.3.0 的两个安装包都不符。请停止安装，核对版本和下载来源。')
       return
     }
     packageButton.disabled=true
@@ -76,7 +76,7 @@ if(window.crypto?.subtle && typeof Blob.prototype.arrayBuffer==='function') {
       const bytes=await window.crypto.subtle.digest('SHA-256',await file.arrayBuffer())
       const digest=Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('')
       if(digest===candidate.textContent.trim()){
-        checkMessage('match','校验值一致。文件与回声录 v1.2.0 的 '+candidate.dataset.platform+' 安装包相符。')
+        checkMessage('match','校验值一致。文件与回声录 v1.3.0 的 '+candidate.dataset.platform+' 安装包相符。')
       }else{
         checkMessage('mismatch','SHA-256 不一致。请停止安装，从上方项目发布页重新下载。')
       }

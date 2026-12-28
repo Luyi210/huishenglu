@@ -1,10 +1,12 @@
 # 回声录
 
-**Windows 与 Mac 桌面版 v1.2.0** · 用自己的 ChatGPT 导出记录回看这一年。从个人技能树和成长手记出发，新增年度人格画像、人生项目时间轴、跨年度成长对比和 GPT 编剧的年度电影。没有导出文件也可以先试读。
+**Windows 与 Mac 桌面版 v1.3.0** · 用自己的 ChatGPT 导出记录回看这一年。从技能树、年度画像和项目时间轴读到跨年成长，再用 10 种离线中文音色和 7 种配乐，把 GPT 编写的剧本剪成电影。没有导出文件也可以先试读。
 
 **[下载 Windows 版（x64）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Windows-x64-Setup.exe)** · **[下载 Mac 版（Apple 芯片）](https://github.com/Luyi210/huishenglu/releases/latest/download/Huishenglu-Mac-arm64.zip)** · **[图文使用指南](https://luyi210.github.io/huishenglu/)** · [独立网页版](https://echoes-of-my-chats.balancedtoad32.chatgpt.site/) · [深读说明](AI深读说明.md)
 
 ### 先看一位物理老师的三年
+
+这部 60 秒样片由 v1.3.0 桌面版重新导出，保留原剧本，选用「清亮少年」和自动推荐的「一步一步」。
 
 [![播放《夹在物理书里的桥》 · GPT 编剧的年度电影](docs/stories/bridge-gpt.jpg)](https://luyi210.github.io/huishenglu/#bridge-gpt)
 
@@ -18,7 +20,7 @@
 
 [进入短片和示例区](https://luyi210.github.io/huishenglu/#stories)，可以点开技能树核对原话、读六部分年报、保存长图或下载示例 ZIP 试导入。这些示例都使用虚构记录。两部 45 秒年度电影复用了相应的示例深读，原版宣传片另行制作。观看和试读无需账号。
 
-**可选离线素材**　[纸桥三年互动年报 · 18.3 MB](https://github.com/Luyi210/huishenglu/releases/download/v1.2.0/Huishenglu-Bridge-Offline.zip) · [六部影片原片 · 171.9 MB](https://github.com/Luyi210/huishenglu/releases/download/v1.2.0/Huishenglu-Film-Masters.zip) · [宣传片制作源码、复现方法和文件校验值](宣传片/README.md)
+**v1.2.0 离线素材（保留原版配音）**　[纸桥三年互动年报 · 18.3 MB](https://github.com/Luyi210/huishenglu/releases/download/v1.2.0/Huishenglu-Bridge-Offline.zip) · [六部影片原片 · 171.9 MB](https://github.com/Luyi210/huishenglu/releases/download/v1.2.0/Huishenglu-Film-Masters.zip) · [宣传片制作源码、复现方法和文件校验值](宣传片/README.md)
 
 解压纸桥年报，双击「打开这份年报.html」即可离线试读、逐幕查看剧本和播放电影。影片合集同时收录本机选材版《那座没撑住的桥》和 GPT 编剧版《夹在物理书里的桥》，可以对照同一份记录的两种剪法。安装和使用软件无需下载这两个素材包。
 
@@ -78,7 +80,9 @@
 ### 制作和保存年度电影
 
 1. 完整报告点「用 AI 剧本剪辑电影」，也可在「我的年度电影」选「GPT 主线」，点「进入剪辑室 · 预览和导出」。逐幕核对字幕、场景和旁白。预览、编辑和再次导出都在本机完成，无需再次请求模型。剪辑修改不会回写原报告。
-2. 可选横屏或竖屏、30 / 45 / 60 秒、配乐及中文旁白。Mac 需有系统 Tingting 语音，Windows 需启用 System.Speech 能识别的 Microsoft 普通话语音（zh-CN）。没有兼容语音时可以只用配乐或静音。念不完时请缩短旁白或增加片长。
+2. 可选横屏或竖屏，30 / 45 / 60 / 90 秒。点一个镜头，试听「清亮少年」「温暖青年」等 10 种中文音色，勾选「中文旁白」。默认「温暖青年」。语音包已随安装包提供，首次合成需稍候。旁白过长时请缩短句子或增加片长。
+   - 「智能推荐」按当前画面与文案从 7 种配乐中选一首。可试听、调节音量，旁白响起时配乐会自动降低。内置配乐由本机按片长编排，无需联网或音乐 API。
+   - 也可选「本地音乐」→「选择音频」，使用有权使用的 MP3、WAV 等音频，最长 10 分钟、最短 0.5 秒、最多 24 MB。短曲自动循环。设备解码能力可能不同。音频只在剪辑时读取，关闭后需重新选择。
 3. 取消「使用 GPT 剧本」会隐藏个性化文字和旁白。点「确认内容并生成」，保持窗口在前台。播放核对后保存。横屏为 1280 × 720，竖屏为 720 × 1280。优先 MP4，部分系统提供 WebM。不支持录制时仍可预览分镜。
 4. 没有 AI 剧本时，可用本机电影从发言样本中选取最多四段原话，安排八个镜头。可改片名、字幕、技能和片尾，改写的字幕标为旁白。取消「使用发言节选」仍会保留片名、统计、技能和片尾。分享前请逐项检查。
 
@@ -88,9 +92,13 @@
 
 ### 构建和验证
 
-**Windows**　在装有 Visual Studio C# 桌面生成工具的 x64 电脑上，用 PowerShell 7 运行 `./windows/build.ps1`。脚本校验 Node、WebView2 SDK、NSIS 及微软运行库引导程序，再输出 `windows/out/Huishenglu-Windows-x64-Setup.exe`。仓库的 [Windows desktop 工作流](https://github.com/Luyi210/huishenglu/actions/workflows/windows.yml) 在临时 Windows 环境安装程序，启动真实窗口，检查示例、技能树、授权地址、保存入口、电影预览、横竖屏切换、无声录制启动与取消、合成数据导入和卸载。它不连接真实账号或调用模型。
+**Windows**　在装有 Visual Studio C# 桌面生成工具的 x64 电脑上，用 PowerShell 7 运行 `./windows/build.ps1`。脚本校验 Node、WebView2 SDK、NSIS 及微软运行库引导程序，再输出 `windows/out/Huishenglu-Windows-x64-Setup.exe`。仓库的 [Windows desktop 工作流](https://github.com/Luyi210/huishenglu/actions/workflows/windows.yml) 在临时 Windows 环境安装程序，启动真实窗口，检查示例、技能树、授权地址、保存入口、电影预览、横竖屏切换、无声录制启动与取消、合成数据导入和卸载。同时验证安装后 10 种音色均能生成不同的有效 WAV。测试使用内置虚构记录，不连接真实账号。
 
-**Mac**　在项目根目录运行 `node annual/build.mjs --desktop` 和 `python3 desktop/package.py`。打包脚本使用本机匹配的 Node 24 发行文件和许可，只复制应用所需的页面、图标和六个服务文件。原生自检运行 `ECHO_SMOKE=1 ./回声录.app/Contents/MacOS/Echo`，用于验证内置虚构数据、模拟授权跳转、读取合成 ZIP 和保存面板。
+**Mac**　在项目根目录运行 `node annual/build.mjs --desktop` 和 `python3 desktop/package.py`。打包脚本使用本机匹配的 Node 24 发行文件和许可，只复制应用所需的页面、图标和七个服务文件以及离线语音包。原生自检运行 `ECHO_SMOKE=1 ./回声录.app/Contents/MacOS/Echo`，用于验证内置虚构数据、模拟授权跳转、读取合成 ZIP 和保存面板。
+
+**离线声音**　两端构建均需 Python 3 和 curl。打包脚本从固定来源下载、校验 [Kokoro 多语种 INT8 v1.1](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) 与 [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 的平台运行库。设置环境变量 ECHO_SPEECH_CACHE 可复用下载。只保留 10 个有效音色，原始编号不变。软件内 ai/speech 目录附 Apache 2.0 协议与 ONNX Runtime 声明。配乐使用 [FreePats Upright Piano KW](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html#UprightKW) 的 18 个 CC0 钢琴单音，来源及处理方式记录在 desktop/piano-bank.js。
+
+用 `node test/score-audio.cjs` 覆盖四档片长与全部配乐。打包 Mac 后运行 `node test/movie-sound.cjs --mac` 检查语音、试听、本地音乐和隐私。设置 CINEMA_MOVIE 为输出文件路径（不含扩展名）可测试 30 秒完整录制，另加 --full 可导出虚构纸桥故事的 60 秒原剧本。
 
 **共用界面**　用 `node test/plan-page.cjs --desktop` 测试内置页面及服务的模拟登录与模型流程，依赖 Playwright、Chromium 和 JSZip。使用指南的静态网页位于 `docs/`。用 `node test/cinema-story.cjs` 和 `node test/cinema-archive.cjs` 检查电影选材与旧年报复用。用 `node test/guide.cjs` 检查示例影片、章节、字幕、技能树和示例下载，需要 Playwright 和支持 H.264 / AAC 的浏览器。可通过 `CHROME_PATH` 指定 Chrome 或 Edge 可执行文件。
 

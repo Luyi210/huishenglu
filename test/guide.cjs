@@ -1,6 +1,6 @@
 // CHROME_PATH=/path/to/Edge node test/guide.cjs
 // GUIDE_URL can target the deployed Pages site instead of the loopback fixture.
-// VERIFY_INSTALLERS=1 also exercises the two public v1.2.0 installers from the project root.
+// VERIFY_INSTALLERS=1 also exercises the two public v1.3.0 installers from the project root.
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -65,7 +65,7 @@ async function main(){
       await checkFit()
     }
     for(const link of await $('.downloads a').all()){
-      assert.match(await link.getAttribute('href'),/^https:\/\/github\.com\/Luyi210\/huishenglu\/releases\/download\/v1\.2\.0\//)
+      assert.match(await link.getAttribute('href'),/^https:\/\/github\.com\/Luyi210\/huishenglu\/releases\/download\/v1\.3\.0\//)
     }
     await page.waitForLoadState('networkidle')
     const reads=[]
@@ -83,7 +83,14 @@ async function main(){
       await verify(path.resolve(root,'../回声录-Mac-Apple芯片.zip'),'match',/Mac Apple/)
     }
     await verify({name:'wrong.zip',mimeType:'application/zip',buffer:Buffer.from('test')},'mismatch',/大小/)
-    await verify({name:'same-size.exe',mimeType:'application/octet-stream',buffer:Buffer.alloc(Number(await $('#checksums code[data-platform="Windows x64"]').getAttribute('data-bytes')))},'mismatch',/SHA-256 不一致/)
+    // Pass a path to Playwright. Large releases exceed the in-memory chooser limit.
+    const tmp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'echo-check-'))
+    const wrong=path.join(tmp,'same-size.exe')
+    try{
+      fs.writeFileSync(wrong,'')
+      fs.truncateSync(wrong,Number(await $('#checksums code[data-platform="Windows x64"]').getAttribute('data-bytes')))
+      await verify(wrong,'mismatch',/SHA-256 不一致/)
+    }finally{fs.rmSync(tmp,{recursive:true,force:true})}
     page.off('request',monitor)
     assert.deepEqual(reads,[],'Choosing an installer must not initiate requests')
     console.log('OK: poster, release links, offline checks, incorrect size and checksum')
