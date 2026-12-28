@@ -363,9 +363,9 @@ final class Reader: NSObject, NSApplicationDelegate, NSWindowDelegate,
         guard !smoke, webView === web, webView.url == home, frame.isMainFrame, window.attachedSheet == nil
         else { completionHandler(nil); return }
         let panel = NSOpenPanel()
-        panel.title = "选择 ChatGPT 导出包或对话分卷"
+        panel.title = parameters.allowsMultipleSelection ? "选择 ChatGPT 导出包或对话分卷" : "选择电影配乐或年度手帐"
         panel.prompt = "导入"
-        panel.allowedContentTypes = [.zip, .json]
+        panel.allowedContentTypes = parameters.allowsMultipleSelection ? [.zip, .json] : [.audio, .html]
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = parameters.allowsMultipleSelection
         panel.beginSheetModal(for: window) { result in completionHandler(result == .OK ? panel.urls : nil) }

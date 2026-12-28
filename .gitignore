@@ -34,6 +34,8 @@
 !/desktop/*.swift
 !/desktop/*.js
 !/desktop/voice.mjs
+!/desktop/voice-worker.mjs
+!/desktop/pack_speech.py
 !/desktop/*.css
 !/desktop/package.py
 !/.github/

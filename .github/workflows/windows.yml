@@ -9,6 +9,8 @@ on:
       - desktop/*.js
       - desktop/*.css
       - desktop/*.mjs
+      - desktop/pack_speech.py
+      - test/voice-native.mjs
       - test/journey*.cjs
       - test/ai-journey.cjs
       - annual/**
@@ -19,7 +21,7 @@ permissions:
 jobs:
   package:
     runs-on: windows-2025
-    timeout-minutes: 16
+    timeout-minutes: 25
     defaults:
       run:
         shell: pwsh

@@ -57,8 +57,8 @@ try {
     $page = "$root\desktop\年度故事.html"
     if (!(Get-Content -Raw $page).Contains('/*AI_SETTINGS*/null')) { throw 'Missing account placeholder' }
     Copy-Item $page $app
-    foreach ($service in @('share-server','account','plan-server','plan-model','stream','voice')) {
-        $source = if ($service -eq 'voice') { "$root\desktop\voice.mjs" } else { "$root\ai\$service.mjs" }
+    foreach ($service in @('share-server','account','plan-server','plan-model','stream','voice','voice-worker')) {
+        $source = if ($service -in @('voice','voice-worker')) { "$root\desktop\$service.mjs" } else { "$root\ai\$service.mjs" }
         & "$app\node.exe" --check $source
         Check-Exit $service
         Copy-Item $source "$app\ai"
@@ -66,6 +66,9 @@ try {
     if (Select-String -Path "$app\*.html","$app\ai\*.mjs" -Pattern 'TEST-ACCESS|TEST-REFRESH|/Users/|私享试读|rewind-bridge|echo-reader-check') {
         throw 'Unexpected development material in app'
     }
+
+    & python "$root\desktop\pack_speech.py" "$app\ai\speech" win-x64 --uninstall "$stage\speech-uninstall.nsh"
+    Check-Exit 'Offline voice kit'
 
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
     $compiler = & $vswhere -latest -products '*' -find 'MSBuild\Current\Bin\Roslyn\csc.exe' | Select-Object -First 1

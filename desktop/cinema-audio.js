@@ -1,11 +1,35 @@
-// Two original arrangements for the offline film editor. The score never owns
-// the context: the player and the exporter choose distinct output devices.
+// Recorded individual keys are embedded by the desktop builder. Share decoded
+// PCM, never a live Web Audio node or a user's audio, between movie exports.
+let cinemaKeys
+async function cinemaPrepareScore(context,style){
+  if(style==='mute'||style==='pixel'||typeof cinemaPianoSamples==='undefined')return []
+  if(cinemaKeys)return cinemaKeys
+  // Keep the synthesized piano available on systems without an MP3 decoder.
+  try{
+    const keys=[]
+    for(const [pitch,encoded] of Object.entries(cinemaPianoSamples)){
+      const bytes=Uint8Array.from(atob(encoded),x=>x.charCodeAt(0))
+      const pcm=await context.decodeAudioData(bytes.buffer)
+      const data=pcm.getChannelData(0)
+      let energy=0
+      const n=Math.min(data.length,Math.floor(pcm.sampleRate*.50))
+      for(let i=0;i<n;i++)energy+=data[i]**2
+      keys.push({pitch:Number(pitch),pcm,trim:Math.min(2,.22/Math.sqrt(energy/n))})
+    }
+    if(keys.length)cinemaKeys=keys
+    return keys
+  }catch{return []}
+}
+
+// Original scores for the offline film editor. The player owns the context.
 function cinemaScore(context, destination, style, duration, startAt) {
   const ac = context, pixel = style === 'pixel'
-  if (!pixel && style !== 'piano') return () => {}
+  const tempos={piano:96,pixel:128,youth:106,healing:72,drive:128,growth:94,memory:84}
+  if (!Object.hasOwn(tempos,style)) return () => {}
   const sr = ac.sampleRate, start = startAt ?? ac.currentTime
-  const barCount = Math.max(1, Math.round(duration * (pixel ? 32 : 24) / 60))
-  const bar = duration / barCount, beat = bar / 4
+  const beats = style==='memory'?3:4
+  const barCount = Math.max(2, 2*Math.round(duration*tempos[style]/(120*beats)))
+  const bar = duration / barCount, beat = bar / beats
   let seed = 2037
   const rand = () => (seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296
   const hz = n => 440 * 2 ** ((n - 69) / 12)
@@ -17,7 +41,7 @@ function cinemaScore(context, destination, style, duration, startAt) {
     return g
   }
   const master = gain(0, destination)
-  const volume = pixel ? .84 : 1.08
+  const volume = pixel ? .76 : 1.04
   master.gain.setValueAtTime(0, start)
   master.gain.linearRampToValueAtTime(volume, start + .036)
   master.gain.setValueAtTime(volume, start + duration - 1.08)
@@ -132,6 +156,21 @@ function cinemaScore(context, destination, style, duration, startAt) {
     run(node,start+at,buffer.duration/rate)
   }
   function piano(midi,t,d,v,pan) {
+    if(cinemaKeys){
+      const {pitch,pcm,trim}=cinemaKeys.reduce((a,b)=>Math.abs(midi-b.pitch)<Math.abs(midi-a.pitch)?b:a)
+      const node=ac.createBufferSource(),env=gain(0,lane(pan))
+      node.buffer=pcm
+      node.playbackRate.value=2**((midi-pitch)/12)
+      const at=start+t,peak=v*trim
+      const end=at+Math.min(pcm.duration/node.playbackRate.value-.003,d+.58)
+      env.gain.setValueAtTime(0,at)
+      env.gain.linearRampToValueAtTime(peak,at+.003)
+      env.gain.setValueAtTime(peak,Math.min(at+d,end-.22))
+      env.gain.exponentialRampToValueAtTime(.0001,end)
+      node.connect(env)
+      run(node,at,end-at)
+      return
+    }
     // Felt hammer, resonant body and the soft beating of a second string.
     const span = d * (midi >= 67 ? .77 : 1)
     note('felt',midi,t,span,v,pan,.005,.093,.68)
@@ -168,7 +207,7 @@ function cinemaScore(context, destination, style, duration, startAt) {
     ['A',0,64,2,69,4,73,6,76],['D',0,74]
   ]
   const warmOrder=barCount===12?[0,1,2,3,4,7,8,9,10,11,22,23]:
-    barCount===18?[0,1,2,3,4,7,8,9,10,11,12,13,14,15,20,21,22,23]:warmPhrases.map((p,i)=>i)
+    barCount===18?[0,1,2,3,4,7,8,9,10,11,12,13,14,15,20,21,22,23]:barCount===36?[0,1,2,3,4,5,6,7,16,17,18,19,8,9,10,11,12,13,14,15,0,1,2,3,8,9,10,11,16,17,18,19,20,21,22,23]:warmPhrases.map((p,i)=>i)
   function playPiano(i,t,last){
     const [key,...melody]=warmPhrases[warmOrder[i%warmOrder.length]]
     const c=warmChords[key]
@@ -229,7 +268,7 @@ function cinemaScore(context, destination, style, duration, startAt) {
     ['G',0,67,1,71,2,74,3,79,5,83,6,86],['C',0,84]
   ]
   const bitOrder=barCount===16?[0,1,2,3,4,5,6,7,16,17,18,19,24,25,30,31]:
-    barCount===24?[0,1,2,3,4,5,6,7,8,9,14,15,16,17,18,19,24,25,26,27,28,29,30,31]:bitPhrases.map((p,i)=>i)
+    barCount===24?[0,1,2,3,4,5,6,7,8,9,14,15,16,17,18,19,24,25,26,27,28,29,30,31]:barCount===48?[0,1,2,3,4,5,6,7,16,17,18,19,8,9,10,11,12,13,14,15,20,21,22,23,4,5,6,7,8,9,10,11,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]:bitPhrases.map((p,i)=>i)
   function playPixel(i,t,last){
     const ix=bitOrder[i%bitOrder.length], [key,...melody]=bitPhrases[ix], c=bitChords[key]
     const rest=ix>=16&&ix<20
@@ -265,20 +304,123 @@ function cinemaScore(context, destination, style, duration, startAt) {
       if(ix>=24 && q===0)note('pulse',m-12,on(q),d,.052,.36,.01,.5,.13)
     }
   }
-  for(let i=0;i<barCount;i++) {
-    if(pixel)playPixel(i,i*bar,i===barCount-1)
-    else playPiano(i,i*bar,i===barCount-1)
+  // In each chart the first four measures ask a question and the next four
+  // answer it. The remaining measures develop the theme before the cadence.
+  // Each row is [chord, eighth-note offset, MIDI note, ...].
+  const chords={
+    C:[36,48,55,64,67], E:[40,48,55,60,64], A:[33,45,52,60,64],
+    F:[29,48,53,57,64], G:[31,43,50,59,62], D:[38,45,53,60,65],
+    H:[40,47,55,59,62], S:[31,43,50,60,62], B:[35,47,55,59,62]
   }
-  // Cue the page changes with a soft, in-key double chime.
-  ;[.105,.23,.365,.50,.65,.8,.92].forEach((point,i)=>{
-    const t=duration*point
-    const idx=Math.min(barCount-1,Math.floor(t/bar))
-    const chord=pixel?bitChords[bitPhrases[bitOrder[idx]][0]]:warmChords[warmPhrases[warmOrder[idx]][0]]
-    const top=chord[4]+12
-    note('mallet',chord[3]+12,t-.04,.13,.065,-.32,.006,.22,.23)
-    note('mallet',top,t+.043,.31,.072,.32,.006,.14,.5,pixel?-2:0)
-    if(pixel&&i===5)note('mallet',top+12,t+.15,.3,.055,.25,.006,.11,.45)
-  })
+  const charts={
+    youth:[
+      ['C',0,76,1.5,74,3,67,5,72,7,74],['B',0,71,3,67,4,69,6,71],
+      ['A',0,72,1.5,76,3,79,5,76,6,72],['F',0,69,4,67,7,64],
+      ['D',0,65,2,69,3,72,6,74],['E',0,76,2,72,3,67,6,64],
+      ['F',0,65,3,69,4,72,6,76],['G',0,74,5,71,6,72,7,74],
+      ['A',0,76,1.5,79,3,81,6,79],['H',0,76,3,74,5,71],
+      ['F',0,72,3,76,4,79,6,76],['G',0,74,2,71,4,67]
+    ],
+    healing:[
+      ['F',1,69,3,72,4,76],['E',0,74,2,72,5,67],
+      ['D',0,65,4,69,6,72],['C',0,67],
+      ['A',0,64,1,67,3,69,6,72],['H',0,71,4,67],
+      ['F',0,69,2,72,5,76,7,77],['S',0,74,5,67],
+      ['D',0,69,4,74,5,76,6,77],['E',0,76,3,72],
+      ['F',0,69,1,72,4,67],['G',0,62,3,67,6,71]
+    ],
+    drive:[
+      ['A',0,69,1,72,2,76,3.5,76,6,72],['F',0,69,3,72,4,77,7,76],
+      ['C',0,72,1,67,3,72,4,76,6,79],['G',0,74,4,71,6,67],
+      ['A',0,69,1,72,2,76,3.5,81,6,79],['F',0,77,3,72,5,69],
+      ['D',0,74,2,72,3.5,69,5,65,7,67],['G',0,71,3,74,5,76,7,79],
+      ['F',0,77,3,76,4,72,6,69],['G',0,74,3,72,4,71],
+      ['A',0,69,2,64,4,69,5,72,7,76],['H',0,71,3,67,4,64,6,67]
+    ],
+    growth:[
+      ['A',0,64,3,67,4,72,7,71],['E',0,67,5,64],
+      ['F',0,65,2,69,5,72,6,76],['G',0,74,4,71,6,67],
+      ['C',0,76,3,74,4,72,7,67],['E',0,64,3,67,5,72],
+      ['D',0,74,2,72,4,69,7,65],['S',0,67,4,74],
+      ['F',0,69,3,72,4,76,6,79],['G',0,74,3,79,5,83],
+      ['A',0,81,4,76,6,72],['E',0,67,2,72,6,76]
+    ],
+    memory:[
+      ['C',0,72,3,67,4,64],['A',0,69,2,67,5,64],
+      ['F',0,65,2,69,3,72,4,76],['S',0,74],
+      ['H',0,71,3,67,4,64],['A',0,72,2,71,4,69],
+      ['D',0,65,1,67,3,69,4,74],['G',0,71,4,67],
+      ['A',0,76,2,72,5,71],['E',0,67,3,64],
+      ['F',0,65,2,69,4,72],['G',0,74,2,67,4,71]
+    ]
+  }
+  function playTheme(i,t,last){
+    const fast=style==='drive', still=style==='healing', waltz=style==='memory'
+    const rising=style==='growth', shift={youth:2,healing:0,drive:-2,growth:1,memory:-3}[style]
+    const phase=i/barCount
+    const opening=phase<.18, lift=phase>=.53&&phase<.83, quiet=i>=barCount-2
+    const leave=i===Math.floor(barCount*.53)-1
+    // Whole musical phrases even in the shortest film. Move the reprise
+    // to beat one and always reserve two final measures for the resolution.
+    const plan=barCount<=12?[0,1,2,3,8,9,0,1,2,3]:
+      [0,1,2,3,4,5,6,7,8,9,10,11,4,5,6,7,0,1,2,3]
+    const row=last?['C',0,72]:quiet?['G',0,74,2,71,4,67]:
+      charts[style][lift?(i-Math.ceil(barCount*.53))%8:plan[i%plan.length]]
+    const [key,...line]=row, c=chords[key].map(m=>m+shift)
+    const on=q=>t+q*beat/2+(q%2?.011:0)+rand()*.008
+    const power=lift?1.09:opening?.9:1
+    const root=c[0]
+    piano(root,t,bar*.84,.235*power,-.14)
+    if(last){
+      ;[48,55,64,67,72].forEach((m,j)=>piano(m+shift,t+j*.05,bar*.77,.19-.012*j,-.28+.13*j))
+      strings([48+shift,55+shift,64+shift],t,bar*.75,.042)
+      return
+    }
+    if(waltz){
+      for(const offset of [2,4]){
+        if(leave||quiet&&offset===4)continue
+        piano(c[2],on(offset),.58,.13,-.23)
+        piano(c[3],on(offset)+.021,.63,.122,.32)
+      }
+    }else if(still||leave||quiet){
+      piano(c[2],on(1),1.25,.17,-.32)
+      piano(c[3],on(2),1.25,.15,.24)
+      if(still&&!quiet&&!leave)piano(c[4],on(5),.77,.112,.39)
+    }else{
+      const arp=fast?[1,2,3,2,1,2,4,3]:rising?[1,2,3,4,2,3,4,3]:[1,3,2,4,3,2,4,3]
+      arp.forEach((k,q)=>{
+        if(opening&&q%2===0||(!lift&&!fast&&q===7))return
+        piano(c[k],on(q),beat*(fast?.85:1.35),(.111+rand()*.026)*power,q%2?-.35:.28)
+      })
+    }
+    if(!opening&&!leave&&!quiet){
+      strings([c[2],c[3],c[4]+(lift?12:0)],t,bar*.98,lift?.045:still?.022:.029)
+      if(!waltz&&!still){
+        const rhythm=fast?[0,2,4,6]:(rising&&!lift?[0]:[0,3,5])
+        for(const q of rhythm){
+          hit(kick,on(q),fast?.29:.205)
+          note('bass',root,on(q),beat*(fast?.81:1.32),fast?.139:.108,0,.019,.46,.21)
+        }
+        for(const q of (rising&&!lift?[4]:[2,6]))hit(tap,on(q),fast?.20:.145,.9,room)
+        for(const q of (lift||fast?[0,1,2,3,4,5,6,7]:[1,3,5,7])){
+          hit(hat,on(q),q%2?.068:.043,.77+rand()*.23,lane(-.38))
+        }
+      }
+    }
+    for(let j=0;j<line.length;j+=2){
+      const q=line[j],m=line[j+1]+shift,next=line[j+2]??beats*2
+      if(leave&&q>=4)continue
+      const at=on(q),d=Math.min(1.97,(next-q)*beat/2+.20)
+      piano(m,at,d,(j===0?.314:.284)*power*(.92+rand()*.10),.08)
+      if(lift&&q%2===0)note('flute',m-.04,at+.023,d*.87,.035,-.34,.13,.64,.36)
+      if(q===0&&lift&&(rising||fast))piano(m-12,at+.01,.75,.11,.32)
+      if(waltz&&j===0&&i%2===0)note('mallet',m+12,at+.022,.56,.038,.23,.01,.11,.42)
+    }
+  }
+  for(let i=0;i<barCount;i++) {
+    const play=pixel?playPixel:style==='piano'?playPiano:playTheme
+    play(i,i*bar,i===barCount-1)
+  }
   return function cleanup(){
     master.disconnect()
     for(const node of sounds)node.stop()

@@ -29,8 +29,23 @@
 #cinPanel{min-width:0;border:0;padding:0;margin:0}
 #cinPanel legend{font-size:18px;font-weight:710;padding:0;margin-bottom:8px}
 #cinPanel label{font-size:14px;line-height:1.4;font-weight:600}
-.cinSettings{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7px 14px}
-.cinSettings label{display:flex;gap:9px;align-items:center;white-space:nowrap}
+.cinSettings{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.85fr) minmax(0,1.14fr);gap:8px}
+.cinSettings label{display:grid;min-width:0;gap:3px}
+#cinPanel .cinSettings select{width:100%}
+.cinSound{margin:10px 0 5px;padding-top:10px;border-top:1px solid var(--edge)}
+.cinMix{display:flex;gap:10px;align-items:center}
+.cinMix label{flex:none}
+#cinPanel #cinGain{min-height:36px;background:none;border:0;padding:0;cursor:pointer;accent-color:#224bd4}
+#cinPanel #cinLevel{color:#223a77;font:600 13px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+#cinPanel .cinMix :is(button,output){width:58px;flex:none}
+#cinPanel .cinSound button{border:1px solid #214cdb4f;color:#1842b3;font-size:14px;font-weight:660;min-height:37px;padding:4px 8px;border-radius:24px}
+#cinPanel .cinSound button:hover:not(:disabled){background:#ffea9e}
+#cinPanel .cinSound button[aria-pressed=true]{background:#214cdb;color:white}
+#cinPanel .cinSound small{display:block;font-size:13px;line-height:1.5;margin-top:5px;color:#475373}
+#cinPanel .cinSound .cinWarn{color:#983b0b;font-weight:600}
+#cinLocal:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 8px;margin:8px 0 0 38px}
+#cinFileName{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cinLocal small{grid-column:1/-1}
 #cinPanel :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;min-width:0;color:#14274f;font:500 14px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#fffefb;border:1px solid #b7bfd3;border-radius:9px;margin:0;min-height:38px;padding:6px 9px;resize:none}
 #cinPanel select,#cinPanel input:not([type=checkbox]){flex:1;max-width:100%;width:0}
 #cinPanel select{appearance:auto;cursor:pointer}
@@ -78,7 +93,7 @@
  .cinTall .cinScreen :is(canvas,video){height:min(42svh,398px)}
  .cinCuts{flex-wrap:wrap}
  .cinCuts button{min-width:32px}
- .cinSettings{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+ .cinSettings{grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr))}
 }
 .cinStoryChecks,.cinStoryRow>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cinStoryChecks{margin:7px 0 0;padding-top:3px;border-top:1px solid var(--edge);flex-wrap:wrap}

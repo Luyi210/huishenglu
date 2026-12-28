@@ -11,8 +11,8 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.2.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.3.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.3.0.0")]
 
 internal sealed class Reader : Form
 {
@@ -400,7 +400,7 @@ internal sealed class Reader : Form
               }
               const voice = el('cinVoice');
               const ready = !!(echoCanNarrate() && window.AudioContext && window.OfflineAudioContext);
-              if (voice.disabled === ready || voice.checked !== ready) return false;
+              if (!ready || !engine.neural || !el('cinSpeaker') || el('cinSpeaker').value !== '81' || voice.disabled === ready || voice.checked !== ready) return false;
               el('cinQuotes').click();
               if (!el('cinScript').hidden || !voice.disabled) return false;
               el('cinQuotes').click();
@@ -414,7 +414,7 @@ internal sealed class Reader : Form
             if (journey != "true") { Fail("GPT journey failed."); return; }
             Log("PASS GPT journey, 28 excerpts, 4 profiles, 7 milestones, 3 year comparisons, 8 editable movie scenes");
             string voiceCheck = "0";
-            for (int i = 0; i < 180 && voiceCheck == "0"; i++)
+            for (int i = 0; i < 450 && voiceCheck == "0"; i++)
             {
                 await Task.Delay(100);
                 voiceCheck = await core.ExecuteScriptAsync(

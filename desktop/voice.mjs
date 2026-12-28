@@ -1,8 +1,9 @@
-// Native-only. No model, browser SpeechSynthesis or downloaded voice fallback.
-// User text is plain UTF-8 on stdin. It never becomes a command or a script.
-import {execFile} from 'node:child_process'
-import {mkdtempSync,readFileSync,rmSync,statSync} from 'node:fs'
+// Desktop-only. Speech is synthesized offline by the bundled Kokoro worker or a system voice.
+// Text travels over IPC or stdin, never as a command, filename or script.
+import {execFile,fork} from 'node:child_process'
+import {existsSync,mkdtempSync,readFileSync,rmSync,statSync} from 'node:fs'
 import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
 import {tmpdir} from 'node:os'
 
 const mac=process.platform==='darwin'
@@ -83,15 +84,86 @@ function audible(wav){
   return false
 }
 
+const speakers=[98,81,89,77,63,86,3,12,32,48]
+const workerFile=fileURLToPath(new URL('./voice-worker.mjs',import.meta.url))
+const speechRoot=fileURLToPath(new URL('./speech/',import.meta.url))
+const nativeRoot=join(speechRoot,'node_modules','sherpa-onnx-'+(mac?'darwin':'win')+'-'+process.arch)
+
+function bundledSpeech(){
+  const files=['model.int8.onnx','tokens.txt','voices.bin','lexicon-zh.txt','lexicon-us-en.txt','number-zh.fst']
+  return existsSync(workerFile)&&files.every(name=>existsSync(join(speechRoot,'model',name)))&&
+    existsSync(join(speechRoot,'node_modules','sherpa-onnx-node','package.json'))&&
+    existsSync(join(nativeRoot,'sherpa-onnx.node'))
+}
+
+// Keep a single model warm while exporting a film. Killing the child also interrupts
+// synchronous native inference; a canceled preview never queues ahead of the next one.
+function neuralSpeech(){
+  let child=null,idle
+  function dispose(){
+    clearTimeout(idle)
+    process.off('exit',dispose)
+    if(child)child.kill('SIGKILL')
+    child=null
+  }
+  function start(){
+    const current=fork(workerFile,[],{
+      cwd:speechRoot,execPath:process.execPath,execArgv:[],windowsHide:true,
+      // Resolve ONNX Runtime's companion DLLs without inheriting a user PATH.
+      env:mac?env:{...env,PATH:nativeRoot},
+      stdio:['ignore','ignore','ignore','ipc'],serialization:'advanced'
+    })
+    process.once('exit',dispose)
+    current.on('error',()=>{if(child===current)dispose()})
+    current.once('exit',()=>{if(child===current)dispose()})
+    return current
+  }
+  function render(line,speaker,signal){
+    signal.throwIfAborted()
+    clearTimeout(idle)
+    const current=child??=start()
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(failed,90000)
+      function release(){
+        clearTimeout(timer)
+        signal.removeEventListener('abort',failed)
+        current.off('exit',failed)
+        current.off('error',failed)
+        current.off('message',receive)
+      }
+      function failed(){
+        release()
+        if(child===current)dispose()
+        reject(new Error('Offline synthesis unavailable'))
+      }
+      function receive(wav){
+        if(!Buffer.isBuffer(wav)||wav.length>maxAudio||!audible(wav))return failed()
+        release()
+        idle=setTimeout(dispose,45000).unref()
+        resolve(wav)
+      }
+      signal.addEventListener('abort',failed,{once:true})
+      current.once('message',receive)
+      current.once('exit',failed)
+      current.once('error',failed)
+      try{current.send({line,speaker})}catch{failed()}
+    })
+  }
+  return {render,dispose}
+}
+
 export async function localVoice(){
   if(!mac&&process.platform!=='win32')return null
+  const neural=bundledSpeech()
+  let system=false
   try{
     const voices=await runSpeech(['-v','?'],'')
-    if(mac&&!/^Tingting\s+zh[_-]CN\b/m.test(voices.toString()))return null
-  }catch{return null}
-
+    system=!mac||/^Tingting\s+zh[_-]CN\b/m.test(voices.toString())
+  }catch{}
+  if(!system&&!neural)return null
+  const worker=neural&&neuralSpeech()
   let busy=false
-  return async function voiceRequest(req,res,end){
+  async function voiceRequest(req,res,end){
     let bytes=0
     const chunks=[]
     for await(const chunk of req){
@@ -99,25 +171,37 @@ export async function localVoice(){
       if(bytes>1024)return end(413,{error:'一句旁白请控制在 90 字以内。'})
       chunks.push(chunk)
     }
-    let text
-    try{text=JSON.parse(Buffer.concat(chunks).toString('utf8'))?.text}catch{}
+    let body
+    try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{}
+    const {text,speaker=neural?81:'system'}=body||{}
     if(typeof text!=='string'||!text.trim()||[...text].length>90)return end(400,{error:'请提供 1 至 90 字的旁白。'})
+    if(speaker!=='system'&&!speakers.includes(speaker))return end(400,{error:'请从列表中选择音色。'})
+    if(speaker==='system'?!system:!neural)return end(503,{error:'所选音色不可用，请换一个音色。'})
     // Disable macOS embedded speech commands such as [[rate …]].
     const line=text.replace(/[\x00-\x1f\x7f\[\]]/g,' ').trim()
-    if(!line)return end(400,{error:'请提供可朗读的文字。'})
+    if(!/[\p{L}\p{N}]/u.test(line))return end(400,{error:'请提供可朗读的文字。'})
     if(res.destroyed)return
     if(busy)return end(429,{error:'请等待上一句旁白完成。'})
     busy=true
     const stop=new AbortController()
-    res.once('close',()=>stop.abort())
+    const cancel=()=>stop.abort()
+    res.once('close',cancel)
     try{
-      const wav=await synthesize(line,stop.signal)
+      const wav=speaker==='system'?await synthesize(line,stop.signal):await worker.render(line,speaker,stop.signal)
       if(!audible(wav))throw new Error('Silent WAV')
       if(res.destroyed)return
       res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':wav.length})
       res.end(wav)
     }catch{
-      if(!res.destroyed)end(503,{error:'本机中文朗读不可用，请检查系统离线中文语音包。'})
-    }finally{busy=false}
+      if(!res.destroyed){
+        const error=speaker==='system'?'本机中文朗读不可用，请检查系统离线中文语音包。':
+          '离线配音未完成，请缩短旁白'+(system?'或改用系统朗读。':'或关闭中文旁白。')
+        end(503,{error})
+      }
+    }finally{
+      res.off('close',cancel)
+      busy=false
+    }
   }
+  return Object.assign(voiceRequest,{neural,system,dispose:()=>worker&&worker.dispose()})
 }

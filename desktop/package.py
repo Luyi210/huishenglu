@@ -8,6 +8,7 @@ from pathlib import Path
 import plistlib
 import re
 import shutil
+import sys
 from subprocess import check_output, run
 from tempfile import TemporaryDirectory
 from unicodedata import normalize
@@ -17,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 NAME = '回声录'
 IDENTIFIER = 'app.huishenglu.mac'
-SERVICES = ['share-server.mjs', 'account.mjs', 'plan-model.mjs', 'plan-server.mjs', 'stream.mjs', 'voice.mjs']
+SERVICES = ['share-server.mjs', 'account.mjs', 'plan-model.mjs', 'plan-server.mjs', 'stream.mjs', 'voice.mjs', 'voice-worker.mjs']
 APP = ROOT / (NAME + '.app')
 ZIP = ROOT / (NAME + '-Mac-Apple芯片.zip')
 NODE = Path('/usr/local/bin/node')
@@ -81,7 +82,7 @@ def resources(res, helpers):
         'Node.js 及随附组件的许可和版权声明详见 Node-LICENSE.txt。\n',encoding='utf-8')
     (res / 'ai').mkdir()
     sources = [(HERE / PAGE, res / PAGE)]
-    sources.extend(((HERE if name == 'voice.mjs' else ROOT / 'ai') / name, res / 'ai' / name) for name in SERVICES)
+    sources.extend(((HERE if name.startswith('voice') else ROOT / 'ai') / name, res / 'ai' / name) for name in SERVICES)
     for src, dest in sources:
         if src.is_symlink() or not src.is_file():
             raise ValueError(src)
@@ -99,6 +100,12 @@ def resources(res, helpers):
         elif '/*AI_SETTINGS*/null' not in text:
             raise ValueError('Missing account initialization placeholder')
         shutil.copyfile(src, dest)
+    kit = res / 'ai' / 'speech'
+    check(sys.executable, HERE / 'pack_speech.py', kit, 'darwin-arm64')
+    for path in sorted(kit.rglob('*')):
+        if path.suffix in ('.node', '.dylib'):
+            check('/usr/bin/codesign', '--force', '--sign', '-', '--timestamp=none', path)
+    check(node, ROOT / 'test/voice-native.mjs', res / 'ai/voice.mjs', '--required')
 
 
 def package(tmp):
@@ -125,7 +132,7 @@ def package(tmp):
             'CFBundleIdentifier': IDENTIFIER, 'CFBundleExecutable': binary.name,
             'CFBundleIconFile':'Echo.icns', 'CFBundlePackageType':'APPL',
             'CFBundleInfoDictionaryVersion':'6.0',
-            'CFBundleShortVersionString':'1.2.0', 'CFBundleVersion':'3',
+            'CFBundleShortVersionString':'1.3.0', 'CFBundleVersion':'5',
             'CFBundleDevelopmentRegion':'zh-Hans',
             'CFBundleLocalizations':['zh-Hans'],
             'LSApplicationCategoryType':'public.app-category.productivity',

@@ -32,7 +32,7 @@ export function createPlanRoutes({origin,html,folder,request=fetch,desktop=false
         touch()
         accounts.openPage(token)
         res.writeHead(200,{'Content-Type':'text/html;charset=utf-8'})
-        return res.end(pageHTML.replace('/*AI_SETTINGS*/null',()=>JSON.stringify({provider:'chatgpt',model:'',token,desktop,...(native?{native,voice:!!voice}: {})})))
+        return res.end(pageHTML.replace('/*AI_SETTINGS*/null',()=>JSON.stringify({provider:'chatgpt',model:'',token,desktop,...(native?{native,voice:!!voice,neural:!!voice?.neural,systemVoice:!!voice?.system}: {})})))
       }
       if(req.url.startsWith('/auth/callback?')){
         const u=new URL(req.url,origin)
